@@ -1,0 +1,157 @@
+name: Deploy GitHub Pages & Update Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "public/**"
+      - "scripts/bump_sw_version.py"
+      - ".github/workflows/deploy-pages-and-release.yml"
+  workflow_dispatch:
+    inputs:
+      bump_version:
+        description: "Incrementar versão do Service Worker (sw.js) antes de publicar?"
+        required: false
+        default: false
+        type: boolean
+      release_notes:
+        description: "Notas adicionais para a Release (opcional)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-deploy"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy-pages:
+    name: Build PWA & Deploy GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      version: ${{ steps.pkg.outputs.version }}
+      tag: ${{ steps.pkg.outputs.tag }}
+      cache_name: ${{ steps.pkg.outputs.cache_name }}
+      zip_sha256: ${{ steps.pkg.outputs.zip_sha256 }}
+      page_url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Optional SW version bump
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.bump_version == true }}
+        run: |
+          python3 scripts/bump_sw_version.py --skip-zip
+          git config user.name "PrescSOS Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/sw.js public/version.json
+          if ! git diff --cached --quiet; then
+            VERSION=$(python3 -c "import json; print(json.load(open('public/version.json'))['version'])")
+            git commit -m "chore(release): bump PWA Service Worker to v${VERSION} [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Package prescsos-pwa.zip and read version metadata
+        id: pkg
+        run: |
+          python3 scripts/bump_sw_version.py --no-bump --zip-out dist/prescsos-pwa.zip --github-output
+
+      - name: Upload prescsos-pwa.zip artifact for release job
+        uses: actions/upload-artifact@v4
+        with:
+          name: prescsos-pwa-package
+          path: dist/prescsos-pwa.zip
+          retention-days: 7
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload public/ site artifact to GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  publish-release:
+    name: Publish GitHub Release (ZIP + PDF)
+    needs: build-and-deploy-pages
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download packaged prescsos-pwa.zip
+        uses: actions/download-artifact@v4
+        with:
+          name: prescsos-pwa-package
+          path: dist
+
+      - name: Generate release notes
+        id: notes
+        env:
+          VERSION: ${{ needs.build-and-deploy-pages.outputs.version }}
+          TAG: ${{ needs.build-and-deploy-pages.outputs.tag }}
+          CACHE_NAME: ${{ needs.build-and-deploy-pages.outputs.cache_name }}
+          ZIP_SHA256: ${{ needs.build-and-deploy-pages.outputs.zip_sha256 }}
+          PAGE_URL: ${{ needs.build-and-deploy-pages.outputs.page_url }}
+          EXTRA_NOTES: ${{ inputs.release_notes || '' }}
+        run: |
+          PDF_SHA256=$(sha256sum public/releases/prescsos-guia.pdf | awk '{print $1}')
+          SITE_URL="${PAGE_URL:-https://riclaudares-spec.github.io/PrescSOS/}"
+          cat <<EOF > /tmp/release_notes.md
+          # PrescSOS ${TAG} — Prescrições Clínicas
+          **Dr. Ricardo Laudares S. Zordan — CRM 293854/SP**
+
+          ## Acesso Direto e Instalação
+          - **Web App no Google Chrome (Online + Offline):** ${SITE_URL}
+          - **Página Guiada de Download e Instalação (Android / iOS / Desktop):** ${SITE_URL}download.html
+          - **Cache Service Worker:** \`${CACHE_NAME}\` (atualização automática com aviso *"Nova versão disponível"*)
+
+          ## Arquivos desta Release
+          - **\`prescsos-pwa.zip\`** — Pacote completo do PWA offline-first (SHA-256: \`${ZIP_SHA256}\`)
+          - **\`prescsos-guia.pdf\`** — Guia clínico completo em PDF A4 (SHA-256: \`${PDF_SHA256}\`)
+
+          ${EXTRA_NOTES:+## Notas desta Versão
+          ${EXTRA_NOTES}}
+
+          ---
+          _Publicado automaticamente via GitHub Actions._
+          EOF
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build-and-deploy-pages.outputs.tag }}
+        run: |
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" dist/prescsos-pwa.zip public/releases/prescsos-guia.pdf --clobber
+            gh release edit "${TAG}" --title "PrescSOS ${TAG}" --notes-file /tmp/release_notes.md --latest
+          else
+            gh release create "${TAG}" \
+              dist/prescsos-pwa.zip \
+              public/releases/prescsos-guia.pdf \
+              --title "PrescSOS ${TAG}" \
+              --notes-file /tmp/release_notes.md \
+              --latest
+          fi

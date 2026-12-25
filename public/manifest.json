@@ -1,0 +1,64 @@
+{
+  "id": "./",
+  "name": "PrescSOS — Prescrições Clínicas",
+  "short_name": "PrescSOS",
+  "description": "Guia clínico offline-first de prescrições, protocolos de emergência, orientações de alta e exames TUSS — Dr. Ricardo Laudares S. Zordan (CRM 293854/SP).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0F4C5C",
+  "theme_color": "#0F4C5C",
+  "lang": "pt-BR",
+  "categories": ["medical", "reference", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "PCR — AHA 2025",
+      "short_name": "PCR",
+      "description": "Protocolo rápido de parada cardiorrespiratória",
+      "url": "./pcr.html",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Apoio Diagnóstico",
+      "short_name": "Diagnóstico",
+      "description": "Fluxos de raciocínio e apoio diagnóstico",
+      "url": "./apoio-diagnostico.html",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Download & Instalação",
+      "short_name": "Download",
+      "description": "Baixar guia PDF e instruções de instalação",
+      "url": "./download.html",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

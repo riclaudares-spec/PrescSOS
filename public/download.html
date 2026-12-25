@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PrescSOS — Download e Instalação (PWA, Chrome e PDF)</title>
+  <meta name="description" content="Instale o PrescSOS (Prescrições Clínicas — Dr. Ricardo Laudares S. Zordan, CRM 293854/SP) no Android, iOS ou Desktop, acesse no Chrome ou baixe o guia completo em PDF." />
+  <meta name="theme-color" content="#0F4C5C" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <style>
+    :root {
+      --primary: #0F4C5C;
+      --primary-dark: #0B3948;
+      --accent: #14B8A6;
+      --accent-soft: #CCFBF1;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 10px 30px -12px rgba(11, 57, 72, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      background: linear-gradient(155deg, var(--primary-dark) 0%, var(--primary) 55%, #134E4A 100%);
+      color: #FFFFFF;
+      padding: 36px 20px 56px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: #CCFBF1;
+      font-weight: 500;
+    }
+
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #F0FDFA;
+    }
+
+    .version-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2DD4BF;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.8vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p.lead {
+      margin: 0 0 24px;
+      max-width: 680px;
+      color: #E2E8F0;
+      font-size: 1rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: #14B8A6;
+      color: #042F2E;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
+    }
+
+    .btn-primary:hover { background: #2DD4BF; }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-white:hover { background: #F8FAFC; }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .btn-secondary {
+      background: #E2E8F0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { background: #CBD5E1; }
+
+    main {
+      margin-top: -28px;
+      padding: 0 20px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .card .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .dl-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dl-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .dl-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .dl-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .dl-box .btn {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    .step-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .share-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .share-bar code {
+      flex: 1 1 260px;
+      font-size: 0.86rem;
+      color: var(--primary-dark);
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .meta-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .status-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      color: #115E59;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 10px 20px 36px;
+    }
+
+    footer a { color: var(--primary); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="brand-row">
+        <a class="brand" href="./index.html">
+          <img class="brand-logo" src="./assets/icon-192.png" alt="Ícone PrescSOS" />
+          <div>
+            <div class="brand-title">PrescSOS</div>
+            <div class="brand-sub">Prescrições Clínicas • PS • UPA • Ambulatório</div>
+          </div>
+        </a>
+        <span class="version-pill" id="version-badge">
+          <span class="version-dot"></span>
+          <span id="version-text">Carregando versão...</span>
+        </span>
+      </div>
+
+      <h1>Acesse no Chrome ou instale o App Offline no seu celular</h1>
+      <p class="lead">
+        Guia clínico de prescrições, protocolos de emergência (ACLS/PCR), calculadoras, orientações de alta e códigos TUSS —
+        <strong>Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)</strong>. Funciona 100% offline no plantão com aviso automático de novas versões.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./index.html">Abrir PrescSOS no Chrome</a>
+        <button class="btn btn-white" id="install-pwa-btn" type="button">Instalar App (PWA)</button>
+        <a class="btn btn-outline-light" href="https://github.com/riclaudares-spec/PrescSOS/releases/latest" target="_blank" rel="noopener">
+          GitHub Releases (Última Versão)
+        </a>
+      </div>
+      <div class="status-note" id="install-status"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="downloads-heading">
+      <h2 id="downloads-heading">Downloads Diretos (Link Público)</h2>
+      <p class="subtitle">Arquivos oficiais da versão mais recente publicados automaticamente via GitHub Releases.</p>
+
+      <div class="downloads-grid">
+        <div class="dl-box">
+          <div>
+            <span class="dl-badge">PWA Offline • ZIP</span>
+            <h3>Pacote Web App (prescsos-pwa.zip)</h3>
+            <p>Pacote completo pronto para uso offline, arquivo local ou publicação própria em HTTPS (inclui HTML, manifest, Service Worker e ícones).</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/riclaudares-spec/PrescSOS/releases/latest/download/prescsos-pwa.zip">
+            Baixar prescsos-pwa.zip
+          </a>
+        </div>
+
+        <div class="dl-box">
+          <div>
+            <span class="dl-badge">Livro / Guia • PDF</span>
+            <h3>Guia Clínico Completo (prescsos-guia.pdf)</h3>
+            <p>Versão completa em PDF formatada em A4 para leitura, consulta offline em tablets ou impressão de protocolos.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <a class="btn btn-white" style="border:1px solid var(--border);" href="https://github.com/riclaudares-spec/PrescSOS/releases/latest/download/prescsos-guia.pdf">
+              Baixar PDF (GitHub Release)
+            </a>
+            <a class="btn btn-secondary" href="./releases/prescsos-guia.pdf" download="prescsos-guia.pdf">
+              Abrir / Baixar PDF Direto
+            </a>
+          </div>
+        </div>
+
+        <div class="dl-box">
+          <div>
+            <span class="dl-badge">Acesso Rápido • Web</span>
+            <h3>Atalhos Clínicos Diretos</h3>
+            <p>Abra imediatamente o app principal ou vá direto aos protocolos de emergência e apoio diagnóstico.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <a class="btn btn-secondary" href="./pcr.html">Protocolo PCR — AHA 2025</a>
+            <a class="btn btn-secondary" href="./apoio-diagnostico.html">Apoio Diagnóstico</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="guia-instalacao" aria-labelledby="install-heading">
+      <h2 id="install-heading">Instalação Guiada (Android, iOS e Desktop)</h2>
+      <p class="subtitle">Selecione seu dispositivo para instalar o PrescSOS como aplicativo nativo em tela cheia e uso 100% offline.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="android" role="tab" aria-selected="true" type="button">Android (Chrome)</button>
+        <button class="tab-btn" data-tab="ios" role="tab" aria-selected="false" type="button">iPhone / iPad (Safari)</button>
+        <button class="tab-btn" data-tab="desktop" role="tab" aria-selected="false" type="button">Windows / Mac (Chrome / Edge)</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-android" role="tabpanel">
+        <ol class="steps">
+          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS no Google Chrome</strong></a>.</div></li>
+          <li><span class="step-num">2</span><div>Toque no botão <strong>"Instalar App (PWA)"</strong> acima ou no menu <strong>⋮</strong> (canto superior direito do Chrome).</div></li>
+          <li><span class="step-num">3</span><div>Selecione <strong>"Instalar aplicativo"</strong> (ou <em>"Adicionar à tela inicial"</em>) e confirme em <strong>"Instalar"</strong>.</div></li>
+          <li><span class="step-num">4</span><div>Pronto! O ícone <strong>PrescSOS</strong> aparecerá junto aos seus apps, abrirá em tela cheia e funcionará mesmo sem internet no plantão.</div></li>
+        </ol>
+      </div>
+
+      <div class="tab-panel" id="tab-ios" role="tabpanel">
+        <ol class="steps">
+          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS no navegador Safari</strong></a> (no iPhone/iPad a instalação PWA exige o Safari).</div></li>
+          <li><span class="step-num">2</span><div>Toque no botão <strong>Compartilhar</strong> (ícone de quadrado com seta para cima na barra inferior).</div></li>
+          <li><span class="step-num">3</span><div>Role as opções e toque em <strong>"Adicionar à Tela de Início"</strong>.</div></li>
+          <li><span class="step-num">4</span><div>Confirme o nome <strong>PrescSOS</strong> e toque em <strong>"Adicionar"</strong>. O aplicativo abrirá em tela cheia e offline.</div></li>
+        </ol>
+      </div>
+
+      <div class="tab-panel" id="tab-desktop" role="tabpanel">
+        <ol class="steps">
+          <li><span class="step-num">1</span><div>Acesse o <a href="./index.html"><strong>PrescSOS no Google Chrome ou Microsoft Edge</strong></a>.</div></li>
+          <li><span class="step-num">2</span><div>Clique no ícone de <strong>Instalar aplicativo</strong> no canto direito da barra de endereços (ou clique em <strong>"Instalar App (PWA)"</strong> no topo desta página).</div></li>
+          <li><span class="step-num">3</span><div>Confirme clicando em <strong>"Instalar"</strong>. O PrescSOS ganhará janela própria e atalho na área de trabalho / barra de tarefas.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="share-heading">
+      <h2 id="share-heading">Compartilhar Link de Instalação</h2>
+      <p class="subtitle">Envie este link para colegas, residentes ou para o seu próprio celular via WhatsApp ou e-mail.</p>
+
+      <div class="share-bar">
+        <code id="share-url">https://riclaudares-spec.github.io/PrescSOS/download.html</code>
+        <button class="btn btn-primary" id="copy-link-btn" type="button" style="padding:10px 16px;">Copiar Link</button>
+      </div>
+
+      <div class="meta-list">
+        <div class="meta-item">
+          <strong>Auto-Update Inteligente</strong>
+          Quando novas prescrições ou correções são publicadas, o aplicativo exibe automaticamente o aviso <em>"Nova versão disponível"</em> para atualização em 1 clique.
+        </div>
+        <div class="meta-item">
+          <strong>Monitoramento Médico Semanal</strong>
+          Pipeline automático toda segunda-feira acompanhando <strong>PCDT/CONITEC (MS)</strong>, <strong>Sociedades Médicas Brasileiras</strong> e <strong>PubMed</strong>.
+          <br /><a href="https://github.com/riclaudares-spec/PrescSOS/blob/main/updates/weekly_log.md" target="_blank" rel="noopener">Ver histórico semanal →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>PrescSOS — Prescrições Clínicas</strong> • Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)<br />
+    Material de apoio clínico para médicos habilitados • <a href="https://github.com/riclaudares-spec/PrescSOS" target="_blank" rel="noopener">Repositório GitHub</a>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Auto-detect OS for install tab
+      const ua = navigator.userAgent || '';
+      let defaultTab = 'desktop';
+      if (/iPhone|iPad|iPod/i.test(ua)) defaultTab = 'ios';
+      else if (/Android/i.test(ua)) defaultTab = 'android';
+
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      function selectTab(name) {
+        tabBtns.forEach((b) => {
+          const active = b.dataset.tab === name;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        tabPanels.forEach((p) => {
+          p.classList.toggle('active', p.id === 'tab-' + name);
+        });
+      }
+      tabBtns.forEach((btn) => btn.addEventListener('click', () => selectTab(btn.dataset.tab)));
+      selectTab(defaultTab);
+
+      // 2. Load version.json
+      fetch('./version.json', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          const el = document.getElementById('version-text');
+          if (!el) return;
+          if (data && data.version) {
+            const dt = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('pt-BR') : '';
+            el.textContent = 'v' + data.version + (dt ? ' • ' + dt : '');
+          } else {
+            el.textContent = 'PWA Offline Ativo';
+          }
+        })
+        .catch(() => {
+          const el = document.getElementById('version-text');
+          if (el) el.textContent = 'PWA Offline';
+        });
+
+      // 3. Share URL & copy button
+      const shareCode = document.getElementById('share-url');
+      const copyBtn = document.getElementById('copy-link-btn');
+      const currentUrl =
+        location.protocol === 'http:' || location.protocol === 'https:'
+          ? location.href
+          : 'https://riclaudares-spec.github.io/PrescSOS/download.html';
+      if (shareCode) shareCode.textContent = currentUrl;
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(currentUrl);
+            copyBtn.textContent = 'Link Copiado!';
+            setTimeout(() => (copyBtn.textContent = 'Copiar Link'), 2200);
+          } catch (_) {
+            const range = document.createRange();
+            range.selectNodeContents(shareCode);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            copyBtn.textContent = 'Selecione e copie';
+          }
+        });
+      }
+
+      // 4. Native PWA install prompt
+      let deferredPrompt = null;
+      const installBtn = document.getElementById('install-pwa-btn');
+      const statusBox = document.getElementById('install-status');
+
+      function showStatus(msg) {
+        if (!statusBox) return;
+        statusBox.textContent = msg;
+        statusBox.style.display = 'block';
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.textContent = 'Instalar App Agora';
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        showStatus('PrescSOS instalado com sucesso! Você já pode abri-lo pela tela inicial do dispositivo.');
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const choice = await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            if (choice && choice.outcome === 'accepted') {
+              showStatus('Instalação iniciada! Aguarde o ícone PrescSOS aparecer na tela inicial.');
+            }
+          } else {
+            document.getElementById('guia-instalacao')?.scrollIntoView({ behavior: 'smooth' });
+            showStatus(
+              defaultTab === 'ios'
+                ? 'No iPhone/iPad (Safari), toque em Compartilhar e depois em "Adicionar à Tela de Início".'
+                : 'Siga o passo a passo abaixo para instalar pelo menu do seu navegador.'
+            );
+          }
+        });
+      }
+
+      // 5. Register Service Worker on download page too
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

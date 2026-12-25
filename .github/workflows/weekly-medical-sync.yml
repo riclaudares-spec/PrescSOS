@@ -1,0 +1,135 @@
+name: Weekly Medical Guidelines Sync
+
+on:
+  schedule:
+    # Executa automaticamente toda segunda-feira às 06:00 UTC (03:00 BRT)
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Janela em dias para consultas no PubMed"
+        required: false
+        default: "14"
+        type: string
+      record_empty:
+        description: "Registrar ciclo em updates/weekly_log.md mesmo sem itens novos?"
+        required: false
+        default: false
+        type: boolean
+      auto_bump:
+        description: "Incrementar versão do sw.js no mesmo ciclo?"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: "weekly-medical-sync"
+  cancel-in-progress: false
+
+jobs:
+  check-medical-updates:
+    name: Monitor PubMed, PCDT/CONITEC & Sociedades BR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run medical guidelines monitor
+        id: monitor
+        env:
+          DAYS: ${{ inputs.days || '14' }}
+          RECORD_EMPTY: ${{ inputs.record_empty == true && '--record-empty' || '' }}
+        run: |
+          python3 scripts/check_medical_updates.py \
+            --days "${DAYS}" \
+            ${RECORD_EMPTY} \
+            --output-json /tmp/medical_report.json \
+            --github-output
+
+      - name: Optional SW version bump
+        if: ${{ steps.monitor.outputs.log_updated == 'true' && inputs.auto_bump == true }}
+        run: |
+          python3 scripts/bump_sw_version.py --skip-zip
+
+      - name: Build PR / Issue clinical review body
+        if: ${{ steps.monitor.outputs.log_updated == 'true' }}
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/medical_report.json").read_text(encoding="utf-8"))
+          body = [
+              f"# Atualização Médica Semanal — {report['run_date']}",
+              "",
+              f"Foram detectados **{report['new_items_count']}** novos documentos/diretrizes oficiais "
+              f"(janela de {report['days']} dias).",
+              "",
+              "## Fluxo Seguro de Revisão Clínica",
+              "1. Revisar os links oficiais abaixo (PCDT/CONITEC, Sociedades Médicas Brasileiras e PubMed).",
+              "2. Caso alguma conduta ou dose no `public/index.html` precise de ajuste, aplicar neste PR "
+              "e executar `python3 scripts/bump_sw_version.py --skip-zip`.",
+              "3. Ao aprovar e fazer merge em `main`, o workflow `Deploy GitHub Pages & Update Release` "
+              "publicará automaticamente a nova versão no Chrome, acionará o aviso **\"Nova versão disponível\"** "
+              "no PWA instalado e atualizará o link público de download.",
+              "",
+              report["markdown_section"],
+          ]
+          Path("/tmp/pr_body.md").write_text("\n".join(body), encoding="utf-8")
+          PY
+
+      - name: Publish weekly update via Pull Request (with Issue fallback)
+        if: ${{ steps.monitor.outputs.log_updated == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_DATE: ${{ steps.monitor.outputs.run_date }}
+          NEW_COUNT: ${{ steps.monitor.outputs.new_items_count }}
+        run: |
+          git config user.name "PrescSOS Medical Sync Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          BRANCH="medical-sync/${RUN_DATE}"
+          git checkout -B "${BRANCH}"
+          git add updates/weekly_log.md updates/seen_items.json
+          if git status --porcelain public/sw.js public/version.json | grep -q .; then
+            git add public/sw.js public/version.json
+          fi
+
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração pendente para commit."
+            exit 0
+          fi
+
+          git commit -m "docs(medical): atualização médica semanal ${RUN_DATE} (${NEW_COUNT} diretrizes)"
+          git push origin "${BRANCH}" --force-with-lease
+
+          TITLE="[Atualização Médica Semanal] ${RUN_DATE} — ${NEW_COUNT} diretrizes detectadas"
+          EXISTING_PR=$(gh pr list --head "${BRANCH}" --state open --json number --jq '.[0].number // empty')
+          if [ -n "${EXISTING_PR}" ]; then
+            gh pr edit "${EXISTING_PR}" --title "${TITLE}" --body-file /tmp/pr_body.md
+            echo "Updated existing PR #${EXISTING_PR}"
+          else
+            if gh pr create --base main --head "${BRANCH}" --title "${TITLE}" --body-file /tmp/pr_body.md; then
+              echo "Created review PR on branch ${BRANCH}"
+            else
+              echo "PR creation not permitted by repository settings; falling back to direct main log commit + Issue."
+              git checkout main
+              git merge --ff-only "${BRANCH}" || git cherry-pick "${BRANCH}"
+              git push origin main
+              git push origin --delete "${BRANCH}" || true
+              gh issue create --title "${TITLE}" --body-file /tmp/pr_body.md
+            fi
+          fi

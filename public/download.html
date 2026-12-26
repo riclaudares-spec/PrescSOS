@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PrescSOS — Download e Instalação (PWA, Chrome e PDF)</title>
-  <meta name="description" content="Instale o PrescSOS (Prescrições Clínicas — Dr. Ricardo Laudares S. Zordan, CRM 293854/SP) no Android, iOS ou Desktop, acesse no Chrome ou baixe o guia completo em PDF." />
+  <title>PrescSOS v151 — Download e Instalação (PWA, Chrome e PDF)</title>
+  <meta name="description" content="Instale o PrescSOS v151 (639 prescrições clínicas e 180 folhas de exames TUSS — Dr. Ricardo Laudares S. Zordan, CRM 293854/SP) no Android, iOS ou Desktop, acesse no Chrome ou baixe o guia completo em PDF." />
   <meta name="theme-color" content="#0F4C5C" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
-  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <style>
     :root {
       --primary: #0F4C5C;
@@ -91,8 +91,8 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: #F0FDFA;
     }
 
@@ -111,10 +111,30 @@
     }
 
     .hero p.lead {
-      margin: 0 0 24px;
-      max-width: 680px;
+      margin: 0 0 18px;
+      max-width: 720px;
       color: #E2E8F0;
       font-size: 1rem;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(20, 184, 166, 0.18);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #F0FDFA;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
 
     .cta-row {
@@ -245,6 +265,17 @@
       font-size: 0.9rem;
     }
 
+    .highlights {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .highlights strong { color: var(--text); }
+
     .tabs {
       display: flex;
       gap: 8px;
@@ -372,29 +403,37 @@
     <div class="container">
       <div class="brand-row">
         <a class="brand" href="./index.html">
-          <img class="brand-logo" src="./assets/icon-192.png" alt="Ícone PrescSOS" />
+          <img class="brand-logo" src="./icons/icon-192.png" alt="Ícone PrescSOS" />
           <div>
             <div class="brand-title">PrescSOS</div>
-            <div class="brand-sub">Prescrições Clínicas • PS • UPA • Ambulatório</div>
+            <div class="brand-sub">Prescrições Clínicas • PS • UPA • Ambulatório • APS</div>
           </div>
         </a>
         <span class="version-pill" id="version-badge">
           <span class="version-dot"></span>
-          <span id="version-text">Carregando versão...</span>
+          <span id="version-text">v151 • Offline-First</span>
         </span>
       </div>
 
       <h1>Acesse no Chrome ou instale o App Offline no seu celular</h1>
       <p class="lead">
-        Guia clínico de prescrições, protocolos de emergência (ACLS/PCR), calculadoras, orientações de alta e códigos TUSS —
-        <strong>Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)</strong>. Funciona 100% offline no plantão com aviso automático de novas versões.
+        Guia clínico completo de prescrições, protocolos de emergência (ACLS/PALS 2025), <strong>PrescIA</strong>,
+        calculadoras, orientações de alta e pedidos de exames com código TUSS —
+        <strong>Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)</strong>.
       </p>
 
+      <div class="stats-row">
+        <span class="stat-chip">Versão v151</span>
+        <span class="stat-chip">639 prescrições clínicas</span>
+        <span class="stat-chip">180 folhas de exames TUSS</span>
+        <span class="stat-chip">100% Offline no plantão</span>
+      </div>
+
       <div class="cta-row">
-        <a class="btn btn-primary" href="./index.html">Abrir PrescSOS no Chrome</a>
+        <a class="btn btn-primary" href="./index.html">Abrir PrescSOS v151 no Chrome</a>
         <button class="btn btn-white" id="install-pwa-btn" type="button">Instalar App (PWA)</button>
-        <a class="btn btn-outline-light" href="https://github.com/riclaudares-spec/PrescSOS/releases/latest" target="_blank" rel="noopener">
-          GitHub Releases (Última Versão)
+        <a class="btn btn-outline-light" href="https://github.com/riclaudares-spec/PrescSOS/releases/tag/v151" target="_blank" rel="noopener">
+          Release v151 no GitHub
         </a>
       </div>
       <div class="status-note" id="install-status"></div>
@@ -403,32 +442,32 @@
 
   <main class="container">
     <section class="card" aria-labelledby="downloads-heading">
-      <h2 id="downloads-heading">Downloads Diretos (Link Público)</h2>
-      <p class="subtitle">Arquivos oficiais da versão mais recente publicados automaticamente via GitHub Releases.</p>
+      <h2 id="downloads-heading">Downloads Diretos — Release v151 (Link Público)</h2>
+      <p class="subtitle">Arquivos oficiais da versão <strong>v151</strong> (639 prescrições clínicas e 180 folhas de exames TUSS) publicados via GitHub Releases.</p>
 
       <div class="downloads-grid">
         <div class="dl-box">
           <div>
-            <span class="dl-badge">PWA Offline • ZIP</span>
-            <h3>Pacote Web App (prescsos-pwa.zip)</h3>
-            <p>Pacote completo pronto para uso offline, arquivo local ou publicação própria em HTTPS (inclui HTML, manifest, Service Worker e ícones).</p>
+            <span class="dl-badge">PWA Offline v151 • ZIP</span>
+            <h3>Pacote Web App (ricardo_pwa.zip)</h3>
+            <p>Pacote completo pronto para uso offline, arquivo local ou publicação própria em HTTPS (HTML v151, manifest, Service Worker <code>pressos-v151</code> e ícones).</p>
           </div>
-          <a class="btn btn-primary" href="https://github.com/riclaudares-spec/PrescSOS/releases/latest/download/prescsos-pwa.zip">
-            Baixar prescsos-pwa.zip
+          <a class="btn btn-primary" href="https://github.com/riclaudares-spec/PrescSOS/releases/download/v151/ricardo_pwa.zip">
+            Baixar ricardo_pwa.zip (v151)
           </a>
         </div>
 
         <div class="dl-box">
           <div>
-            <span class="dl-badge">Livro / Guia • PDF</span>
-            <h3>Guia Clínico Completo (prescsos-guia.pdf)</h3>
-            <p>Versão completa em PDF formatada em A4 para leitura, consulta offline em tablets ou impressão de protocolos.</p>
+            <span class="dl-badge">Livro / Guia v151 • PDF</span>
+            <h3>Guia Clínico Completo (ricardo.pdf)</h3>
+            <p>Versão completa v151 em PDF A4 com 639 prescrições clínicas e 180 folhas de exames TUSS para leitura offline em tablets ou impressão.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <a class="btn btn-white" style="border:1px solid var(--border);" href="https://github.com/riclaudares-spec/PrescSOS/releases/latest/download/prescsos-guia.pdf">
-              Baixar PDF (GitHub Release)
+            <a class="btn btn-white" style="border:1px solid var(--border);" href="https://github.com/riclaudares-spec/PrescSOS/releases/download/v151/ricardo.pdf">
+              Baixar ricardo.pdf (Release v151)
             </a>
-            <a class="btn btn-secondary" href="./releases/prescsos-guia.pdf" download="prescsos-guia.pdf">
+            <a class="btn btn-secondary" href="./releases/prescsos-guia.pdf" download="ricardo.pdf">
               Abrir / Baixar PDF Direto
             </a>
           </div>
@@ -438,19 +477,31 @@
           <div>
             <span class="dl-badge">Acesso Rápido • Web</span>
             <h3>Atalhos Clínicos Diretos</h3>
-            <p>Abra imediatamente o app principal ou vá direto aos protocolos de emergência e apoio diagnóstico.</p>
+            <p>Abra imediatamente o app principal ou acesse os protocolos de emergência e o PrescIA.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
             <a class="btn btn-secondary" href="./pcr.html">Protocolo PCR — AHA 2025</a>
-            <a class="btn btn-secondary" href="./apoio-diagnostico.html">Apoio Diagnóstico</a>
+            <a class="btn btn-secondary" href="./apoio-diagnostico.html">PrescIA (Apoio Diagnóstico)</a>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="card" aria-labelledby="whatsnew-heading">
+      <h2 id="whatsnew-heading">Novidades Consolidadas na Versão v151</h2>
+      <p class="subtitle">Principais avanços de conteúdo clínico, exames TUSS e usabilidade mobile no plantão.</p>
+      <ul class="highlights">
+        <li><strong>639 prescrições clínicas individuais</strong> com 1ª linha limpa pronta para copiar/colar, alternativas padronizadas e quantidade/apresentação alinhada à direita sem quebra de linha.</li>
+        <li><strong>+35 novos cards de Dermatologia na APS</strong> (<em>Guia de Dermatologia na APS 2026</em> / SBD / RENAME 2024 / PCDT MS) e <strong>+35 novos cards do Tratado ABRAMEDE 2025</strong> auditados para diretrizes 2024–2026.</li>
+        <li><strong>180 folhas de exames com código TUSS</strong> (+28 novas folhas: 12 Dermatologia APS + 16 ABRAMEDE 2025), vinculadas a 100% dos novos cards e com 0 links quebrados.</li>
+        <li><strong>7 guias individuais de Toxíndromes</strong> (Opioide, Colinérgica, Anticolinérgica, Simpatomimética, Sedativo-Hipnótica, Serotoninérgica e Paracetamol) + hub ampliado de Intoxicações Exógenas e Animais Peçonhentos.</li>
+        <li><strong>UX Mobile padronizada (Inter 100%):</strong> barra inferior fixa (<em>Início, Buscar, Calc, Menu</em>), tela inicial limpa espelhando o menu, <strong>PrescIA</strong>, algoritmo SRI/IOT com cálculo superior e botão <em>Limpar</em>, e busca inteligente tolerante a erros ortográficos.</li>
+      </ul>
+    </section>
+
     <section class="card" id="guia-instalacao" aria-labelledby="install-heading">
       <h2 id="install-heading">Instalação Guiada (Android, iOS e Desktop)</h2>
-      <p class="subtitle">Selecione seu dispositivo para instalar o PrescSOS como aplicativo nativo em tela cheia e uso 100% offline.</p>
+      <p class="subtitle">Selecione seu dispositivo para instalar o PrescSOS v151 como aplicativo nativo em tela cheia e uso 100% offline.</p>
 
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="android" role="tab" aria-selected="true" type="button">Android (Chrome)</button>
@@ -460,7 +511,7 @@
 
       <div class="tab-panel active" id="tab-android" role="tabpanel">
         <ol class="steps">
-          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS no Google Chrome</strong></a>.</div></li>
+          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS v151 no Google Chrome</strong></a>.</div></li>
           <li><span class="step-num">2</span><div>Toque no botão <strong>"Instalar App (PWA)"</strong> acima ou no menu <strong>⋮</strong> (canto superior direito do Chrome).</div></li>
           <li><span class="step-num">3</span><div>Selecione <strong>"Instalar aplicativo"</strong> (ou <em>"Adicionar à tela inicial"</em>) e confirme em <strong>"Instalar"</strong>.</div></li>
           <li><span class="step-num">4</span><div>Pronto! O ícone <strong>PrescSOS</strong> aparecerá junto aos seus apps, abrirá em tela cheia e funcionará mesmo sem internet no plantão.</div></li>
@@ -469,7 +520,7 @@
 
       <div class="tab-panel" id="tab-ios" role="tabpanel">
         <ol class="steps">
-          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS no navegador Safari</strong></a> (no iPhone/iPad a instalação PWA exige o Safari).</div></li>
+          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS v151 no navegador Safari</strong></a> (no iPhone/iPad a instalação PWA exige o Safari).</div></li>
           <li><span class="step-num">2</span><div>Toque no botão <strong>Compartilhar</strong> (ícone de quadrado com seta para cima na barra inferior).</div></li>
           <li><span class="step-num">3</span><div>Role as opções e toque em <strong>"Adicionar à Tela de Início"</strong>.</div></li>
           <li><span class="step-num">4</span><div>Confirme o nome <strong>PrescSOS</strong> e toque em <strong>"Adicionar"</strong>. O aplicativo abrirá em tela cheia e offline.</div></li>
@@ -478,7 +529,7 @@
 
       <div class="tab-panel" id="tab-desktop" role="tabpanel">
         <ol class="steps">
-          <li><span class="step-num">1</span><div>Acesse o <a href="./index.html"><strong>PrescSOS no Google Chrome ou Microsoft Edge</strong></a>.</div></li>
+          <li><span class="step-num">1</span><div>Acesse o <a href="./index.html"><strong>PrescSOS v151 no Google Chrome ou Microsoft Edge</strong></a>.</div></li>
           <li><span class="step-num">2</span><div>Clique no ícone de <strong>Instalar aplicativo</strong> no canto direito da barra de endereços (ou clique em <strong>"Instalar App (PWA)"</strong> no topo desta página).</div></li>
           <li><span class="step-num">3</span><div>Confirme clicando em <strong>"Instalar"</strong>. O PrescSOS ganhará janela própria e atalho na área de trabalho / barra de tarefas.</div></li>
         </ol>
@@ -496,8 +547,8 @@
 
       <div class="meta-list">
         <div class="meta-item">
-          <strong>Auto-Update Inteligente</strong>
-          Quando novas prescrições ou correções são publicadas, o aplicativo exibe automaticamente o aviso <em>"Nova versão disponível"</em> para atualização em 1 clique.
+          <strong>Auto-Update Inteligente (pressos-v151)</strong>
+          Quando novas prescrições ou correções são publicadas, o Service Worker invalida o cache antigo automaticamente e exibe o aviso <em>"Nova versão disponível"</em>.
         </div>
         <div class="meta-item">
           <strong>Monitoramento Médico Semanal</strong>
@@ -509,13 +560,12 @@
   </main>
 
   <footer>
-    <strong>PrescSOS — Prescrições Clínicas</strong> • Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)<br />
+    <strong>PrescSOS v151 — Prescrições Clínicas</strong> • Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)<br />
     Material de apoio clínico para médicos habilitados • <a href="https://github.com/riclaudares-spec/PrescSOS" target="_blank" rel="noopener">Repositório GitHub</a>
   </footer>
 
   <script>
     (function () {
-      // 1. Auto-detect OS for install tab
       const ua = navigator.userAgent || '';
       let defaultTab = 'desktop';
       if (/iPhone|iPad|iPod/i.test(ua)) defaultTab = 'ios';
@@ -536,25 +586,19 @@
       tabBtns.forEach((btn) => btn.addEventListener('click', () => selectTab(btn.dataset.tab)));
       selectTab(defaultTab);
 
-      // 2. Load version.json
       fetch('./version.json', { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           const el = document.getElementById('version-text');
           if (!el) return;
-          if (data && data.version) {
+          if (data && (data.tag || data.version)) {
+            const label = data.tag || ('v' + data.version);
             const dt = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('pt-BR') : '';
-            el.textContent = 'v' + data.version + (dt ? ' • ' + dt : '');
-          } else {
-            el.textContent = 'PWA Offline Ativo';
+            el.textContent = label + (dt ? ' • ' + dt : '');
           }
         })
-        .catch(() => {
-          const el = document.getElementById('version-text');
-          if (el) el.textContent = 'PWA Offline';
-        });
+        .catch(() => {});
 
-      // 3. Share URL & copy button
       const shareCode = document.getElementById('share-url');
       const copyBtn = document.getElementById('copy-link-btn');
       const currentUrl =
@@ -579,7 +623,6 @@
         });
       }
 
-      // 4. Native PWA install prompt
       let deferredPrompt = null;
       const installBtn = document.getElementById('install-pwa-btn');
       const statusBox = document.getElementById('install-status');
@@ -598,7 +641,7 @@
 
       window.addEventListener('appinstalled', () => {
         deferredPrompt = null;
-        showStatus('PrescSOS instalado com sucesso! Você já pode abri-lo pela tela inicial do dispositivo.');
+        showStatus('PrescSOS v151 instalado com sucesso! Você já pode abri-lo pela tela inicial do dispositivo.');
       });
 
       if (installBtn) {
@@ -621,7 +664,6 @@
         });
       }
 
-      // 5. Register Service Worker on download page too
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(() => {});

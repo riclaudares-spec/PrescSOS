@@ -41,6 +41,8 @@ jobs:
       version: ${{ steps.pkg.outputs.version }}
       tag: ${{ steps.pkg.outputs.tag }}
       cache_name: ${{ steps.pkg.outputs.cache_name }}
+      cards_count: ${{ steps.pkg.outputs.cards_count }}
+      exams_count: ${{ steps.pkg.outputs.exams_count }}
       zip_sha256: ${{ steps.pkg.outputs.zip_sha256 }}
       page_url: ${{ steps.deployment.outputs.page_url }}
 
@@ -63,21 +65,21 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/sw.js public/version.json
           if ! git diff --cached --quiet; then
-            VERSION=$(python3 -c "import json; print(json.load(open('public/version.json'))['version'])")
-            git commit -m "chore(release): bump PWA Service Worker to v${VERSION} [skip ci]"
+            TAG=$(python3 -c "import json; print(json.load(open('public/version.json'))['tag'])")
+            git commit -m "chore(release): bump PWA Service Worker to ${TAG} [skip ci]"
             git push origin HEAD:main
           fi
 
-      - name: Package prescsos-pwa.zip and read version metadata
+      - name: Package ricardo_pwa.zip and read version metadata
         id: pkg
         run: |
-          python3 scripts/bump_sw_version.py --no-bump --zip-out dist/prescsos-pwa.zip --github-output
+          python3 scripts/bump_sw_version.py --no-bump --zip-out dist/ricardo_pwa.zip --github-output
 
-      - name: Upload prescsos-pwa.zip artifact for release job
+      - name: Upload ricardo_pwa.zip artifact for release job
         uses: actions/upload-artifact@v4
         with:
           name: prescsos-pwa-package
-          path: dist/prescsos-pwa.zip
+          path: dist/ricardo_pwa.zip
           retention-days: 7
 
       - name: Configure GitHub Pages
@@ -101,38 +103,49 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download packaged prescsos-pwa.zip
+      - name: Download packaged ricardo_pwa.zip
         uses: actions/download-artifact@v4
         with:
           name: prescsos-pwa-package
           path: dist
 
-      - name: Generate release notes
+      - name: Prepare release assets and notes
         id: notes
         env:
-          VERSION: ${{ needs.build-and-deploy-pages.outputs.version }}
           TAG: ${{ needs.build-and-deploy-pages.outputs.tag }}
           CACHE_NAME: ${{ needs.build-and-deploy-pages.outputs.cache_name }}
+          CARDS_COUNT: ${{ needs.build-and-deploy-pages.outputs.cards_count }}
+          EXAMS_COUNT: ${{ needs.build-and-deploy-pages.outputs.exams_count }}
           ZIP_SHA256: ${{ needs.build-and-deploy-pages.outputs.zip_sha256 }}
           PAGE_URL: ${{ needs.build-and-deploy-pages.outputs.page_url }}
           EXTRA_NOTES: ${{ inputs.release_notes || '' }}
         run: |
-          PDF_SHA256=$(sha256sum public/releases/prescsos-guia.pdf | awk '{print $1}')
+          cp dist/ricardo_pwa.zip dist/prescsos-pwa.zip
+          cp public/releases/prescsos-guia.pdf dist/ricardo.pdf
+          cp public/releases/prescsos-guia.pdf dist/prescsos-guia.pdf
+          PDF_SHA256=$(sha256sum dist/ricardo.pdf | awk '{print $1}')
           SITE_URL="${PAGE_URL:-https://riclaudares-spec.github.io/PrescSOS/}"
           cat <<EOF > /tmp/release_notes.md
           # PrescSOS ${TAG} — Prescrições Clínicas
           **Dr. Ricardo Laudares S. Zordan — CRM 293854/SP**
 
-          ## Acesso Direto e Instalação
+          - **Conteúdo Consolidado:** ${CARDS_COUNT} prescrições clínicas + ${EXAMS_COUNT} folhas de exames com código TUSS
           - **Web App no Google Chrome (Online + Offline):** ${SITE_URL}
           - **Página Guiada de Download e Instalação (Android / iOS / Desktop):** ${SITE_URL}download.html
-          - **Cache Service Worker:** \`${CACHE_NAME}\` (atualização automática com aviso *"Nova versão disponível"*)
+          - **Cache Service Worker:** \`${CACHE_NAME}\` (invalidação automática de versões anteriores + aviso *"Nova versão disponível"*)
+
+          ## Novidades Consolidadas (${TAG})
+          - UX mobile padronizada (fonte 100% Inter, tela inicial limpa espelhando o menu, barra inferior fixa, **PrescIA**, algoritmo SRI/IOT com cálculo superior e botão Limpar, `.rx-qty` alinhado à lateral direita).
+          - **7 guias individuais de Toxíndromes** + hub ampliado de Intoxicações Exógenas e Animais Peçonhentos.
+          - **+35 novos cards de Dermatologia na APS** (*Guia de Dermatologia na APS 2026* / SBD / RENAME 2024 / PCDT MS).
+          - **+35 novos cards do Tratado ABRAMEDE 2025** auditados para diretrizes 2024–2026 (AHA 2025, MS NT nº 8/2022, PCDT 2024, ATLS/AANS, SBC/SCAI, NCS).
+          - **+28 novas folhas de exames TUSS** (12 Derm APS + 16 ABRAMEDE 2025), totalizando **${EXAMS_COUNT} folhas** com 0 links quebrados.
 
           ## Arquivos desta Release
-          - **\`prescsos-pwa.zip\`** — Pacote completo do PWA offline-first (SHA-256: \`${ZIP_SHA256}\`)
-          - **\`prescsos-guia.pdf\`** — Guia clínico completo em PDF A4 (SHA-256: \`${PDF_SHA256}\`)
+          - **\`ricardo_pwa.zip\`** (espelho: \`prescsos-pwa.zip\`) — Pacote completo do PWA offline-first (SHA-256: \`${ZIP_SHA256}\`)
+          - **\`ricardo.pdf\`** (espelho: \`prescsos-guia.pdf\`) — Guia clínico completo em PDF A4 (SHA-256: \`${PDF_SHA256}\`)
 
-          ${EXTRA_NOTES:+## Notas desta Versão
+          ${EXTRA_NOTES:+## Notas Adicionais
           ${EXTRA_NOTES}}
 
           ---
@@ -145,12 +158,19 @@ jobs:
           TAG: ${{ needs.build-and-deploy-pages.outputs.tag }}
         run: |
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" dist/prescsos-pwa.zip public/releases/prescsos-guia.pdf --clobber
+            gh release upload "${TAG}" \
+              dist/ricardo_pwa.zip \
+              dist/ricardo.pdf \
+              dist/prescsos-pwa.zip \
+              dist/prescsos-guia.pdf \
+              --clobber
             gh release edit "${TAG}" --title "PrescSOS ${TAG}" --notes-file /tmp/release_notes.md --latest
           else
             gh release create "${TAG}" \
+              dist/ricardo_pwa.zip \
+              dist/ricardo.pdf \
               dist/prescsos-pwa.zip \
-              public/releases/prescsos-guia.pdf \
+              dist/prescsos-guia.pdf \
               --title "PrescSOS ${TAG}" \
               --notes-file /tmp/release_notes.md \
               --latest

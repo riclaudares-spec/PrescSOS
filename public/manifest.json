@@ -2,7 +2,7 @@
   "id": "./",
   "name": "PrescSOS — Prescrições Clínicas",
   "short_name": "PrescSOS",
-  "description": "Guia clínico offline-first de prescrições, protocolos de emergência, orientações de alta e exames TUSS — Dr. Ricardo Laudares S. Zordan (CRM 293854/SP).",
+  "description": "Guia clínico offline-first com 639 prescrições clínicas, 180 folhas de exames TUSS, PrescIA, protocolos ACLS/PALS 2025 e orientações de alta — Dr. Ricardo Laudares S. Zordan (CRM 293854/SP).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -14,25 +14,25 @@
   "categories": ["medical", "reference", "utilities"],
   "icons": [
     {
-      "src": "./assets/icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "./assets/icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -42,23 +42,23 @@
     {
       "name": "PCR — AHA 2025",
       "short_name": "PCR",
-      "description": "Protocolo rápido de parada cardiorrespiratória",
+      "description": "Protocolo rápido de parada cardiorrespiratória (ACLS/PALS 2025)",
       "url": "./pcr.html",
-      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Apoio Diagnóstico",
-      "short_name": "Diagnóstico",
-      "description": "Fluxos de raciocínio e apoio diagnóstico",
+      "name": "PrescIA",
+      "short_name": "PrescIA",
+      "description": "Fluxos de apoio diagnóstico e raciocínio clínico",
       "url": "./apoio-diagnostico.html",
-      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Download & Instalação",
       "short_name": "Download",
-      "description": "Baixar guia PDF e instruções de instalação",
+      "description": "Baixar guia PDF v151 e instruções de instalação",
       "url": "./download.html",
-      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

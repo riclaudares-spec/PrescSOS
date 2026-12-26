@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Incrementa a versão do cache no public/sw.js, sincroniza public/version.json
-e gera o pacote distribuível prescsos-pwa.zip para GitHub Releases.
+"""Incrementa a versão do cache no public/sw.js (pressos-v<N>), sincroniza
+public/version.json e gera o pacote distribuível ricardo_pwa.zip para GitHub Releases.
 
 Uso:
-  python3 scripts/bump_sw_version.py                 # incrementa vN -> v(N+1) e gera dist/prescsos-pwa.zip
+  python3 scripts/bump_sw_version.py                 # incrementa vN -> v(N+1) e gera dist/ricardo_pwa.zip
   python3 scripts/bump_sw_version.py --no-bump       # mantém versão atual e apenas gera o ZIP
-  python3 scripts/bump_sw_version.py --set-version 140
-  python3 scripts/bump_sw_version.py --zip-out dist/prescsos-pwa.zip --github-output
+  python3 scripts/bump_sw_version.py --set-version 152
+  python3 scripts/bump_sw_version.py --zip-out dist/ricardo_pwa.zip --github-output
 """
 
 from __future__ import annotations
@@ -26,13 +26,14 @@ PUBLIC_DIR = REPO_ROOT / "public"
 SW_PATH = PUBLIC_DIR / "sw.js"
 VERSION_JSON_PATH = PUBLIC_DIR / "version.json"
 
-CACHE_PATTERN = re.compile(r"(const\s+CACHE_NAME\s*=\s*['\"]prescsos-v)(\d+)(['\"];)")
+CACHE_PATTERN = re.compile(r"(const\s+CACHE_NAME\s*=\s*['\"](?:pressos|prescsos)-v)(\d+)(['\"];)")
 
 README_IN_ZIP = """PRESCSOS — PRESCRIÇÕES CLÍNICAS (PWA OFFLINE)
 Dr. Ricardo Laudares S. Zordan — CRM 293854/SP
 ==============================================================
 
-VERSÃO DO PACOTE: v{version} (cache: {cache_name})
+VERSÃO DO PACOTE: {tag} (cache: {cache_name})
+CONTEÚDO: {cards_count} prescrições clínicas • {exams_count} folhas de exames TUSS
 GERADO EM: {updated_at}
 
 ACESSO ONLINE PERMANENTE (GOOGLE CHROME)
@@ -46,7 +47,7 @@ https://github.com/riclaudares-spec/PrescSOS/releases/latest
 
 COMO USAR ESTE PACOTE ZIP
 -------------------------
-1. Extraia todos os arquivos desta pasta mantendo a subpasta assets/.
+1. Extraia todos os arquivos desta pasta mantendo as subpastas icons/ e assets/.
 2. Para uso como PWA instalável (offline-first com Service Worker), sirva a
    pasta por HTTPS (GitHub Pages, Netlify, Cloudflare Pages ou servidor local
    em http://localhost).
@@ -68,15 +69,16 @@ def read_current_build() -> tuple[str, int]:
     match = CACHE_PATTERN.search(text)
     if not match:
         raise ValueError(
-            f"Não foi possível localizar CACHE_NAME no formato 'prescsos-v<N>' em {SW_PATH}"
+            f"Não foi possível localizar CACHE_NAME no formato 'pressos-v<N>' em {SW_PATH}"
         )
     return text, int(match.group(2))
 
 
 def update_sw_and_version(build_number: int, sw_text: str, write_files: bool) -> dict:
     now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-    cache_name = f"prescsos-v{build_number}"
-    version_str = f"1.0.{build_number}"
+    cache_name = f"pressos-v{build_number}"
+    version_str = str(build_number)
+    tag_str = f"v{build_number}"
 
     existing_meta: dict = {}
     if VERSION_JSON_PATH.exists():
@@ -85,8 +87,15 @@ def update_sw_and_version(build_number: int, sw_text: str, write_files: bool) ->
         except json.JSONDecodeError:
             existing_meta = {}
 
+    cards_count = int(existing_meta.get("cardsCount", 639))
+    exams_count = int(existing_meta.get("examsCount", 180))
+
     if write_files:
-        new_sw_text, count = CACHE_PATTERN.subn(rf"\g<1>{build_number}\g<3>", sw_text, count=1)
+        new_sw_text, count = CACHE_PATTERN.subn(
+            rf"const CACHE_NAME = 'pressos-v{build_number}';",
+            sw_text,
+            count=1,
+        )
         if count != 1:
             raise RuntimeError("Falha ao atualizar CACHE_NAME em public/sw.js")
         SW_PATH.write_text(new_sw_text, encoding="utf-8")
@@ -94,8 +103,11 @@ def update_sw_and_version(build_number: int, sw_text: str, write_files: bool) ->
         meta = {
             "app": "PrescSOS",
             "version": version_str,
+            "tag": tag_str,
             "buildNumber": build_number,
             "cacheName": cache_name,
+            "cardsCount": cards_count,
+            "examsCount": exams_count,
             "updatedAt": now_iso,
             "author": "Dr. Ricardo Laudares S. Zordan — CRM 293854/SP",
             "repository": "https://github.com/riclaudares-spec/PrescSOS",
@@ -106,15 +118,21 @@ def update_sw_and_version(build_number: int, sw_text: str, write_files: bool) ->
         )
         return meta
 
-    # Modo --no-bump: mantém timestamp existente se já estiver sincronizado
-    if existing_meta.get("buildNumber") == build_number and existing_meta.get("cacheName") == cache_name:
+    if (
+        existing_meta.get("buildNumber") == build_number
+        and existing_meta.get("cacheName") == cache_name
+        and existing_meta.get("tag") == tag_str
+    ):
         return existing_meta
 
     meta = {
         "app": "PrescSOS",
         "version": version_str,
+        "tag": tag_str,
         "buildNumber": build_number,
         "cacheName": cache_name,
+        "cardsCount": cards_count,
+        "examsCount": exams_count,
         "updatedAt": existing_meta.get("updatedAt", now_iso),
         "author": "Dr. Ricardo Laudares S. Zordan — CRM 293854/SP",
         "repository": "https://github.com/riclaudares-spec/PrescSOS",
@@ -133,22 +151,23 @@ def build_pwa_zip(zip_out: Path, meta: dict) -> tuple[Path, int, str]:
         if not path.is_file():
             continue
         rel = path.relative_to(PUBLIC_DIR)
-        # Exclui arquivos ocultos (.nojekyll) e a pasta releases/ (o PDF é publicado como asset separado)
         if rel.parts[0] == "releases" or rel.name.startswith("."):
             continue
         files_to_include.append(path)
 
     with zipfile.ZipFile(zip_out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for file_path in files_to_include:
-            arcname = f"prescsos-pwa/{file_path.relative_to(PUBLIC_DIR).as_posix()}"
+            arcname = f"ricardo_pwa/{file_path.relative_to(PUBLIC_DIR).as_posix()}"
             zf.write(file_path, arcname=arcname)
 
         readme_text = README_IN_ZIP.format(
-            version=meta["version"],
+            tag=meta["tag"],
             cache_name=meta["cacheName"],
+            cards_count=meta.get("cardsCount", 639),
+            exams_count=meta.get("examsCount", 180),
             updated_at=meta["updatedAt"],
         )
-        zf.writestr("prescsos-pwa/LEIA-ME_INSTALACAO.txt", readme_text.encode("utf-8"))
+        zf.writestr("ricardo_pwa/LEIA-ME_INSTALACAO.txt", readme_text.encode("utf-8"))
 
     sha256 = hashlib.sha256(zip_out.read_bytes()).hexdigest()
     size_bytes = zip_out.stat().st_size
@@ -165,10 +184,10 @@ def write_github_outputs(outputs: dict[str, str]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Versiona o Service Worker do PrescSOS e empacota prescsos-pwa.zip")
+    parser = argparse.ArgumentParser(description="Versiona o Service Worker do PrescSOS e empacota ricardo_pwa.zip")
     parser.add_argument("--no-bump", action="store_true", help="Não incrementa o número da versão; apenas empacota o ZIP")
     parser.add_argument("--set-version", type=int, default=None, help="Define explicitamente o número da versão do cache (N)")
-    parser.add_argument("--zip-out", type=Path, default=REPO_ROOT / "dist" / "prescsos-pwa.zip", help="Caminho de saída do ZIP")
+    parser.add_argument("--zip-out", type=Path, default=REPO_ROOT / "dist" / "ricardo_pwa.zip", help="Caminho de saída do ZIP")
     parser.add_argument("--skip-zip", action="store_true", help="Apenas atualiza sw.js e version.json sem gerar ZIP")
     parser.add_argument("--github-output", action="store_true", help="Grava variáveis de saída em $GITHUB_OUTPUT")
     args = parser.parse_args()
@@ -188,9 +207,11 @@ def main() -> int:
 
     result = {
         "version": meta["version"],
-        "tag": f"v{meta['version']}",
+        "tag": meta["tag"],
         "build_number": str(meta["buildNumber"]),
         "cache_name": meta["cacheName"],
+        "cards_count": str(meta.get("cardsCount", 639)),
+        "exams_count": str(meta.get("examsCount", 180)),
         "updated_at": meta["updatedAt"],
     }
 

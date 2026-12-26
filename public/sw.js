@@ -1,9 +1,8 @@
-/* PrescSOS Service Worker — Offline-First com Auto-Update
- * Versão gerenciada automaticamente por scripts/bump_sw_version.py
+/* PrescSOS Service Worker v151 — Offline-First com Auto-Update
+ * Invalida caches anteriores (v135/v136/...) e notifica clientes ativos.
  */
-const CACHE_NAME = 'prescsos-v136';
-
-const PRECACHE_ASSETS = [
+const CACHE_NAME = 'pressos-v151';
+const ASSETS = [
   './',
   './index.html',
   './download.html',
@@ -12,6 +11,8 @@ const PRECACHE_ASSETS = [
   './apoio-diagnostico.html',
   './manifest.json',
   './version.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
   './assets/icon-192.png',
   './assets/icon-512.png'
 ];
@@ -20,10 +21,11 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
       cache.addAll(
-        PRECACHE_ASSETS.map((url) => new Request(url, { cache: 'reload' }))
+        ASSETS.map((url) => new Request(url, { cache: 'reload' }))
       )
     )
   );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -33,8 +35,8 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
+            .filter((k) => k !== CACHE_NAME)
+            .map((k) => caches.delete(k))
         )
       )
       .then(() => self.clients.claim())
@@ -66,7 +68,6 @@ self.addEventListener('message', (event) => {
 function shouldBypassCache(url) {
   if (url.origin !== self.location.origin) return true;
   const path = url.pathname.toLowerCase();
-  // Evita armazenar PDFs grandes (ex.: prescsos-guia.pdf) ou pacotes ZIP no cache do SW
   if (path.includes('/releases/') || path.endsWith('.pdf') || path.endsWith('.zip')) {
     return true;
   }
@@ -95,7 +96,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (shouldBypassCache(url)) return;
 
-  // version.json: sempre network-first para detecção rápida de novas versões
   if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('version.json')) {
     event.respondWith(
       fetch(request, { cache: 'no-store' })
@@ -111,7 +111,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navegações (HTML): network-first com timeout curto para abrir instantaneamente em Wi-Fi instável ou offline
   if (request.mode === 'navigate') {
     event.respondWith(
       fetchWithTimeout(request, 3000)
@@ -129,7 +128,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Demais assets estáticos: stale-while-revalidate (instantâneo + atualização em segundo plano)
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)
@@ -141,7 +139,6 @@ self.addEventListener('fetch', (event) => {
           return resp;
         })
         .catch(() => cached);
-
       return cached || networkFetch;
     })
   );

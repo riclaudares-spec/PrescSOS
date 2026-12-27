@@ -4,4 +4,5 @@ compatibility_date = "2026-12-27"
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGIN = "https://riclaudares-spec.github.io"
+# Deixe vazio para CORS dinâmico (GitHub Pages https://riclaudares-spec.github.io + previews + PWA)
+ALLOWED_ORIGIN = ""

@@ -1,20 +1,25 @@
 /**
  * prescsos_cloudflare_worker.js — Proxy Seguro e Gratuito para PrescSOS (PrescIA + ECG-IA)
+ * Compatível com chaves novas do Google AI Studio (AQ....), Vertex AI Express (AQ....) e chaves legadas (AIza...).
  *
- * Publicado via Wrangler CLI em cloudflare-worker/ (Plano Gratuito — até 100.000 req/dia):
- * - Secret: GEMINI_API_KEY (gravado com `wrangler secret put GEMINI_API_KEY`, nunca no Git)
- * - Var:    ALLOWED_ORIGIN = https://riclaudares-spec.github.io
+ * Como publicar / atualizar no Cloudflare:
+ * 1. Acesse https://dash.cloudflare.com -> Workers & Pages -> prescsos-ai-proxy -> Edit code
+ * 2. Cole TODO este código -> Deploy (ou execute `npx wrangler deploy` em cloudflare-worker/)
+ * 3. Em Settings -> Variables and Secrets -> GEMINI_API_KEY (Secret) -> salve sua chave AQ... (ou AIza...)
+ *    (NUNCA coloque a chave em texto aberto no GitHub Pages!)
+ * 4. (Opcional) ALLOWED_ORIGIN: deixe vazio para permitir GitHub Pages + previews + PWA,
+ *    ou defina https://riclaudares-spec.github.io
  */
 
 const FALLBACK_MODELS = [
   "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
-  "gemini-3.8-flash",
+  "gemini-2.0-flash",
 ];
-const DAILY_LIMIT_PER_IP = 25;
+const DAILY_LIMIT_PER_IP = 40;
 
-// Contador leve por IP (reinicia a cada reciclagem do isolate / dia UTC)
 const ipUsage = new Map();
 
 function getCorsHeaders(origin, allowedOrigin) {
@@ -25,7 +30,7 @@ function getCorsHeaders(origin, allowedOrigin) {
     (origin.startsWith("http://localhost") || origin.startsWith("http://127.0.0.1"));
   if (configured) {
     allow = origin === configured || isLocal ? origin : configured;
-  } else if (origin && (origin.endsWith(".github.io") || isLocal)) {
+  } else if (origin) {
     allow = origin;
   }
   return {
@@ -45,15 +50,25 @@ function checkRateLimit(ip) {
   return true;
 }
 
-function adaptPayloadForModel(payload, model) {
-  if (!payload || typeof payload !== "object") return payload;
-  // Modelos Gemini 3.5+ rejeitam thinkingBudget (parâmetro do 2.5); adaptamos mantendo baixa latência
-  if (/^gemini-3\.[5-9]/.test(model) && payload.generationConfig && payload.generationConfig.thinkingConfig) {
+function buildPayloadForModel(payload, model) {
+  if (!model.includes("2.5") && payload && payload.generationConfig && payload.generationConfig.thinkingConfig) {
     const cloned = JSON.parse(JSON.stringify(payload));
     delete cloned.generationConfig.thinkingConfig;
     return cloned;
   }
   return payload;
+}
+
+async function callGoogleEndpoint(url, apiKey, bodyStr) {
+  return fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": apiKey,
+    },
+    body: bodyStr,
+    signal: AbortSignal.timeout(18000),
+  });
 }
 
 export default {
@@ -66,14 +81,15 @@ export default {
     }
 
     if (request.method !== "POST") {
-      return new Response(JSON.stringify({ error: "Use POST." }), {
-        status: 405,
+      return new Response(JSON.stringify({ status: "ok", service: "prescsos-ai-proxy", use: "POST" }), {
+        status: request.method === "GET" ? 200 : 405,
         headers: { ...cors, "Content-Type": "application/json" },
       });
     }
 
-    if (!env.GEMINI_API_KEY) {
-      return new Response(JSON.stringify({ error: "Chave GEMINI_API_KEY não configurada no servidor." }), {
+    const apiKey = String(env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+    if (!apiKey) {
+      return new Response(JSON.stringify({ error: "Secret GEMINI_API_KEY não configurada no Cloudflare Worker." }), {
         status: 500,
         headers: { ...cors, "Content-Type": "application/json" },
       });
@@ -83,7 +99,7 @@ export default {
     if (!checkRateLimit(clientIp)) {
       return new Response(
         JSON.stringify({
-          error: "Limite diário compartilhado atingido neste aparelho. Ative seu código pessoal gratuito nas configurações da IA ou use o modo offline.",
+          error: "Limite diário compartilhado atingido neste aparelho. Ative sua chave pessoal nas configurações da IA ou use o modo offline.",
         }),
         { status: 429, headers: { ...cors, "Content-Type": "application/json" } }
       );
@@ -100,22 +116,34 @@ export default {
     }
 
     const requestedModel = (reqBody && reqBody.model) || FALLBACK_MODELS[0];
-    const payload = (reqBody && reqBody.payload) || reqBody;
+    const rawPayload = (reqBody && reqBody.payload) || reqBody;
     const modelsToTry = [requestedModel, ...FALLBACK_MODELS.filter((m) => m !== requestedModel)];
+    const isAqKey = apiKey.startsWith("AQ.");
 
     let lastStatus = 502;
     let lastText = "Falha temporária no serviço de IA.";
 
     for (const model of modelsToTry) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
-      const modelPayload = adaptPayloadForModel(payload, model);
+      const bodyStr = JSON.stringify(buildPayloadForModel(rawPayload, model));
+      const studioUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const vertexExpressUrl = `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`;
+
       try {
-        const resp = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(modelPayload),
-          signal: AbortSignal.timeout(20000),
-        });
+        // 1. Tenta Gemini API (Google AI Studio — aceita chaves AQ. e AIza via x-goog-api-key)
+        let resp = await callGoogleEndpoint(studioUrl, apiKey, bodyStr);
+
+        // 2. Se for chave AQ. vinculada ao Vertex AI Express (retorna 401/403 no Studio), tenta automaticamente o endpoint Express
+        if (!resp.ok && isAqKey && (resp.status === 401 || resp.status === 403)) {
+          const expressResp = await callGoogleEndpoint(vertexExpressUrl, apiKey, bodyStr);
+          if (expressResp.ok) {
+            resp = expressResp;
+          } else {
+            lastStatus = expressResp.status;
+            lastText = await expressResp.text();
+            continue;
+          }
+        }
+
         if (resp.ok) {
           const data = await resp.text();
           return new Response(data, {
@@ -123,9 +151,10 @@ export default {
             headers: { ...cors, "Content-Type": "application/json", "X-PrescSOS-Model": model },
           });
         }
+
         lastStatus = resp.status;
         lastText = await resp.text();
-        if (resp.status === 401 || resp.status === 403) break;
+        if (resp.status === 400) break;
       } catch (e) {
         lastText = e.message || String(e);
       }

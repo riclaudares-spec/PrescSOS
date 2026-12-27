@@ -27092,7 +27092,7 @@ function copyApsDoc(btn) {
       if (!opened) window.prescsosCopyKeyUrl(linkEl);
     };
   }
-  const FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.8-flash"];
+  const FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.0-flash"];
   let _popMode = "auto";
   let _catalog = null;
 
@@ -27601,15 +27601,24 @@ function copyApsDoc(btn) {
     let lastErr = "Falha na conexão com a API Gemini";
 
     const proxyUrl = (window.PRESCSOS_AI_PROXY_URL || "").trim();
-    const useProxy = !apiKey && !!proxyUrl;
-    for (const model of modelsToTry) {
+    const attempts = [];
+    if (apiKey) {
+      for (const m of modelsToTry) attempts.push({ model: m, viaProxy: false });
+      if (proxyUrl) attempts.push({ model: preferredModel || "gemini-2.5-flash", viaProxy: true });
+    } else if (proxyUrl) {
+      attempts.push({ model: preferredModel || "gemini-2.5-flash", viaProxy: true });
+      attempts.push({ model: "gemini-3.5-flash-lite", viaProxy: true });
+    }
+    for (const att of attempts) {
+      const model = att.model;
+      const useProxy = att.viaProxy;
       const payloadObj = {
         system_instruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: userPrompt }] }],
         generationConfig: {
           responseMimeType: "application/json",
           temperature: 0.2,
-          maxOutputTokens: 650
+          maxOutputTokens: 1200
         }
       };
       if (model.indexOf("2.5") !== -1) {
@@ -27617,20 +27626,25 @@ function copyApsDoc(btn) {
       }
       const url = useProxy
         ? proxyUrl
-        : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+        : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+      const reqHeaders = useProxy
+        ? { "Content-Type": "application/json" }
+        : { "Content-Type": "application/json", "x-goog-api-key": apiKey };
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 14000);
+      const timer = setTimeout(() => controller.abort(), 22000);
       try {
         const resp = await fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: reqHeaders,
           signal: controller.signal,
           body: JSON.stringify(useProxy ? { model: model, payload: payloadObj } : payloadObj)
         });
         clearTimeout(timer);
 
         if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
-          throw new Error("Chave da API inválida ou sem permissão (HTTP " + resp.status + ")");
+          lastErr = "Chave da API inválida ou sem permissão (HTTP " + resp.status + ")";
+          if (!useProxy && proxyUrl) continue;
+          throw new Error(lastErr);
         }
         if (resp.status === 404 || resp.status === 429 || resp.status >= 500) {
           lastErr = resp.status === 429 ? "Limite gratuito temporário atingido (HTTP 429)" : ("Modelo indisponível (HTTP " + resp.status + ")");
@@ -30263,7 +30277,7 @@ document.addEventListener("keydown", function(e) {
   const LS_KEY = "precsos_gemini_api_key";
   const LS_MODEL = "precsos_gemini_model";
   const KEY_URL = "https://aistudio.google.com/apikey";
-  const ECG_FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.8-flash"];
+  const ECG_FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.0-flash"];
   let _ecgBase64 = "";
   let _ecgMime = "image/jpeg";
 
@@ -30526,11 +30540,20 @@ document.addEventListener("keydown", function(e) {
     const savedModel = localStorage.getItem(LS_MODEL) || "gemini-2.5-flash";
     const modelsToTry = [savedModel].concat(ECG_FALLBACK_MODELS.filter(m => m !== savedModel));
 
+    const ecgAttempts = [];
+    if (apiKey) {
+      for (const m of modelsToTry) ecgAttempts.push({ model: m, viaProxy: false });
+      if (proxyUrl) ecgAttempts.push({ model: savedModel || "gemini-2.5-flash", viaProxy: true });
+    } else if (proxyUrl) {
+      ecgAttempts.push({ model: savedModel || "gemini-2.5-flash", viaProxy: true });
+      ecgAttempts.push({ model: "gemini-3.5-flash-lite", viaProxy: true });
+    }
     let lastErr = "";
-    for (let i = 0; i < modelsToTry.length; i++) {
-      const m = modelsToTry[i];
+    for (let i = 0; i < ecgAttempts.length; i++) {
+      const m = ecgAttempts[i].model;
+      const callViaProxy = ecgAttempts[i].viaProxy;
       try {
-        const genCfg = { temperature: 0.1, maxOutputTokens: 750, responseMimeType: "application/json" };
+        const genCfg = { temperature: 0.1, maxOutputTokens: 1200, responseMimeType: "application/json" };
         if (m.indexOf("2.5") !== -1) {
           genCfg.thinkingConfig = { thinkingBudget: 0 };
         }
@@ -30545,13 +30568,16 @@ document.addEventListener("keydown", function(e) {
           }],
           generationConfig: genCfg
         };
-        const url = useProxy
+        const url = callViaProxy
           ? proxyUrl
-          : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent?key=" + encodeURIComponent(apiKey);
+          : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent";
+        const reqHeaders = callViaProxy
+          ? { "Content-Type": "application/json" }
+          : { "Content-Type": "application/json", "x-goog-api-key": apiKey };
         const resp = await fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(useProxy ? { model: m, payload: payloadObj } : payloadObj)
+          headers: reqHeaders,
+          body: JSON.stringify(callViaProxy ? { model: m, payload: payloadObj } : payloadObj)
         });
         if (!resp.ok) {
           lastErr = "HTTP " + resp.status;

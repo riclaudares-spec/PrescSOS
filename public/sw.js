@@ -1,7 +1,7 @@
-/* PrescSOS Service Worker v190 — Offline-First com Auto-Update
+/* PrescSOS Service Worker v191 — Offline-First com Auto-Update
  * Invalida caches anteriores (v135/v136/v151/...) e notifica clientes ativos.
  */
-const CACHE_NAME = 'pressos-v190';
+const CACHE_NAME = 'pressos-v191';
 const ASSETS = [
   './',
   './index.html',
@@ -113,7 +113,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetchWithTimeout(request, 3000)
+      fetchWithTimeout(request, 8000)
         .then((resp) => {
           if (resp && resp.status === 200) {
             const copy = resp.clone();

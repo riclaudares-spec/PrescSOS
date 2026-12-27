@@ -21,6 +21,7 @@ const FALLBACK_MODELS = [
 const DAILY_LIMIT_PER_IP = 40;
 
 const ipUsage = new Map();
+const unavailableModels = new Set();
 
 function getCorsHeaders(origin, allowedOrigin) {
   let allow = "*";
@@ -117,7 +118,9 @@ export default {
 
     const requestedModel = (reqBody && reqBody.model) || FALLBACK_MODELS[0];
     const rawPayload = (reqBody && reqBody.payload) || reqBody;
-    const modelsToTry = [requestedModel, ...FALLBACK_MODELS.filter((m) => m !== requestedModel)];
+    const allModels = [requestedModel, ...FALLBACK_MODELS.filter((m) => m !== requestedModel)];
+    const availableFirst = allModels.filter((m) => !unavailableModels.has(m));
+    const modelsToTry = availableFirst.length ? availableFirst : allModels;
     const isAqKey = apiKey.startsWith("AQ.");
 
     let lastStatus = 502;
@@ -152,6 +155,9 @@ export default {
           });
         }
 
+        if (resp.status === 404) {
+          unavailableModels.add(model);
+        }
         lastStatus = resp.status;
         lastText = await resp.text();
         if (resp.status === 400) break;

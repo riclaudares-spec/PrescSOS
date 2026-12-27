@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PrescSOS v151 — Download e Instalação (PWA, Chrome e PDF)</title>
-  <meta name="description" content="Instale o PrescSOS v151 (639 prescrições clínicas e 180 folhas de exames TUSS — Dr. Ricardo Laudares S. Zordan, CRM 293854/SP) no Android, iOS ou Desktop, acesse no Chrome ou baixe o guia completo em PDF." />
+  <title>PrescSOS v172 — Download e Instalação (PWA, Chrome e PDF)</title>
+  <meta name="description" content="Instale o PrescSOS v172 (645 prescrições clínicas, 646 fichas pós-alta, 180 folhas de exames TUSS, PrescIA e ECG-IA — Dr. Ricardo Laudares S. Zordan, CRM 293854/SP) no Android, iOS ou Desktop, acesse no Chrome ou baixe o guia completo em PDF." />
   <meta name="theme-color" content="#0F4C5C" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
@@ -411,29 +411,30 @@
         </a>
         <span class="version-pill" id="version-badge">
           <span class="version-dot"></span>
-          <span id="version-text">v151 • Offline-First</span>
+          <span id="version-text">v172 • IA Pronta + Offline</span>
         </span>
       </div>
 
       <h1>Acesse no Chrome ou instale o App Offline no seu celular</h1>
       <p class="lead">
-        Guia clínico completo de prescrições, protocolos de emergência (ACLS/PALS 2025), <strong>PrescIA</strong>,
-        calculadoras, orientações de alta e pedidos de exames com código TUSS —
+        Guia clínico completo com <strong>PrescIA</strong> e <strong>ECG-IA</strong> prontos para uso (online via proxy seguro + motor 100% offline),
+        protocolos ACLS/PALS 2025, 244 calculadoras de dose/peso, orientações pós-alta e pedidos de exames TUSS —
         <strong>Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)</strong>.
       </p>
 
       <div class="stats-row">
-        <span class="stat-chip">Versão v151</span>
-        <span class="stat-chip">639 prescrições clínicas</span>
+        <span class="stat-chip">Versão v172</span>
+        <span class="stat-chip">645 prescrições clínicas</span>
+        <span class="stat-chip">646 fichas pós-alta</span>
         <span class="stat-chip">180 folhas de exames TUSS</span>
-        <span class="stat-chip">100% Offline no plantão</span>
+        <span class="stat-chip">PrescIA + ECG-IA Prontas</span>
       </div>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="./index.html">Abrir PrescSOS v151 no Chrome</a>
+        <a class="btn btn-primary" href="./index.html">Abrir PrescSOS v172 no Chrome</a>
         <button class="btn btn-white" id="install-pwa-btn" type="button">Instalar App (PWA)</button>
-        <a class="btn btn-outline-light" href="https://github.com/riclaudares-spec/PrescSOS/releases/tag/v151" target="_blank" rel="noopener">
-          Release v151 no GitHub
+        <a class="btn btn-outline-light" href="https://github.com/riclaudares-spec/PrescSOS/releases/tag/v172" target="_blank" rel="noopener">
+          Release v172 no GitHub
         </a>
       </div>
       <div class="status-note" id="install-status"></div>
@@ -442,30 +443,30 @@
 
   <main class="container">
     <section class="card" aria-labelledby="downloads-heading">
-      <h2 id="downloads-heading">Downloads Diretos — Release v151 (Link Público)</h2>
-      <p class="subtitle">Arquivos oficiais da versão <strong>v151</strong> (639 prescrições clínicas e 180 folhas de exames TUSS) publicados via GitHub Releases.</p>
+      <h2 id="downloads-heading">Downloads Diretos — Release v172 (Link Público)</h2>
+      <p class="subtitle">Arquivos oficiais da versão <strong>v172</strong> (645 prescrições clínicas, 646 fichas pós-alta e 180 folhas de exames TUSS) publicados via GitHub Releases.</p>
 
       <div class="downloads-grid">
         <div class="dl-box">
           <div>
-            <span class="dl-badge">PWA Offline v151 • ZIP</span>
+            <span class="dl-badge">PWA Offline v172 • ZIP</span>
             <h3>Pacote Web App (ricardo_pwa.zip)</h3>
-            <p>Pacote completo pronto para uso offline, arquivo local ou publicação própria em HTTPS (HTML v151, manifest, Service Worker <code>pressos-v151</code> e ícones).</p>
+            <p>Pacote completo pronto para uso offline ou publicação própria em HTTPS (HTML v172 com PrescIA + ECG-IA prontas, manifest, Service Worker <code>pressos-v172</code> e ícones).</p>
           </div>
-          <a class="btn btn-primary" href="https://github.com/riclaudares-spec/PrescSOS/releases/download/v151/ricardo_pwa.zip">
-            Baixar ricardo_pwa.zip (v151)
+          <a class="btn btn-primary" href="https://github.com/riclaudares-spec/PrescSOS/releases/download/v172/ricardo_pwa.zip">
+            Baixar ricardo_pwa.zip (v172)
           </a>
         </div>
 
         <div class="dl-box">
           <div>
-            <span class="dl-badge">Livro / Guia v151 • PDF</span>
+            <span class="dl-badge">Livro / Guia v172 • PDF</span>
             <h3>Guia Clínico Completo (ricardo.pdf)</h3>
-            <p>Versão completa v151 em PDF A4 com 639 prescrições clínicas e 180 folhas de exames TUSS para leitura offline em tablets ou impressão.</p>
+            <p>Versão completa v172 em PDF A4 com 645 prescrições clínicas, 646 orientações pós-alta e 180 folhas de exames TUSS para consulta offline ou impressão.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <a class="btn btn-white" style="border:1px solid var(--border);" href="https://github.com/riclaudares-spec/PrescSOS/releases/download/v151/ricardo.pdf">
-              Baixar ricardo.pdf (Release v151)
+            <a class="btn btn-white" style="border:1px solid var(--border);" href="https://github.com/riclaudares-spec/PrescSOS/releases/download/v172/ricardo.pdf">
+              Baixar ricardo.pdf (Release v172)
             </a>
             <a class="btn btn-secondary" href="./releases/prescsos-guia.pdf" download="ricardo.pdf">
               Abrir / Baixar PDF Direto
@@ -477,31 +478,30 @@
           <div>
             <span class="dl-badge">Acesso Rápido • Web</span>
             <h3>Atalhos Clínicos Diretos</h3>
-            <p>Abra imediatamente o app principal ou acesse os protocolos de emergência e o PrescIA.</p>
+            <p>Abra imediatamente o app principal, o assistente PrescIA ou os protocolos de PCR.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
+            <a class="btn btn-secondary" href="./apoio-diagnostico.html">PrescIA (IA Ativa + Offline)</a>
             <a class="btn btn-secondary" href="./pcr.html">Protocolo PCR — AHA 2025</a>
-            <a class="btn btn-secondary" href="./apoio-diagnostico.html">PrescIA (Apoio Diagnóstico)</a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="card" aria-labelledby="whatsnew-heading">
-      <h2 id="whatsnew-heading">Novidades Consolidadas na Versão v151</h2>
-      <p class="subtitle">Principais avanços de conteúdo clínico, exames TUSS e usabilidade mobile no plantão.</p>
+      <h2 id="whatsnew-heading">Novidades Consolidadas na Versão v172</h2>
+      <p class="subtitle">Evoluções acumuladas de interface mobile, IA clínica e protocolos de emergência.</p>
       <ul class="highlights">
-        <li><strong>639 prescrições clínicas individuais</strong> com 1ª linha limpa pronta para copiar/colar, alternativas padronizadas e quantidade/apresentação alinhada à direita sem quebra de linha.</li>
-        <li><strong>+35 novos cards de Dermatologia na APS</strong> (<em>Guia de Dermatologia na APS 2026</em> / SBD / RENAME 2024 / PCDT MS) e <strong>+35 novos cards do Tratado ABRAMEDE 2025</strong> auditados para diretrizes 2024–2026.</li>
-        <li><strong>180 folhas de exames com código TUSS</strong> (+28 novas folhas: 12 Dermatologia APS + 16 ABRAMEDE 2025), vinculadas a 100% dos novos cards e com 0 links quebrados.</li>
-        <li><strong>7 guias individuais de Toxíndromes</strong> (Opioide, Colinérgica, Anticolinérgica, Simpatomimética, Sedativo-Hipnótica, Serotoninérgica e Paracetamol) + hub ampliado de Intoxicações Exógenas e Animais Peçonhentos.</li>
-        <li><strong>UX Mobile padronizada (Inter 100%):</strong> barra inferior fixa (<em>Início, Buscar, Calc, Menu</em>), tela inicial limpa espelhando o menu, <strong>PrescIA</strong>, algoritmo SRI/IOT com cálculo superior e botão <em>Limpar</em>, e busca inteligente tolerante a erros ortográficos.</li>
+        <li><strong>PrescIA e ECG-IA com IA Pronta para Uso:</strong> integradas ao proxy seguro em Cloudflare Workers (<em>IA Ativa</em>) com fallback automático para o <strong>Motor Offline</strong> e Checklist Guiado de ECG 100% offline.</li>
+        <li><strong>Nova Tela Inicial Mobile:</strong> grade de 3 cartões verticais (<em>PrescIA</em>, <em>ECG-IA</em> e <em>PCR (AHA)</em>) acima de <em>1. Sala Vermelha</em> (<em>SRI / IOT</em> + <em>Calculadoras</em>), toggles fechados em <em>2. Pronto-Socorro &amp; Calculadoras</em> (Adulto 20, Pediatria 14, Calculadoras 8) e <em>3. Ferramentas</em> (Guia de Exames, Orientações Pós-Alta, 21 Modelos APS e Carteira Vacinal PNI/CRIE separada).</li>
+        <li><strong>Abertura Unificada em Modal Sobreposto:</strong> todas as guias abrem no mesmo modal (<code>← Início / ← Voltar</code> + <code>✕</code>) com a barra inferior fixa sempre visível.</li>
+        <li><strong>645 prescrições clínicas + 646 fichas individuais de pós-alta + 180 folhas TUSS:</strong> Choque e DVA (Adulto e Pediatria) separados em 6 etiologias individuais cada e 244 calculadoras DOSE / PESO com modal de preparo/diluição.</li>
       </ul>
     </section>
 
     <section class="card" id="guia-instalacao" aria-labelledby="install-heading">
       <h2 id="install-heading">Instalação Guiada (Android, iOS e Desktop)</h2>
-      <p class="subtitle">Selecione seu dispositivo para instalar o PrescSOS v151 como aplicativo nativo em tela cheia e uso 100% offline.</p>
+      <p class="subtitle">Selecione seu dispositivo para instalar o PrescSOS v172 como aplicativo nativo em tela cheia e uso 100% offline.</p>
 
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="android" role="tab" aria-selected="true" type="button">Android (Chrome)</button>
@@ -511,7 +511,7 @@
 
       <div class="tab-panel active" id="tab-android" role="tabpanel">
         <ol class="steps">
-          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS v151 no Google Chrome</strong></a>.</div></li>
+          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS v172 no Google Chrome</strong></a>.</div></li>
           <li><span class="step-num">2</span><div>Toque no botão <strong>"Instalar App (PWA)"</strong> acima ou no menu <strong>⋮</strong> (canto superior direito do Chrome).</div></li>
           <li><span class="step-num">3</span><div>Selecione <strong>"Instalar aplicativo"</strong> (ou <em>"Adicionar à tela inicial"</em>) e confirme em <strong>"Instalar"</strong>.</div></li>
           <li><span class="step-num">4</span><div>Pronto! O ícone <strong>PrescSOS</strong> aparecerá junto aos seus apps, abrirá em tela cheia e funcionará mesmo sem internet no plantão.</div></li>
@@ -520,7 +520,7 @@
 
       <div class="tab-panel" id="tab-ios" role="tabpanel">
         <ol class="steps">
-          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS v151 no navegador Safari</strong></a> (no iPhone/iPad a instalação PWA exige o Safari).</div></li>
+          <li><span class="step-num">1</span><div>Abra o <a href="./index.html"><strong>PrescSOS v172 no navegador Safari</strong></a> (no iPhone/iPad a instalação PWA exige o Safari).</div></li>
           <li><span class="step-num">2</span><div>Toque no botão <strong>Compartilhar</strong> (ícone de quadrado com seta para cima na barra inferior).</div></li>
           <li><span class="step-num">3</span><div>Role as opções e toque em <strong>"Adicionar à Tela de Início"</strong>.</div></li>
           <li><span class="step-num">4</span><div>Confirme o nome <strong>PrescSOS</strong> e toque em <strong>"Adicionar"</strong>. O aplicativo abrirá em tela cheia e offline.</div></li>
@@ -529,7 +529,7 @@
 
       <div class="tab-panel" id="tab-desktop" role="tabpanel">
         <ol class="steps">
-          <li><span class="step-num">1</span><div>Acesse o <a href="./index.html"><strong>PrescSOS v151 no Google Chrome ou Microsoft Edge</strong></a>.</div></li>
+          <li><span class="step-num">1</span><div>Acesse o <a href="./index.html"><strong>PrescSOS v172 no Google Chrome ou Microsoft Edge</strong></a>.</div></li>
           <li><span class="step-num">2</span><div>Clique no ícone de <strong>Instalar aplicativo</strong> no canto direito da barra de endereços (ou clique em <strong>"Instalar App (PWA)"</strong> no topo desta página).</div></li>
           <li><span class="step-num">3</span><div>Confirme clicando em <strong>"Instalar"</strong>. O PrescSOS ganhará janela própria e atalho na área de trabalho / barra de tarefas.</div></li>
         </ol>
@@ -547,7 +547,7 @@
 
       <div class="meta-list">
         <div class="meta-item">
-          <strong>Auto-Update Inteligente (pressos-v151)</strong>
+          <strong>Auto-Update Inteligente (pressos-v172)</strong>
           Quando novas prescrições ou correções são publicadas, o Service Worker invalida o cache antigo automaticamente e exibe o aviso <em>"Nova versão disponível"</em>.
         </div>
         <div class="meta-item">
@@ -560,7 +560,7 @@
   </main>
 
   <footer>
-    <strong>PrescSOS v151 — Prescrições Clínicas</strong> • Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)<br />
+    <strong>PrescSOS v172 — Prescrições Clínicas</strong> • Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)<br />
     Material de apoio clínico para médicos habilitados • <a href="https://github.com/riclaudares-spec/PrescSOS" target="_blank" rel="noopener">Repositório GitHub</a>
   </footer>
 
@@ -641,7 +641,7 @@
 
       window.addEventListener('appinstalled', () => {
         deferredPrompt = null;
-        showStatus('PrescSOS v151 instalado com sucesso! Você já pode abri-lo pela tela inicial do dispositivo.');
+        showStatus('PrescSOS v172 instalado com sucesso! Você já pode abri-lo pela tela inicial do dispositivo.');
       });
 
       if (installBtn) {

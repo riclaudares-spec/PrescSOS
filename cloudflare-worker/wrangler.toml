@@ -1,0 +1,7 @@
+name = "prescsos-ai-proxy"
+main = "prescsos_cloudflare_worker.js"
+compatibility_date = "2026-12-27"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://riclaudares-spec.github.io"

@@ -135,11 +135,10 @@ jobs:
           - **Cache Service Worker:** \`${CACHE_NAME}\` (invalidação automática de versões anteriores + aviso *"Nova versão disponível"*)
 
           ## Novidades Consolidadas (${TAG})
-          - UX mobile padronizada (fonte 100% Inter, tela inicial limpa espelhando o menu, barra inferior fixa, **PrescIA**, algoritmo SRI/IOT com cálculo superior e botão Limpar, `.rx-qty` alinhado à lateral direita).
-          - **7 guias individuais de Toxíndromes** + hub ampliado de Intoxicações Exógenas e Animais Peçonhentos.
-          - **+35 novos cards de Dermatologia na APS** (*Guia de Dermatologia na APS 2026* / SBD / RENAME 2024 / PCDT MS).
-          - **+35 novos cards do Tratado ABRAMEDE 2025** auditados para diretrizes 2024–2026 (AHA 2025, MS NT nº 8/2022, PCDT 2024, ATLS/AANS, SBC/SCAI, NCS).
-          - **+28 novas folhas de exames TUSS** (12 Derm APS + 16 ABRAMEDE 2025), totalizando **${EXAMS_COUNT} folhas** com 0 links quebrados.
+          - **PrescIA e ECG-IA com IA Pronta para Uso** via proxy seguro em Cloudflare Workers (\`prescsos-ai-proxy\`) + fallback automático para o **Motor Offline** e Checklist Guiado de ECG 100% offline.
+          - **Nova Tela Inicial Mobile:** 3 botões verticais (*PrescIA*, *ECG-IA*, *PCR (AHA)*) acima de *1. Sala Vermelha* (*SRI / IOT* + *Calculadoras*), toggles fechados em *2. Pronto-Socorro & Calculadoras* (Adulto 20, Pediatria 14, Calculadoras 8) e *3. Ferramentas* (Guia de Exames, Orientações Pós-Alta, 21 Modelos APS e Carteira Vacinal PNI/CRIE separada).
+          - **Abertura Unificada em Modal Sobreposto (\`#ps-subpage-modal\`):** todas as guias abrem no mesmo modal com barra inferior fixa visível.
+          - **${CARDS_COUNT} prescrições clínicas + 646 fichas individuais de pós-alta + ${EXAMS_COUNT} folhas de exames TUSS**, incluindo Choque/DVA (Adulto e Pediatria) em 6 etiologias individuais cada e 244 calculadoras DOSE / PESO com modal de preparo/diluição.
 
           ## Arquivos desta Release
           - **\`ricardo_pwa.zip\`** (espelho: \`prescsos-pwa.zip\`) — Pacote completo do PWA offline-first (SHA-256: \`${ZIP_SHA256}\`)

@@ -113,3 +113,34 @@
 </details>
 
 ---
+
+## Ciclo 2026-12-28 (janela: últimos 14 dias)
+
+- **Novas diretrizes/documentos detectados:** 1
+- **Status de revisão clínica:** `[ ] Pendente de revisão — Dr. Ricardo Laudares S. Zordan (CRM 293854/SP)`
+
+### Sociedades BR (1)
+
+- [ ] **[Outcomes and predictors of suppressive antibiotic therapy failure in orthopaedic implant-associated infections.](https://pubmed.ncbi.nlm.nih.gov/43192276/)**
+  - Fonte: *Sociedades Médicas BR (Indexadas PubMed) (The Brazilian journal of infectious diseases : an official publication of the Brazilian Society of…)* • Data: `2026 Nov-Dec`
+
+<details>
+<summary>Telemetria das fontes consultadas</summary>
+
+| Fonte | Status | Itens lidos |
+| :--- | :--- | :---: |
+| PubMed • Emergência / ACLS / Sepse | ok | 1 |
+| PubMed • Cardiologia / Pneumologia / Endocrinologia | ok | 5 |
+| PubMed • Infectologia / Pediatria / APS | ok | 6 |
+| Sociedades Médicas BR (Indexadas PubMed) | ok | 4 |
+| Ministério da Saúde • CONITEC / PCDT (Notícias) | ok | 5 |
+| Ministério da Saúde • CONITEC / PCDT (Portal) | ok | 4 |
+| SBD • Diretriz Oficial da Sociedade Brasileira de Diabetes | ok | 6 |
+| SBC • Sociedade Brasileira de Cardiologia (Diretrizes) | ok | 1 |
+| SBI • Sociedade Brasileira de Infectologia | ok | 6 |
+| SBEM • Sociedade Brasileira de Endocrinologia e Metabologia | ok | 0 |
+| SBP • Sociedade Brasileira de Pediatria | ok | 1 |
+
+</details>
+
+---

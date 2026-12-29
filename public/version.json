@@ -1,12 +1,12 @@
 {
   "app": "PrescSOS",
-  "version": "191",
-  "tag": "v191",
-  "buildNumber": 191,
-  "cacheName": "pressos-v191",
+  "version": "192",
+  "tag": "v192",
+  "buildNumber": 192,
+  "cacheName": "pressos-v192",
   "cardsCount": 645,
   "examsCount": 180,
-  "updatedAt": "2026-12-27T20:28:35Z",
+  "updatedAt": "2026-12-29T02:15:27Z",
   "author": "Dr. Ricardo Laudares S. Zordan — CRM 293854/SP",
   "repository": "https://github.com/riclaudares-spec/PrescSOS"
 }

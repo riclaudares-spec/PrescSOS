@@ -8458,13 +8458,13 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <span class="hma-sub">Fotografe ou envie o eletrocardiograma (ou use o checklist offline) para obter 1 a 5 hipóteses segundo SBC, AHA/ACC, ESC e PubMed</span>
 </div>
 <div class="hma-hdr-right">
-<span class="hma-mode-badge" id="ecg-mode-badge"><span class="hma-mode-dot"></span><span id="ecg-mode-text">Motor Offline</span></span>
-<button class="hma-cfg-btn" id="ecg-cfg-toggle" onclick="ecgToggleCfg()" type="button">Ativar IA Gratuita (1 min)</button>
+<span class="hma-mode-badge" id="ecg-mode-badge"><span class="hma-mode-dot"></span><span id="ecg-mode-text">IA Ativa (Pronta)</span></span>
+<button class="hma-cfg-btn" id="ecg-cfg-toggle" onclick="ecgToggleCfg()" type="button">Chave Própria</button>
 </div>
 </div>
 <div class="hma-cfg-drawer" id="ecg-cfg-drawer">
 <p class="hma-cfg-intro">
-<strong>Ative a IA gratuita em 3 passos (1 minuto, sem cartão):</strong> libera ao mesmo tempo a <strong>ECG-IA</strong> e a <strong>PrescIA</strong> neste aparelho.
+<strong>IA Pronta ativa (Gemini 3.8 Flash):</strong> você já pode usar a <strong>ECG-IA</strong> e a <strong>PrescIA</strong> imediatamente. Se preferir usar sua própria chave gratuita do Google (opcional), siga os 3 passos abaixo — e volte para a IA Pronta quando quiser.
       </p>
 <div class="hma-steps-box">
 <div class="hma-step-row">
@@ -8480,34 +8480,36 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </div>
 <div class="hma-step-row">
 <span class="hma-step-num">2</span>
-<div>Toque em <strong>Criar código</strong> (<em>Create API key</em>) e depois em <strong>Copiar</strong>.</div>
+<div>Toque em <strong>Criar chave de API</strong> (<em>Create API key</em>) e depois em <strong>Copiar</strong>.</div>
 </div>
 <div class="hma-step-row">
 <span class="hma-step-num">3</span>
-<div>Cole o código abaixo e toque em <strong>Ativar IA</strong>.</div>
+<div>Cole o código abaixo e toque em <strong>Salvar Chave Própria</strong> (fica salvo só no seu aparelho).</div>
 </div>
 </div>
 <div class="hma-cfg-grid">
 <div class="hma-cfg-field">
-<label for="ecg-api-key">Código gratuito do Google (salvo apenas neste aparelho)</label>
+<label for="ecg-api-key">Chave própria do Google (opcional · salva apenas neste aparelho)</label>
 <div class="hma-key-wrap">
-<input autocomplete="off" class="hma-cfg-input" id="ecg-api-key" placeholder="Cole aqui o código copiado (AIza...)" spellcheck="false" type="password"/>
+<input autocomplete="off" class="hma-cfg-input" id="ecg-api-key" placeholder="Cole sua chave do Google (AQ... ou AIza...)" spellcheck="false" type="password"/>
 <button class="hma-btn-sm hma-btn-test" onclick="ecgToggleKeyVis(this)" type="button">Mostrar</button>
 </div>
 </div>
 <div class="hma-cfg-field">
-<label for="ecg-api-model">Velocidade / Modelo (Gratuito)</label>
+<label for="ecg-api-model">Modelo Gemini</label>
 <select class="hma-cfg-select" id="ecg-api-model">
-<option value="gemini-2.5-flash">Gemini 2.5 Flash (Ultra-rápido · Visão)</option>
-<option value="gemini-2.0-flash">Gemini 2.0 Flash (Alternativa rápida)</option>
-<option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+<option value="gemini-3.8-flash">Gemini 3.8 Flash (Padrão · Recomendado)</option>
+<option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ultra-rápido)</option>
+<option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (Alternativa rápida)</option>
 </select>
 </div>
 </div>
 <div class="hma-cfg-actions">
-<button class="hma-btn-sm hma-btn-save" onclick="ecgSaveCfg()" type="button">Ativar IA</button>
-<button class="hma-btn-sm hma-btn-del" onclick="ecgClearKey()" type="button">Desativar</button>
+<button class="hma-btn-sm hma-btn-save" onclick="ecgSaveCfg()" type="button">Salvar Chave Própria</button>
+<button class="hma-btn-sm hma-btn-test" onclick="ecgTestKey()" type="button">Testar Conexão</button>
+<button class="hma-btn-sm hma-btn-del" onclick="ecgClearKey()" type="button">Voltar para IA Pronta</button>
 </div>
+<div class="hma-cfg-status" id="ecg-cfg-status"></div>
 <div class="hma-cfg-lgpd">
 <strong>Sigilo Médico / LGPD:</strong> corte ou oculte nome, CPF e prontuário do paciente antes de fotografar ou enviar o traçado do ECG.
       </div>
@@ -27092,7 +27094,49 @@ function copyApsDoc(btn) {
       if (!opened) window.prescsosCopyKeyUrl(linkEl);
     };
   }
-  const FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.0-flash"];
+  const DEFAULT_AI_MODEL = "gemini-3.8-flash";
+  const FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+
+  function _normalizeAiModel(m) {
+    const raw = String(m || "").trim();
+    if (!raw || /^gemini-(1\.5|2\.0|2\.5)-/i.test(raw)) return DEFAULT_AI_MODEL;
+    if (FALLBACK_MODELS.indexOf(raw) === -1) return DEFAULT_AI_MODEL;
+    return raw;
+  }
+
+  function _buildModelGenConfig(model, baseCfg) {
+    const cfg = Object.assign({}, baseCfg);
+    if (/^gemini-3\.8-/i.test(model)) {
+      cfg.thinkingConfig = { thinkingLevel: "low" };
+      cfg.maxOutputTokens = Math.max(cfg.maxOutputTokens || 2048, 2048);
+    } else {
+      delete cfg.thinkingConfig;
+      cfg.maxOutputTokens = Math.max(cfg.maxOutputTokens || 1200, 1200);
+    }
+    return cfg;
+  }
+
+  function _extractNonThoughtText(data) {
+    const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && Array.isArray(data.candidates[0].content.parts))
+      ? data.candidates[0].content.parts : [];
+    const main = parts.filter(p => p && !p.thought && typeof p.text === "string").map(p => p.text).join("").trim();
+    return main || (parts[0] && typeof parts[0].text === "string" ? parts[0].text.trim() : "");
+  }
+
+  function _parseJsonSafe(textOut) {
+    const cleaned = String(textOut || "").replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
+    try { return JSON.parse(cleaned); } catch (_) {
+      const a = cleaned.indexOf("{");
+      const b = cleaned.lastIndexOf("}");
+      if (a !== -1 && b > a) return JSON.parse(cleaned.slice(a, b + 1));
+      throw _;
+    }
+  }
+
+  window._prescsosNormalizeModel = _normalizeAiModel;
+  window._prescsosBuildGenConfig = _buildModelGenConfig;
+  window._prescsosExtractText = _extractNonThoughtText;
+  window._prescsosParseJson = _parseJsonSafe;
   let _popMode = "auto";
   let _catalog = null;
 
@@ -27597,17 +27641,18 @@ function copyApsDoc(btn) {
       "HMA do paciente:\n" + rawText + "\n\n" +
       "Lista de cartões de prescrição disponíveis no PrescSOS (formato id|título):\n" + compactList;
 
-    const modelsToTry = [preferredModel].concat(FALLBACK_MODELS.filter(m => m !== preferredModel));
+    const normPref = _normalizeAiModel(preferredModel);
+    const modelsToTry = [normPref].concat(FALLBACK_MODELS.filter(m => m !== normPref));
     let lastErr = "Falha na conexão com a API Gemini";
 
     const proxyUrl = (window.PRESCSOS_AI_PROXY_URL || "").trim();
     const attempts = [];
     if (apiKey) {
       for (const m of modelsToTry) attempts.push({ model: m, viaProxy: false });
-      if (proxyUrl) attempts.push({ model: preferredModel || "gemini-2.5-flash", viaProxy: true });
+      if (proxyUrl) attempts.push({ model: normPref, viaProxy: true });
     } else if (proxyUrl) {
-      attempts.push({ model: preferredModel || "gemini-2.5-flash", viaProxy: true });
-      attempts.push({ model: "gemini-3.5-flash-lite", viaProxy: true });
+      attempts.push({ model: normPref, viaProxy: true });
+      if (normPref !== "gemini-3.5-flash-lite") attempts.push({ model: "gemini-3.5-flash-lite", viaProxy: true });
     }
     for (const att of attempts) {
       const model = att.model;
@@ -27615,15 +27660,12 @@ function copyApsDoc(btn) {
       const payloadObj = {
         system_instruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        generationConfig: {
+        generationConfig: _buildModelGenConfig(model, {
           responseMimeType: "application/json",
           temperature: 0.2,
-          maxOutputTokens: 1200
-        }
+          maxOutputTokens: 2048
+        })
       };
-      if (model.indexOf("2.5") !== -1) {
-        payloadObj.generationConfig.thinkingConfig = { thinkingBudget: 0 };
-      }
       const url = useProxy
         ? proxyUrl
         : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
@@ -27631,7 +27673,7 @@ function copyApsDoc(btn) {
         ? { "Content-Type": "application/json" }
         : { "Content-Type": "application/json", "x-goog-api-key": apiKey };
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 22000);
+      const timer = setTimeout(() => controller.abort(), 28000);
       try {
         const resp = await fetch(url, {
           method: "POST",
@@ -27655,16 +27697,15 @@ function copyApsDoc(btn) {
           continue;
         }
 
+        const usedModel = (useProxy && resp.headers && resp.headers.get("X-PrescSOS-Model")) || model;
         const data = await resp.json();
-        const textOut = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]
-          ? data.candidates[0].content.parts[0].text : "";
+        const textOut = _extractNonThoughtText(data);
         if (!textOut) {
           lastErr = "Resposta vazia da API";
           continue;
         }
 
-        const cleanJson = textOut.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-        const parsed = JSON.parse(cleanJson);
+        const parsed = _parseJsonSafe(textOut);
         const rawHyps = Array.isArray(parsed.hypotheses) ? parsed.hypotheses : [];
         const cardMap = new Map(catalog.map(c => [c.id, c]));
         const validHyps = [];
@@ -27697,7 +27738,8 @@ function copyApsDoc(btn) {
 
         return {
           source: "gemini",
-          model,
+          model: usedModel,
+          viaProxy: useProxy,
           pop,
           redFlags: Array.isArray(parsed.red_flags) ? parsed.red_flags.filter(Boolean).slice(0, 4) : [],
           hypotheses: validHyps
@@ -27827,25 +27869,32 @@ function copyApsDoc(btn) {
     }
   };
 
-  window.hmaUpdateBadge = function() {
+  window.hmaUpdateBadge = function(skipPeerSync) {
     const key = (localStorage.getItem(LS_KEY) || "").trim();
     const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
     const badge = document.getElementById("hma-mode-badge");
     const text = document.getElementById("hma-mode-text");
+    const cfgBtn = document.getElementById("hma-cfg-toggle");
     const toggleWrap = document.getElementById("hma-offline-toggle");
     const forceOff = document.getElementById("hma-force-offline");
     const isForceOff = forceOff ? forceOff.checked : false;
 
     const hasAi = Boolean(key) || hasProxy;
     if (toggleWrap) toggleWrap.classList.toggle("visible", hasAi);
-    if (!badge || !text) return;
-
-    if (hasAi && !isForceOff) {
-      badge.classList.add("is-ai");
-      text.textContent = hasProxy && !key ? "IA Ativa (Pronta)" : "Gemini IA (Gratuito)";
-    } else {
-      badge.classList.remove("is-ai");
-      text.textContent = hasAi ? "Offline (Manual)" : "Motor Offline";
+    if (cfgBtn) {
+      cfgBtn.textContent = key ? "Chave Própria ✓" : (hasProxy ? "Chave Própria" : "Ativar IA Gratuita");
+    }
+    if (badge && text) {
+      if (hasAi && !isForceOff) {
+        badge.classList.add("is-ai");
+        text.textContent = key ? "Chave Própria (IA)" : "IA Ativa (Pronta)";
+      } else {
+        badge.classList.remove("is-ai");
+        text.textContent = hasAi ? "Offline (Manual)" : "Motor Offline";
+      }
+    }
+    if (!skipPeerSync && typeof window.ecgUpdateBadge === "function") {
+      window.ecgUpdateBadge(true);
     }
   };
 
@@ -27853,24 +27902,54 @@ function copyApsDoc(btn) {
     const inp = document.getElementById("hma-api-key");
     const sel = document.getElementById("hma-model-select");
     const st = document.getElementById("hma-cfg-status");
-    const key = inp ? inp.value.trim() : "";
-    const model = sel ? sel.value : "gemini-2.5-flash";
+    const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
+    const key = inp ? inp.value.trim().replace(/^["']|["']$/g, "") : "";
+    const model = _normalizeAiModel(sel ? sel.value : DEFAULT_AI_MODEL);
+    localStorage.setItem(LS_MODEL, model);
+
     if (!key) {
+      if (hasProxy) {
+        localStorage.removeItem(LS_KEY);
+        const ecgInp = document.getElementById("ecg-api-key");
+        const ecgSel = document.getElementById("ecg-api-model");
+        if (ecgInp) ecgInp.value = "";
+        if (ecgSel) ecgSel.value = model;
+        if (st) { st.className = "hma-cfg-status ok"; st.textContent = "IA Pronta do PrescSOS ativa (" + model + ")."; }
+        window.hmaUpdateBadge();
+        return;
+      }
       if (st) { st.className = "hma-cfg-status err"; st.textContent = "Cole uma chave válida do Google AI Studio antes de salvar."; }
       return;
     }
     localStorage.setItem(LS_KEY, key);
-    localStorage.setItem(LS_MODEL, model);
-    if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave salva localmente no dispositivo. Modo híbrido com Gemini IA ativado."; }
+    if (inp) inp.value = key;
+    const ecgInp = document.getElementById("ecg-api-key");
+    const ecgSel = document.getElementById("ecg-api-model");
+    if (ecgInp) ecgInp.value = key;
+    if (ecgSel) ecgSel.value = model;
+    if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave própria salva neste aparelho (" + model + "). Você pode voltar para a IA Pronta quando quiser."; }
     window.hmaUpdateBadge();
   };
 
   window.hmaClearKey = function() {
     localStorage.removeItem(LS_KEY);
+    localStorage.setItem(LS_MODEL, DEFAULT_AI_MODEL);
+    const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
     const inp = document.getElementById("hma-api-key");
+    const sel = document.getElementById("hma-model-select");
+    const ecgInp = document.getElementById("ecg-api-key");
+    const ecgSel = document.getElementById("ecg-api-model");
     const st = document.getElementById("hma-cfg-status");
     if (inp) inp.value = "";
-    if (st) { st.className = "hma-cfg-status"; st.textContent = "Chave removida. O app operará apenas no motor offline."; }
+    if (sel) sel.value = DEFAULT_AI_MODEL;
+    if (ecgInp) ecgInp.value = "";
+    if (ecgSel) ecgSel.value = DEFAULT_AI_MODEL;
+    if (st) {
+      st.className = hasProxy ? "hma-cfg-status ok" : "hma-cfg-status";
+      st.textContent = hasProxy
+        ? "Chave própria removida. IA Pronta do PrescSOS (Gemini 3.8 Flash) restaurada!"
+        : "Chave removida. O app operará apenas no motor offline.";
+    }
     window.hmaUpdateBadge();
   };
 
@@ -27878,29 +27957,63 @@ function copyApsDoc(btn) {
     const inp = document.getElementById("hma-api-key");
     const sel = document.getElementById("hma-model-select");
     const st = document.getElementById("hma-cfg-status");
-    const key = (inp && inp.value.trim()) || (localStorage.getItem(LS_KEY) || "").trim();
-    const model = sel ? sel.value : "gemini-2.5-flash";
+    const proxyUrl = (window.PRESCSOS_AI_PROXY_URL || "").trim();
+    const key = ((inp && inp.value.trim()) || (localStorage.getItem(LS_KEY) || "").trim()).replace(/^["']|["']$/g, "");
+    const model = _normalizeAiModel(sel ? sel.value : DEFAULT_AI_MODEL);
+
     if (!key) {
-      if (st) { st.className = "hma-cfg-status err"; st.textContent = "Informe sua chave da API Gemini para testar."; }
+      if (!proxyUrl) {
+        if (st) { st.className = "hma-cfg-status err"; st.textContent = "Informe sua chave da API Gemini para testar."; }
+        return;
+      }
+      if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando IA Pronta (" + model + ")..."; }
+      try {
+        const resp = await fetch(proxyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: model, payload: { contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: _buildModelGenConfig(model, { maxOutputTokens: 32 }) } })
+        });
+        if (resp.ok) {
+          const used = (resp.headers && resp.headers.get("X-PrescSOS-Model")) || model;
+          if (st) { st.className = "hma-cfg-status ok"; st.textContent = "IA Pronta ativa e respondendo normalmente (" + used + ")!"; }
+        } else {
+          if (st) { st.className = "hma-cfg-status err"; st.textContent = "IA Pronta temporariamente indisponível (HTTP " + resp.status + ")."; }
+        }
+      } catch (e) {
+        if (st) { st.className = "hma-cfg-status err"; st.textContent = "Sem acesso à internet. O motor offline segue disponível."; }
+      }
       return;
     }
-    if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando conexão com " + model + "..."; }
+
+    if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando chave própria com " + model + "..."; }
+    const testModels = [model].concat(FALLBACK_MODELS.filter(m => m !== model));
+    let lastStatus = 0;
     try {
-      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
-      const resp = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: { maxOutputTokens: 8 } })
-      });
-      if (resp.ok) {
-        localStorage.setItem(LS_KEY, key);
-        localStorage.setItem(LS_MODEL, model);
-        if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Conexão confirmada com " + model + " (Plano Gratuito). Chave salva."; }
-        window.hmaUpdateBadge();
-      } else {
-        const msg = resp.status === 429 ? "Limite temporário (429) — chave válida, aguarde alguns segundos." : ("Falha HTTP " + resp.status + " — verifique a chave ou troque o modelo.");
-        if (st) { st.className = "hma-cfg-status err"; st.textContent = msg; }
+      for (const tm of testModels) {
+        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(tm) + ":generateContent";
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({ contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: _buildModelGenConfig(tm, { maxOutputTokens: 32 }) })
+        });
+        if (resp.ok) {
+          localStorage.setItem(LS_KEY, key);
+          localStorage.setItem(LS_MODEL, model);
+          const ecgInp = document.getElementById("ecg-api-key");
+          const ecgSel = document.getElementById("ecg-api-model");
+          if (ecgInp) ecgInp.value = key;
+          if (ecgSel) ecgSel.value = model;
+          if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave própria confirmada (" + tm + ") e salva neste aparelho!"; }
+          window.hmaUpdateBadge();
+          return;
+        }
+        lastStatus = resp.status;
+        if (resp.status === 401 || resp.status === 403) break;
       }
+      const msg = lastStatus === 429
+        ? "Limite temporário (429) — chave válida, aguarde alguns segundos."
+        : ("Falha HTTP " + lastStatus + " — verifique a chave ou toque em Voltar para IA Pronta.");
+      if (st) { st.className = "hma-cfg-status err"; st.textContent = msg; }
     } catch (e) {
       if (st) { st.className = "hma-cfg-status err"; st.textContent = "Sem acesso à internet ou bloqueio de rede. O motor offline segue disponível."; }
     }
@@ -27921,13 +28034,13 @@ function copyApsDoc(btn) {
 
     const apiKey = (localStorage.getItem(LS_KEY) || "").trim();
     const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
-    const model = localStorage.getItem(LS_MODEL) || "gemini-2.5-flash";
+    const model = _normalizeAiModel(localStorage.getItem(LS_MODEL) || DEFAULT_AI_MODEL);
     const forceOff = document.getElementById("hma-force-offline");
     const useAi = (Boolean(apiKey) || hasProxy) && !(forceOff && forceOff.checked) && (navigator.onLine !== false);
 
     if (!useAi) {
       const offlineRes = _runOfflineEngine(raw);
-      const reason = (apiKey && navigator.onLine === false) ? "Dispositivo sem internet" : "";
+      const reason = ((apiKey || hasProxy) && navigator.onLine === false) ? "Dispositivo sem internet" : "";
       _renderResults(offlineRes, reason);
       return;
     }
@@ -27951,11 +28064,15 @@ function copyApsDoc(btn) {
 
   window.addEventListener("DOMContentLoaded", function() {
     const savedKey = localStorage.getItem(LS_KEY) || "";
-    const savedModel = localStorage.getItem(LS_MODEL) || "gemini-2.5-flash";
+    const rawSavedModel = localStorage.getItem(LS_MODEL) || "";
+    const savedModel = _normalizeAiModel(rawSavedModel);
+    if (rawSavedModel && rawSavedModel !== savedModel) {
+      localStorage.setItem(LS_MODEL, savedModel);
+    }
     const inp = document.getElementById("hma-api-key");
     const sel = document.getElementById("hma-model-select");
     if (inp && savedKey) inp.value = savedKey;
-    if (sel && savedModel) sel.value = savedModel;
+    if (sel) sel.value = savedModel;
     window.hmaUpdateBadge();
   });
 })();
@@ -30277,7 +30394,8 @@ document.addEventListener("keydown", function(e) {
   const LS_KEY = "precsos_gemini_api_key";
   const LS_MODEL = "precsos_gemini_model";
   const KEY_URL = "https://aistudio.google.com/apikey";
-  const ECG_FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.0-flash"];
+  const ECG_DEFAULT_MODEL = "gemini-3.8-flash";
+  const ECG_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
   let _ecgBase64 = "";
   let _ecgMime = "image/jpeg";
 
@@ -30337,20 +30455,36 @@ document.addEventListener("keydown", function(e) {
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  function updateEcgStatus() {
+  function _ecgNormModel(m) {
+    if (typeof window._prescsosNormalizeModel === "function") return window._prescsosNormalizeModel(m);
+    const raw = String(m || "").trim();
+    if (!raw || /^gemini-(1\.5|2\.0|2\.5)-/i.test(raw)) return ECG_DEFAULT_MODEL;
+    return ECG_FALLBACK_MODELS.indexOf(raw) !== -1 ? raw : ECG_DEFAULT_MODEL;
+  }
+
+  function updateEcgStatus(skipPeerSync) {
     const badge = document.getElementById("ecg-mode-badge");
     const txt = document.getElementById("ecg-mode-text");
-    if (!badge || !txt) return;
+    const cfgBtn = document.getElementById("ecg-cfg-toggle");
     const key = (localStorage.getItem(LS_KEY) || "").trim();
     const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
-    if (key || hasProxy) {
-      badge.classList.add("is-ai");
-      txt.textContent = hasProxy && !key ? "IA Ativa (Pronta)" : "IA Ativa (SBC·AHA·ESC)";
-    } else {
-      badge.classList.remove("is-ai");
-      txt.textContent = "Motor Offline";
+    if (cfgBtn) {
+      cfgBtn.textContent = key ? "Chave Própria ✓" : (hasProxy ? "Chave Própria" : "Ativar IA Gratuita");
+    }
+    if (badge && txt) {
+      if (key || hasProxy) {
+        badge.classList.add("is-ai");
+        txt.textContent = key ? "Chave Própria (IA)" : "IA Ativa (Pronta)";
+      } else {
+        badge.classList.remove("is-ai");
+        txt.textContent = "Motor Offline";
+      }
+    }
+    if (!skipPeerSync && typeof window.hmaUpdateBadge === "function") {
+      window.hmaUpdateBadge(true);
     }
   }
+  window.ecgUpdateBadge = updateEcgStatus;
 
   window.ecgSwitchTab = function(tab) {
     const pPhoto = document.getElementById("ecg-panel-photo");
@@ -30374,7 +30508,7 @@ document.addEventListener("keydown", function(e) {
       const inp = document.getElementById("ecg-api-key");
       if (inp) inp.value = localStorage.getItem(LS_KEY) || "";
       const sel = document.getElementById("ecg-api-model");
-      const savedM = localStorage.getItem(LS_MODEL) || "gemini-2.5-flash";
+      const savedM = _ecgNormModel(localStorage.getItem(LS_MODEL) || ECG_DEFAULT_MODEL);
       if (sel && Array.from(sel.options).some(o => o.value === savedM)) sel.value = savedM;
     }
   };
@@ -30390,23 +30524,121 @@ document.addEventListener("keydown", function(e) {
   window.ecgSaveCfg = function() {
     const inp = document.getElementById("ecg-api-key");
     const sel = document.getElementById("ecg-api-model");
-    const key = (inp && inp.value || "").trim();
+    const st = document.getElementById("ecg-cfg-status");
+    const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
+    const key = (inp && inp.value || "").trim().replace(/^["']|["']$/g, "");
+    const model = _ecgNormModel(sel ? sel.value : ECG_DEFAULT_MODEL);
+    localStorage.setItem(LS_MODEL, model);
+
+    const hmaInp = document.getElementById("hma-api-key");
+    const hmaSel = document.getElementById("hma-model-select");
+    if (hmaSel) hmaSel.value = model;
+
     if (key) {
       localStorage.setItem(LS_KEY, key);
-      if (sel && sel.value) localStorage.setItem(LS_MODEL, sel.value);
+      if (inp) inp.value = key;
+      if (hmaInp) hmaInp.value = key;
+      if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave própria salva neste aparelho (" + model + "). Você pode voltar para a IA Pronta quando quiser."; }
+    } else if (hasProxy) {
+      localStorage.removeItem(LS_KEY);
+      if (hmaInp) hmaInp.value = "";
+      if (st) { st.className = "hma-cfg-status ok"; st.textContent = "IA Pronta do PrescSOS ativa (" + model + ")."; }
     } else {
       localStorage.removeItem(LS_KEY);
+      if (st) { st.className = "hma-cfg-status err"; st.textContent = "Cole uma chave válida do Google AI Studio antes de salvar."; }
     }
     updateEcgStatus();
-    const p = document.getElementById("ecg-cfg-drawer");
-    if (p) p.classList.remove("open");
   };
 
   window.ecgClearKey = function() {
     localStorage.removeItem(LS_KEY);
+    localStorage.setItem(LS_MODEL, ECG_DEFAULT_MODEL);
+    const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
     const inp = document.getElementById("ecg-api-key");
+    const sel = document.getElementById("ecg-api-model");
+    const hmaInp = document.getElementById("hma-api-key");
+    const hmaSel = document.getElementById("hma-model-select");
+    const st = document.getElementById("ecg-cfg-status");
     if (inp) inp.value = "";
+    if (sel) sel.value = ECG_DEFAULT_MODEL;
+    if (hmaInp) hmaInp.value = "";
+    if (hmaSel) hmaSel.value = ECG_DEFAULT_MODEL;
+    if (st) {
+      st.className = hasProxy ? "hma-cfg-status ok" : "hma-cfg-status";
+      st.textContent = hasProxy
+        ? "Chave própria removida. IA Pronta do PrescSOS (Gemini 3.8 Flash) restaurada!"
+        : "Chave removida. Use a aba Checklist Offline.";
+    }
     updateEcgStatus();
+  };
+
+  window.ecgTestKey = async function() {
+    const inp = document.getElementById("ecg-api-key");
+    const sel = document.getElementById("ecg-api-model");
+    const st = document.getElementById("ecg-cfg-status");
+    const proxyUrl = (window.PRESCSOS_AI_PROXY_URL || "").trim();
+    const key = ((inp && inp.value.trim()) || (localStorage.getItem(LS_KEY) || "").trim()).replace(/^["']|["']$/g, "");
+    const model = _ecgNormModel(sel ? sel.value : ECG_DEFAULT_MODEL);
+    const mkCfg = (m) => (typeof window._prescsosBuildGenConfig === "function")
+      ? window._prescsosBuildGenConfig(m, { maxOutputTokens: 32 })
+      : { maxOutputTokens: 32 };
+
+    if (!key) {
+      if (!proxyUrl) {
+        if (st) { st.className = "hma-cfg-status err"; st.textContent = "Informe sua chave da API Gemini para testar."; }
+        return;
+      }
+      if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando IA Pronta (" + model + ")..."; }
+      try {
+        const resp = await fetch(proxyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: model, payload: { contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: mkCfg(model) } })
+        });
+        if (resp.ok) {
+          const used = (resp.headers && resp.headers.get("X-PrescSOS-Model")) || model;
+          if (st) { st.className = "hma-cfg-status ok"; st.textContent = "IA Pronta ativa e respondendo normalmente (" + used + ")!"; }
+        } else {
+          if (st) { st.className = "hma-cfg-status err"; st.textContent = "IA Pronta temporariamente indisponível (HTTP " + resp.status + ")."; }
+        }
+      } catch (e) {
+        if (st) { st.className = "hma-cfg-status err"; st.textContent = "Sem acesso à internet. Use a aba Checklist Offline."; }
+      }
+      return;
+    }
+
+    if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando chave própria com " + model + "..."; }
+    const testModels = [model].concat(ECG_FALLBACK_MODELS.filter(m => m !== model));
+    let lastStatus = 0;
+    try {
+      for (const tm of testModels) {
+        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(tm) + ":generateContent";
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({ contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: mkCfg(tm) })
+        });
+        if (resp.ok) {
+          localStorage.setItem(LS_KEY, key);
+          localStorage.setItem(LS_MODEL, model);
+          const hmaInp = document.getElementById("hma-api-key");
+          const hmaSel = document.getElementById("hma-model-select");
+          if (hmaInp) hmaInp.value = key;
+          if (hmaSel) hmaSel.value = model;
+          if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave própria confirmada (" + tm + ") e salva neste aparelho!"; }
+          updateEcgStatus();
+          return;
+        }
+        lastStatus = resp.status;
+        if (resp.status === 401 || resp.status === 403) break;
+      }
+      const msg = lastStatus === 429
+        ? "Limite temporário (429) — chave válida, aguarde alguns segundos."
+        : ("Falha HTTP " + lastStatus + " — verifique a chave ou toque em Voltar para IA Pronta.");
+      if (st) { st.className = "hma-cfg-status err"; st.textContent = msg; }
+    } catch (e) {
+      if (st) { st.className = "hma-cfg-status err"; st.textContent = "Sem acesso à internet. Use a aba Checklist Offline."; }
+    }
   };
 
   window.ecgHandleFile = function(input) {
@@ -30537,26 +30769,27 @@ document.addEventListener("keydown", function(e) {
       '{"qualidade_imagem":"curto","alerta_critico":"string ou vazio","laudo_sistematico":{"ritmo":"","fc":"","eixo":"","pr_qrs_qt":"","st_t":""},"hipoteses":[{"titulo":"","urgencia":"Emergência Alta|Urgência Média|Avaliação Eletiva","achados_ecg":"","criterio_diretriz":"","fonte":"SBC / AHA / ESC / PubMed","protocolo_chave":"sca|taqui|bradi|pericardite|hipercalemia|hipocalemia|qtc|tep|sincope|tamponamento|choque_card|pcr|nenhum"}]}';
 
     const userText = ctxTxt ? "ECG + Clínica: " + ctxTxt : "Analise o ECG e liste 1 a 5 hipóteses priorizadas.";
-    const savedModel = localStorage.getItem(LS_MODEL) || "gemini-2.5-flash";
+    const savedModel = _ecgNormModel(localStorage.getItem(LS_MODEL) || ECG_DEFAULT_MODEL);
     const modelsToTry = [savedModel].concat(ECG_FALLBACK_MODELS.filter(m => m !== savedModel));
 
     const ecgAttempts = [];
     if (apiKey) {
       for (const m of modelsToTry) ecgAttempts.push({ model: m, viaProxy: false });
-      if (proxyUrl) ecgAttempts.push({ model: savedModel || "gemini-2.5-flash", viaProxy: true });
+      if (proxyUrl) ecgAttempts.push({ model: savedModel, viaProxy: true });
     } else if (proxyUrl) {
-      ecgAttempts.push({ model: savedModel || "gemini-2.5-flash", viaProxy: true });
-      ecgAttempts.push({ model: "gemini-3.5-flash-lite", viaProxy: true });
+      ecgAttempts.push({ model: savedModel, viaProxy: true });
+      if (savedModel !== "gemini-3.5-flash-lite") ecgAttempts.push({ model: "gemini-3.5-flash-lite", viaProxy: true });
     }
     let lastErr = "";
     for (let i = 0; i < ecgAttempts.length; i++) {
       const m = ecgAttempts[i].model;
       const callViaProxy = ecgAttempts[i].viaProxy;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 28000);
       try {
-        const genCfg = { temperature: 0.1, maxOutputTokens: 1200, responseMimeType: "application/json" };
-        if (m.indexOf("2.5") !== -1) {
-          genCfg.thinkingConfig = { thinkingBudget: 0 };
-        }
+        const genCfg = (typeof window._prescsosBuildGenConfig === "function")
+          ? window._prescsosBuildGenConfig(m, { temperature: 0.1, maxOutputTokens: 2048, responseMimeType: "application/json" })
+          : { temperature: 0.1, maxOutputTokens: 2048, responseMimeType: "application/json" };
         const payloadObj = {
           system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents: [{
@@ -30577,21 +30810,27 @@ document.addEventListener("keydown", function(e) {
         const resp = await fetch(url, {
           method: "POST",
           headers: reqHeaders,
+          signal: controller.signal,
           body: JSON.stringify(callViaProxy ? { model: m, payload: payloadObj } : payloadObj)
         });
+        clearTimeout(timer);
         if (!resp.ok) {
           lastErr = "HTTP " + resp.status;
           continue;
         }
         const json = await resp.json();
-        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-        const parsed = JSON.parse(cleaned);
+        const rawText = (typeof window._prescsosExtractText === "function")
+          ? window._prescsosExtractText(json)
+          : (json?.candidates?.[0]?.content?.parts?.[0]?.text || "");
+        const parsed = (typeof window._prescsosParseJson === "function")
+          ? window._prescsosParseJson(rawText)
+          : JSON.parse(rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim());
         renderEcgOutput(parsed, ["SBC (Diretriz de ECG)", "AHA/ACC", "ESC", "PubMed"], Math.round(performance.now() - t0));
         if (btn) { btn.disabled = false; btn.textContent = "Gerar Hipóteses (1–5)"; }
         return;
       } catch (e) {
-        lastErr = e.message || String(e);
+        clearTimeout(timer);
+        lastErr = (e && e.name === "AbortError") ? "Tempo limite excedido" : (e.message || String(e));
       }
     }
     if (btn) { btn.disabled = false; btn.textContent = "Gerar Hipóteses (1–5)"; }
@@ -31759,13 +31998,13 @@ document.addEventListener("keydown", function(e) {
 <span class="hma-sub">Descreva o quadro clínico resumido para obter 1 a 5 hipóteses ordenadas da urgência ao ambulatório</span>
 </div>
 <div class="hma-hdr-right">
-<span class="hma-mode-badge" id="hma-mode-badge"><span class="hma-mode-dot"></span><span id="hma-mode-text">Motor Offline</span></span>
-<button class="hma-cfg-btn" id="hma-cfg-toggle" onclick="hmaToggleConfig()" type="button">Ativar IA Gratuita (1 min)</button>
+<span class="hma-mode-badge" id="hma-mode-badge"><span class="hma-mode-dot"></span><span id="hma-mode-text">IA Ativa (Pronta)</span></span>
+<button class="hma-cfg-btn" id="hma-cfg-toggle" onclick="hmaToggleConfig()" type="button">Chave Própria</button>
 </div>
 </div>
 <div class="hma-cfg-drawer" id="hma-cfg-drawer">
 <p class="hma-cfg-intro">
-<strong>Ative a IA gratuita em 3 passos (1 minuto, sem cartão):</strong> libera ao mesmo tempo a <strong>PrescIA</strong> e a <strong>ECG-IA</strong> neste aparelho.
+<strong>IA Pronta ativa (Gemini 3.8 Flash):</strong> você já pode usar a <strong>PrescIA</strong> e a <strong>ECG-IA</strong> imediatamente. Se preferir usar sua própria chave gratuita do Google (opcional), siga os 3 passos abaixo — e volte para a IA Pronta quando quiser.
     </p>
 <div class="hma-steps-box">
 <div class="hma-step-row">
@@ -31781,34 +32020,34 @@ document.addEventListener("keydown", function(e) {
 </div>
 <div class="hma-step-row">
 <span class="hma-step-num">2</span>
-<div>Toque em <strong>Criar código</strong> (<em>Create API key</em>) e depois em <strong>Copiar</strong>.</div>
+<div>Toque em <strong>Criar chave de API</strong> (<em>Create API key</em>) e depois em <strong>Copiar</strong>.</div>
 </div>
 <div class="hma-step-row">
 <span class="hma-step-num">3</span>
-<div>Cole o código abaixo e toque em <strong>Ativar IA</strong> (fica salvo só no seu aparelho).</div>
+<div>Cole o código abaixo e toque em <strong>Salvar Chave Própria</strong> (fica salvo só no seu aparelho).</div>
 </div>
 </div>
 <div class="hma-cfg-grid">
 <div class="hma-cfg-field">
-<label for="hma-api-key">Código gratuito do Google (salvo apenas neste aparelho)</label>
+<label for="hma-api-key">Chave própria do Google (opcional · salva apenas neste aparelho)</label>
 <div class="hma-key-wrap">
-<input autocomplete="off" class="hma-cfg-input" id="hma-api-key" placeholder="Cole aqui o código copiado (AIza...)" spellcheck="false" type="password"/>
+<input autocomplete="off" class="hma-cfg-input" id="hma-api-key" placeholder="Cole sua chave do Google (AQ... ou AIza...)" spellcheck="false" type="password"/>
 <button class="hma-btn-sm hma-btn-test" onclick="hmaToggleKeyVis(this)" type="button">Mostrar</button>
 </div>
 </div>
 <div class="hma-cfg-field">
-<label for="hma-model-select">Velocidade / Modelo (Gratuito)</label>
+<label for="hma-model-select">Modelo Gemini</label>
 <select class="hma-cfg-select" id="hma-model-select">
-<option value="gemini-2.5-flash">Gemini 2.5 Flash (Recomendado)</option>
-<option value="gemini-2.0-flash">Gemini 2.0 Flash (Rápido)</option>
-<option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+<option value="gemini-3.8-flash">Gemini 3.8 Flash (Padrão · Recomendado)</option>
+<option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ultra-rápido)</option>
+<option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (Alternativa rápida)</option>
 </select>
 </div>
 </div>
 <div class="hma-cfg-actions">
-<button class="hma-btn-sm hma-btn-save" onclick="hmaSaveConfig()" type="button">Ativar IA</button>
-<button class="hma-btn-sm hma-btn-test" onclick="hmaTestKey()" type="button">Testar</button>
-<button class="hma-btn-sm hma-btn-del" onclick="hmaClearKey()" type="button">Desativar</button>
+<button class="hma-btn-sm hma-btn-save" onclick="hmaSaveConfig()" type="button">Salvar Chave Própria</button>
+<button class="hma-btn-sm hma-btn-test" onclick="hmaTestKey()" type="button">Testar Conexão</button>
+<button class="hma-btn-sm hma-btn-del" onclick="hmaClearKey()" type="button">Voltar para IA Pronta</button>
 </div>
 <div class="hma-cfg-status" id="hma-cfg-status"></div>
 <div class="hma-cfg-lgpd">

@@ -1,24 +1,20 @@
 /**
  * prescsos_cloudflare_worker.js — Proxy Seguro e Gratuito para PrescSOS (PrescIA + ECG-IA)
- * Compatível com chaves novas do Google AI Studio (AQ....), Vertex AI Express (AQ....) e chaves legadas (AIza...).
+ * Modelo padrão padronizado: Gemini 3.8 Flash (com failover resiliente para 3.5 Flash-Lite e 3.1 Flash-Lite
+ * em caso de pico temporário 503/429 ou timeout).
  *
- * Como publicar / atualizar no Cloudflare:
- * 1. Acesse https://dash.cloudflare.com -> Workers & Pages -> prescsos-ai-proxy -> Edit code
- * 2. Cole TODO este código -> Deploy (ou execute `npx wrangler deploy` em cloudflare-worker/)
- * 3. Em Settings -> Variables and Secrets -> GEMINI_API_KEY (Secret) -> salve sua chave AQ... (ou AIza...)
- *    (NUNCA coloque a chave em texto aberto no GitHub Pages!)
- * 4. (Opcional) ALLOWED_ORIGIN: deixe vazio para permitir GitHub Pages + previews + PWA,
- *    ou defina https://riclaudares-spec.github.io
+ * Compatível com chaves do Google AI Studio (AQ.... / AIza...) e Vertex AI Express (AQ....).
+ * - Secret: GEMINI_API_KEY (gravado com `npx wrangler secret put GEMINI_API_KEY`, NUNCA no Git)
+ * - Var:    ALLOWED_ORIGIN (vazio para CORS dinâmico no GitHub Pages + previews + PWA)
  */
 
+const DEFAULT_MODEL = "gemini-3.8-flash";
 const FALLBACK_MODELS = [
-  "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
+  "gemini-3.8-flash",
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
-  "gemini-2.0-flash",
 ];
-const DAILY_LIMIT_PER_IP = 40;
+const DAILY_LIMIT_PER_IP = 60;
 
 const ipUsage = new Map();
 const unavailableModels = new Set();
@@ -36,8 +32,9 @@ function getCorsHeaders(origin, allowedOrigin) {
   }
   return {
     "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Expose-Headers": "X-PrescSOS-Model",
     "Vary": "Origin",
   };
 }
@@ -51,16 +48,39 @@ function checkRateLimit(ip) {
   return true;
 }
 
-function buildPayloadForModel(payload, model) {
-  if (!model.includes("2.5") && payload && payload.generationConfig && payload.generationConfig.thinkingConfig) {
-    const cloned = JSON.parse(JSON.stringify(payload));
-    delete cloned.generationConfig.thinkingConfig;
-    return cloned;
+function normalizeRequestedModel(requested) {
+  const m = String(requested || "").trim();
+  // Migra automaticamente modelos legados (2.0 / 2.5 / 1.5) para o padrão Gemini 3.8 Flash
+  if (!m || /^gemini-(1\.5|2\.0|2\.5)-/i.test(m)) {
+    return DEFAULT_MODEL;
   }
-  return payload;
+  return m;
 }
 
-async function callGoogleEndpoint(url, apiKey, bodyStr) {
+function buildPayloadForModel(payload, model) {
+  if (!payload || typeof payload !== "object") return payload;
+  const cloned = JSON.parse(JSON.stringify(payload));
+  cloned.generationConfig = cloned.generationConfig || {};
+
+  if (/^gemini-3\.8-/i.test(model)) {
+    // Gemini 3.8 Flash suporta thinkingLevel "low" (não aceita "minimal" nem thinkingBudget: 0)
+    cloned.generationConfig.thinkingConfig = { thinkingLevel: "low" };
+    if (!cloned.generationConfig.maxOutputTokens || cloned.generationConfig.maxOutputTokens < 2048) {
+      cloned.generationConfig.maxOutputTokens = 2048;
+    }
+  } else {
+    // Gemini 3.5 Flash-Lite / 3.1 Flash-Lite: omite thinkingConfig para resposta sub-segundo e JSON limpo
+    if (cloned.generationConfig.thinkingConfig) {
+      delete cloned.generationConfig.thinkingConfig;
+    }
+    if (!cloned.generationConfig.maxOutputTokens || cloned.generationConfig.maxOutputTokens < 1200) {
+      cloned.generationConfig.maxOutputTokens = 1200;
+    }
+  }
+  return cloned;
+}
+
+async function callGoogleEndpoint(url, apiKey, bodyStr, timeoutMs) {
   return fetch(url, {
     method: "POST",
     headers: {
@@ -68,7 +88,7 @@ async function callGoogleEndpoint(url, apiKey, bodyStr) {
       "x-goog-api-key": apiKey,
     },
     body: bodyStr,
-    signal: AbortSignal.timeout(18000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
 }
 
@@ -82,25 +102,37 @@ export default {
     }
 
     if (request.method !== "POST") {
-      return new Response(JSON.stringify({ status: "ok", service: "prescsos-ai-proxy", use: "POST" }), {
-        status: request.method === "GET" ? 200 : 405,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({
+          status: "ok",
+          service: "prescsos-ai-proxy",
+          defaultModel: DEFAULT_MODEL,
+          use: "POST",
+        }),
+        {
+          status: request.method === "GET" ? 200 : 405,
+          headers: { ...cors, "Content-Type": "application/json" },
+        }
+      );
     }
 
     const apiKey = String(env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
     if (!apiKey) {
-      return new Response(JSON.stringify({ error: "Secret GEMINI_API_KEY não configurada no Cloudflare Worker." }), {
-        status: 500,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({ error: "Secret GEMINI_API_KEY não configurada no Cloudflare Worker." }),
+        {
+          status: 500,
+          headers: { ...cors, "Content-Type": "application/json" },
+        }
+      );
     }
 
     const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
     if (!checkRateLimit(clientIp)) {
       return new Response(
         JSON.stringify({
-          error: "Limite diário compartilhado atingido neste aparelho. Ative sua chave pessoal nas configurações da IA ou use o modo offline.",
+          error:
+            "Limite diário compartilhado atingido neste aparelho. Ative sua chave pessoal gratuita nas configurações da IA ou use o modo offline.",
         }),
         { status: 429, headers: { ...cors, "Content-Type": "application/json" } }
       );
@@ -116,7 +148,7 @@ export default {
       });
     }
 
-    const requestedModel = (reqBody && reqBody.model) || FALLBACK_MODELS[0];
+    const requestedModel = normalizeRequestedModel(reqBody && reqBody.model);
     const rawPayload = (reqBody && reqBody.payload) || reqBody;
     const allModels = [requestedModel, ...FALLBACK_MODELS.filter((m) => m !== requestedModel)];
     const availableFirst = allModels.filter((m) => !unavailableModels.has(m));
@@ -130,14 +162,14 @@ export default {
       const bodyStr = JSON.stringify(buildPayloadForModel(rawPayload, model));
       const studioUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const vertexExpressUrl = `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`;
+      // Timeout equilibrado por tentativa para failover rápido sem travar o plantão
+      const timeoutMs = /^gemini-3\.8-/i.test(model) ? 11000 : 10000;
 
       try {
-        // 1. Tenta Gemini API (Google AI Studio — aceita chaves AQ. e AIza via x-goog-api-key)
-        let resp = await callGoogleEndpoint(studioUrl, apiKey, bodyStr);
+        let resp = await callGoogleEndpoint(studioUrl, apiKey, bodyStr, timeoutMs);
 
-        // 2. Se for chave AQ. vinculada ao Vertex AI Express (retorna 401/403 no Studio), tenta automaticamente o endpoint Express
         if (!resp.ok && isAqKey && (resp.status === 401 || resp.status === 403)) {
-          const expressResp = await callGoogleEndpoint(vertexExpressUrl, apiKey, bodyStr);
+          const expressResp = await callGoogleEndpoint(vertexExpressUrl, apiKey, bodyStr, timeoutMs);
           if (expressResp.ok) {
             resp = expressResp;
           } else {
@@ -151,7 +183,11 @@ export default {
           const data = await resp.text();
           return new Response(data, {
             status: 200,
-            headers: { ...cors, "Content-Type": "application/json", "X-PrescSOS-Model": model },
+            headers: {
+              ...cors,
+              "Content-Type": "application/json",
+              "X-PrescSOS-Model": model,
+            },
           });
         }
 

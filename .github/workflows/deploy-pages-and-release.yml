@@ -135,10 +135,10 @@ jobs:
           - **Cache Service Worker:** \`${CACHE_NAME}\` (invalidação automática de versões anteriores + aviso *"Nova versão disponível"*)
 
           ## Novidades Consolidadas (${TAG})
-          - **PrescIA e ECG-IA com IA Pronta para Uso** via proxy seguro em Cloudflare Workers (\`prescsos-ai-proxy\`) + fallback automático para o **Motor Offline** e Checklist Guiado de ECG 100% offline.
-          - **Nova Tela Inicial Mobile:** 3 botões verticais (*PrescIA*, *ECG-IA*, *PCR (AHA)*) acima de *1. Sala Vermelha* (*SRI / IOT* + *Calculadoras*), toggles fechados em *2. Pronto-Socorro & Calculadoras* (Adulto 20, Pediatria 14, Calculadoras 8) e *3. Ferramentas* (Guia de Exames, Orientações Pós-Alta, 21 Modelos APS e Carteira Vacinal PNI/CRIE separada).
-          - **Abertura Unificada em Modal Sobreposto (\`#ps-subpage-modal\`):** todas as guias abrem no mesmo modal com barra inferior fixa visível.
-          - **${CARDS_COUNT} prescrições clínicas + 646 fichas individuais de pós-alta + ${EXAMS_COUNT} folhas de exames TUSS**, incluindo Choque/DVA (Adulto e Pediatria) em 6 etiologias individuais cada e 244 calculadoras DOSE / PESO com modal de preparo/diluição.
+          - **Fluxograma Interativo "Carteira de Vacinação" (PNI/MS 2026):** 4 perfis, grade simétrica em 2 colunas (UI e PNG), 3 estados por vacina, nome/idade opcionais, cópia dupla (\`ClipboardItem\` + HTML \`<img>\`) e download em PNG — montado tanto inline no topo da guia Carteira Vacinal (\`#sec-carteira-vacinal\`) quanto na página dedicada em \`1. Principais ⏰️\`.
+          - **PrescIA & ECG-IA com IA Pronta (Gemini 3.8 Flash):** protocolo de alta sensibilidade (*Must-Not-Miss*) e alta especificidade (escores validados, negações, CID-10) ancorado em Diretrizes Oficiais, PCDTs e PubMed via proxy oficial (\`prescsos-ai-proxy\`) + alternância simples *Chave Própria ↔ Voltar para IA Pronta*.
+          - **Padronização visual e Cópia Rich HTML:** caixas toggle 48 px, 2.033 títulos de fármacos em 1 linha sem hifenização, corpo justificado 12 px e cópia em Rich HTML + texto plano iniciando em \`USO (VIA)\`.
+          - **${CARDS_COUNT} prescrições clínicas + 646 fichas individuais de pós-alta + ${EXAMS_COUNT} folhas TUSS + 244 calculadoras DOSE / PESO + 38 calculadoras clínicas.**
 
           ## Arquivos desta Release
           - **\`ricardo_pwa.zip\`** (espelho: \`prescsos-pwa.zip\`) — Pacote completo do PWA offline-first (SHA-256: \`${ZIP_SHA256}\`)

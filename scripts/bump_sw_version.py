@@ -87,7 +87,7 @@ def update_sw_and_version(build_number: int, sw_text: str, write_files: bool) ->
         except json.JSONDecodeError:
             existing_meta = {}
 
-    cards_count = int(existing_meta.get("cardsCount", 639))
+    cards_count = int(existing_meta.get("cardsCount", 675))
     exams_count = int(existing_meta.get("examsCount", 180))
 
     if write_files:
@@ -163,7 +163,7 @@ def build_pwa_zip(zip_out: Path, meta: dict) -> tuple[Path, int, str]:
         readme_text = README_IN_ZIP.format(
             tag=meta["tag"],
             cache_name=meta["cacheName"],
-            cards_count=meta.get("cardsCount", 639),
+            cards_count=meta.get("cardsCount", 675),
             exams_count=meta.get("examsCount", 180),
             updated_at=meta["updatedAt"],
         )
@@ -210,7 +210,7 @@ def main() -> int:
         "tag": meta["tag"],
         "build_number": str(meta["buildNumber"]),
         "cache_name": meta["cacheName"],
-        "cards_count": str(meta.get("cardsCount", 639)),
+        "cards_count": str(meta.get("cardsCount", 675)),
         "exams_count": str(meta.get("examsCount", 180)),
         "updated_at": meta["updatedAt"],
     }

@@ -135,10 +135,11 @@ jobs:
           - **Cache Service Worker:** \`${CACHE_NAME}\` (invalidação automática de versões anteriores + aviso *"Nova versão disponível"*)
 
           ## Novidades Consolidadas (${TAG})
-          - **Fluxograma Interativo "Carteira de Vacinação" (PNI/MS 2026):** 4 perfis, grade simétrica em 2 colunas (UI e PNG), 3 estados por vacina, nome/idade opcionais, cópia dupla (\`ClipboardItem\` + HTML \`<img>\`) e download em PNG — montado tanto inline no topo da guia Carteira Vacinal (\`#sec-carteira-vacinal\`) quanto na página dedicada em \`1. Principais ⏰️\`.
-          - **PrescIA & ECG-IA com IA Pronta (Gemini 3.8 Flash):** protocolo de alta sensibilidade (*Must-Not-Miss*) e alta especificidade (escores validados, negações, CID-10) ancorado em Diretrizes Oficiais, PCDTs e PubMed via proxy oficial (\`prescsos-ai-proxy\`) + alternância simples *Chave Própria ↔ Voltar para IA Pronta*.
-          - **Padronização visual e Cópia Rich HTML:** caixas toggle 48 px, 2.033 títulos de fármacos em 1 linha sem hifenização, corpo justificado 12 px e cópia em Rich HTML + texto plano iniciando em \`USO (VIA)\`.
-          - **${CARDS_COUNT} prescrições clínicas + 646 fichas individuais de pós-alta + ${EXAMS_COUNT} folhas TUSS + 244 calculadoras DOSE / PESO + 38 calculadoras clínicas.**
+          - **+30 novas condições clínicas (${CARDS_COUNT} prescrições clínicas totais):** inclui Angioedema Hereditário, Rabdomiólise Aguda, Esteatose Hepática Aguda da Gestação (EHAG), Acatisia Induzida por Antipsicóticos, Comportamento Suicida/Autolesão Ped, Síndrome da Pele Escaldada Estafilocócica (SSSS), Onfalite Neonatal e Enterocolite Necrosante Neonatal (ECN).
+          - **Padronização Total & QA Bruto (93/93 asserts em 360px, 390px e 1280px):** 2.010 toggles fechados por padrão (48 px, margem 12 px, gap 8 px), 2.119 títulos de fármacos em 1 linha sem hifenização, 364 caixas alternativas padronizadas (\`#FFF7ED\` + \`#EA580C\`), ordem canônica em 100% dos 675 cards, 0 \`.rx-route\`, 0 \`.rx-ref\`, 0 \`style=\` inline e cópia Rich HTML (\`copyRx()\` + \`copyAltBox()\`).
+          - **Fluxograma Interativo "Carteira de Vacinação" (PNI/MS 2026):** 4 perfis, grade simétrica em 2 colunas (UI e PNG), 3 estados por vacina, cópia dupla (\`ClipboardItem\` + HTML \`<img>\`) e download em PNG.
+          - **PrescIA & ECG-IA com IA Pronta (Gemini 3.8 Flash):** ancoradas exclusivamente em Diretrizes Oficiais, PCDTs e PubMed via proxy oficial (\`prescsos-ai-proxy\`) + alternância simples *Chave Própria ↔ Voltar para IA Pronta*.
+          - **${CARDS_COUNT} prescrições clínicas + 646 fichas individuais de pós-alta + ${EXAMS_COUNT} folhas TUSS + 245 calculadoras DOSE / PESO + 38 calculadoras clínicas.**
 
           ## Arquivos desta Release
           - **\`ricardo_pwa.zip\`** (espelho: \`prescsos-pwa.zip\`) — Pacote completo do PWA offline-first (SHA-256: \`${ZIP_SHA256}\`)

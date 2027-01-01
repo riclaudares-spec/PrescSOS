@@ -6411,7 +6411,7 @@ button, a, summary, input, select {
     bottom: 0 !important;
     z-index: 9500 !important;
     display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     align-items: center !important;
     background: rgba(255, 255, 255, 0.97) !important;
     backdrop-filter: blur(12px) !important;
@@ -6440,6 +6440,8 @@ button, a, summary, input, select {
     font-weight: 700 !important;
     line-height: 1.1 !important;
     cursor: pointer !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
   }
   #ps-mobile-tabbar button:hover,
   #ps-mobile-tabbar a:hover,
@@ -6453,6 +6455,45 @@ button, a, summary, input, select {
     height: 20px !important;
     stroke: #0F4C5C !important;
     flex-shrink: 0 !important;
+  }
+  #ps-mobile-tabbar .tab-fav-btn {
+    color: #BE185D !important;
+  }
+  #ps-mobile-tabbar .tab-fav-btn:hover,
+  #ps-mobile-tabbar .tab-fav-btn:active {
+    background: #FDF2F8 !important;
+    color: #9D174D !important;
+  }
+  #ps-mobile-tabbar .tab-fav-btn svg {
+    stroke: #DB2777 !important;
+    fill: rgba(236, 72, 153, 0.16) !important;
+  }
+  #ps-mobile-tabbar .tab-fav-ico-wrap {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+  }
+  #ps-mobile-tabbar .tab-fav-badge {
+    position: absolute !important;
+    top: -4px !important;
+    right: -10px !important;
+    min-width: 15px !important;
+    height: 15px !important;
+    padding: 0 4px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%) !important;
+    color: #FFFFFF !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    line-height: 15px !important;
+    text-align: center !important;
+    box-shadow: 0 1px 3px rgba(157, 23, 77, 0.35) !important;
+    pointer-events: none !important;
+  }
+  #ps-mobile-tabbar .tab-fav-badge[data-count="0"] {
+    display: none !important;
   }
 }
 
@@ -6845,7 +6886,7 @@ button, a, summary, input, select {
     bottom: 0 !important;
     z-index: 9500 !important;
     display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     align-items: center !important;
     background: rgba(255, 255, 255, 0.97) !important;
     backdrop-filter: blur(12px) !important;
@@ -6875,6 +6916,8 @@ button, a, summary, input, select {
     font-weight: 700 !important;
     line-height: 1.1 !important;
     cursor: pointer !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
   }
 
   #ps-mobile-tabbar button:active,
@@ -6888,6 +6931,20 @@ button, a, summary, input, select {
     height: 20px !important;
     stroke: #0F4C5C !important;
     flex-shrink: 0 !important;
+  }
+
+  #ps-mobile-tabbar .tab-fav-btn {
+    color: #BE185D !important;
+  }
+
+  #ps-mobile-tabbar .tab-fav-btn:active {
+    background: #FDF2F8 !important;
+    color: #9D174D !important;
+  }
+
+  #ps-mobile-tabbar .tab-fav-btn svg {
+    stroke: #DB2777 !important;
+    fill: rgba(236, 72, 153, 0.16) !important;
   }
 }
 
@@ -30029,6 +30086,15 @@ document.addEventListener("keydown", function(e) {
 </svg>
 <span>Buscar</span>
 </button>
+<button aria-label="Favoritos" class="tab-fav-btn" id="ps-tab-fav-btn" onclick="if(typeof openFavoritesModal==='function'){openFavoritesModal(event);}" type="button">
+<span class="tab-fav-ico-wrap">
+<svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+</svg>
+<span class="tab-fav-badge" data-count="0" data-fav-count="1">0</span>
+</span>
+<span>Favoritos</span>
+</button>
 <a aria-label="Calculadoras" href="#capXXI">
 <svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
 <rect height="20" rx="2" width="16" x="4" y="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="8" x2="10" y1="11" y2="11"></line><line x1="14" x2="16" y1="11" y2="11"></line><line x1="8" x2="10" y1="16" y2="16"></line><line x1="14" x2="16" y1="16" y2="16"></line>
@@ -36535,10 +36601,24 @@ document.addEventListener("keydown", function(e) {
       tabbar.querySelectorAll("a, button").forEach(el => {
         const txt = (el.textContent || "").trim().toLowerCase();
         el.removeAttribute("onclick");
-        if (txt.includes("calc")) {
+        if (txt.includes("favorit")) {
           el.addEventListener("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
+            if (window.psSmartSearch && window.psSmartSearch.close) window.psSmartSearch.close();
+            if (typeof window.closeAppMenu === "function") window.closeAppMenu();
+            const favModal = document.getElementById("prescsos-fav-modal");
+            if (favModal && favModal.classList.contains("open") && typeof window.closeFavoritesModal === "function") {
+              window.closeFavoritesModal();
+            } else if (typeof window.openFavoritesModal === "function") {
+              window.openFavoritesModal(e);
+            }
+          }, true);
+        } else if (txt.includes("calc")) {
+          el.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal();
             if (document.body.classList.contains("ps-subpage-open") && typeof window.closePrescPage === "function") {
               window.closePrescPage();
             }
@@ -36550,6 +36630,7 @@ document.addEventListener("keydown", function(e) {
           el.addEventListener("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
+            if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal();
             window.closeSubpageModal();
             if (document.body.classList.contains("ps-subpage-open") && typeof window.closePrescPage === "function") {
               window.closePrescPage();
@@ -36565,6 +36646,7 @@ document.addEventListener("keydown", function(e) {
           el.addEventListener("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
+            if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal();
             window.closeSubpageModal();
             if (document.body.classList.contains("ps-subpage-open") && typeof window.closePrescPage === "function") {
               window.closePrescPage();
@@ -36577,6 +36659,7 @@ document.addEventListener("keydown", function(e) {
           el.addEventListener("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
+            if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal();
             if (window.psSmartSearch && window.psSmartSearch.close) window.psSmartSearch.close();
             if (typeof window.toggleAppMenu === "function") {
               window.toggleAppMenu(e);
@@ -36708,6 +36791,7 @@ document.addEventListener("keydown", function(e) {
     const count = favs.length;
     document.querySelectorAll(".fav-top-count, [data-fav-count]").forEach(el => {
       el.textContent = String(count);
+      el.setAttribute("data-count", String(count));
     });
     document.querySelectorAll(".rx-fav-btn[data-fav-id], .ps-item-fav-btn[data-fav-id]").forEach(btn => {
       const cid = btn.getAttribute("data-fav-id");

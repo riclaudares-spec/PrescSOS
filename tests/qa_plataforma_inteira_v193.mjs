@@ -458,15 +458,29 @@ async function run() {
     const vaxStandaloneOk = await page.evaluate(() => !!document.querySelector('#ps-modal-body #ps-vax-interactive') && document.documentElement.scrollWidth <= window.innerWidth);
     check('2-Vacina', 'Fluxograma Carteira de Vacinação monta em ambas as guias (inline e dedicada) com 0 overflow', vaxInlineOk && vaxStandaloneOk, `inline=${vaxInlineOk} standalone=${vaxStandaloneOk}`);
 
-    // 2J. Test Bottom Navigation Tabbar (Calc, Buscar, Menu, Início) from inside an open modal
+    // 2J. Test Bottom Navigation Tabbar (Início, Buscar, Favoritos, Calc, Menu) from inside an open modal
     const tabbarCheck = await page.evaluate(() => {
       const bar = document.getElementById('ps-mobile-tabbar');
       if (!bar) return { ok: false };
       const btns = Array.from(bar.querySelectorAll('a, button'));
       const find = re => btns.find(b => re.test(b.textContent || ''));
       const bCalc = find(/calc/i);
+      const bFav = document.getElementById('ps-tab-fav-btn');
       const bMenu = find(/menu/i);
       const bHome = find(/in[ií]cio/i);
+      const barNoOverflow = bar.scrollWidth <= window.innerWidth + 1;
+      // Test Favoritos button directly from bottom tabbar
+      if (bFav) bFav.click();
+      const favOpenedFromTab = !!document.getElementById('prescsos-fav-modal')?.classList.contains('open');
+      if (bFav) bFav.click();
+      const favClosedByToggle = !document.getElementById('prescsos-fav-modal')?.classList.contains('open');
+      // Test badge sync on bottom tabbar when favoriting/unfavoriting a card
+      window.psToggleFavoriteById('card-anafilaxia-adult');
+      const tabBadge1 = bFav?.querySelector('[data-fav-count]')?.textContent?.trim();
+      const tabBadgeVisible1 = bFav ? getComputedStyle(bFav.querySelector('[data-fav-count]')).display !== 'none' : false;
+      window.psToggleFavoriteById('card-anafilaxia-adult');
+      const tabBadge0 = bFav?.querySelector('[data-fav-count]')?.textContent?.trim();
+      const tabBadgeHidden0 = bFav ? getComputedStyle(bFav.querySelector('[data-fav-count]')).display === 'none' : false;
       if (bCalc) bCalc.click();
       const calcOpened = !!document.querySelector('#ps-modal-body #sec-calculadoras, #ps-modal-body #capXXI');
       if (bMenu) bMenu.click();
@@ -477,12 +491,16 @@ async function run() {
       const favOpenedFromMenu = !!document.getElementById('prescsos-fav-modal')?.classList.contains('open');
       const favZ = parseInt(getComputedStyle(document.getElementById('prescsos-fav-modal')).zIndex, 10);
       const menuZ = parseInt(getComputedStyle(document.getElementById('prescsos-menu-drawer')).zIndex, 10);
-      window.closeFavoritesModal();
       if (bHome) bHome.click();
-      const returnedHome = getComputedStyle(document.getElementById('ps-subpage-modal')).display === 'none' && !document.getElementById('prescsos-menu-drawer')?.classList.contains('open');
-      return { ok: calcOpened && menuOpened && favOpenedFromMenu && favZ > menuZ && returnedHome, calcOpened, menuOpened, favOpenedFromMenu, favZ, menuZ, returnedHome };
+      const returnedHome = getComputedStyle(document.getElementById('ps-subpage-modal')).display === 'none' &&
+        !document.getElementById('prescsos-menu-drawer')?.classList.contains('open') &&
+        !document.getElementById('prescsos-fav-modal')?.classList.contains('open');
+      return {
+        ok: btns.length === 5 && barNoOverflow && favOpenedFromTab && favClosedByToggle && tabBadge1 === '1' && tabBadgeVisible1 && tabBadge0 === '0' && tabBadgeHidden0 && calcOpened && menuOpened && favOpenedFromMenu && favZ > menuZ && returnedHome,
+        tabCount: btns.length, barNoOverflow, favOpenedFromTab, favClosedByToggle, tabBadge1, tabBadgeVisible1, tabBadge0, tabBadgeHidden0, calcOpened, menuOpened, favOpenedFromMenu, favZ, menuZ, returnedHome
+      };
     });
-    check('2-Tabbar', 'Barra inferior (Calc/Menu/Início) + Favoritos aberto sobre o Menu Lateral (zIndex)', tabbarCheck.ok, JSON.stringify(tabbarCheck));
+    check('2-Tabbar', 'Barra inferior (5 botões: Início/Buscar/Favoritos/Calc/Menu) + badge ao vivo + modal Favoritos', tabbarCheck.ok, JSON.stringify(tabbarCheck));
 
     // 2K. Test Smart Search for Gestantes, Saúde da Mulher, and CID-10 (with and without dot) + unblurred topbar
     for (const [q, expId] of [

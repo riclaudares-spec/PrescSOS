@@ -9094,6 +9094,314 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
     color: #042F2E;
   }
 
+  /* ===== CLASSE GESTANTES (ROSA) ===== */
+  .gest-tgl > summary {
+    background: #FCE7F3 !important;
+    color: #9D174D !important;
+    border-color: #F9A8D4 !important;
+  }
+  .gest-tgl > summary:hover {
+    background: #FBCFE8 !important;
+  }
+  .pmenu-chip.gest {
+    background: #FDF2F8 !important;
+    border-color: #F9A8D4 !important;
+    color: #9D174D !important;
+  }
+  .pmenu-chip.gest:hover {
+    background: #FCE7F3 !important;
+    border-color: #F472B6 !important;
+  }
+  .badge.b-gest {
+    background: #FCE7F3 !important;
+    color: #9D174D !important;
+    border: 1px solid #F9A8D4 !important;
+  }
+  .rx-card.rx-card-gest {
+    border-top: 3px solid #EC4899 !important;
+  }
+
+  /* ===== FAVORITOS (BOTÃO CORAÇÃO + PÁGINA DEDICADA) ===== */
+  .pmenu-item.fav-item {
+    background: #FFF1F2 !important;
+    border-color: #FECDD3 !important;
+    color: #9F1239 !important;
+    position: relative;
+  }
+  .pmenu-item.fav-item:hover {
+    background: #FFE4E6 !important;
+    border-color: #FDA4AF !important;
+  }
+  .pmenu-badge.fav-badge {
+    background: #E11D48 !important;
+    color: #FFFFFF !important;
+    font-size: 12px !important;
+  }
+  .ps-fav-count-pill {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #FFE4E6;
+    color: #BE123C;
+    border: 1px solid #FDA4AF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ps-fav-count-pill.has-items {
+    background: #E11D48;
+    color: #FFFFFF;
+    border-color: #E11D48;
+  }
+
+  #ps-subpage-modal .ps-modal-hdr-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  #ps-subpage-modal .ps-modal-fav-btn {
+    flex: 0 0 auto !important;
+    width: 34px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #FFFFFF !important;
+    font-size: 17px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+  }
+  #ps-subpage-modal .ps-modal-fav-btn:active {
+    transform: scale(0.92) !important;
+  }
+  #ps-subpage-modal .ps-modal-fav-btn.is-fav {
+    background: #FFF1F2 !important;
+    color: #E11D48 !important;
+    border-color: #FDA4AF !important;
+  }
+  #ps-subpage-modal .ps-modal-fav-btn.is-hidden {
+    display: none !important;
+  }
+
+  .ps-item-fav-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    margin-left: 4px !important;
+    border-radius: 7px !important;
+    border: 1px solid #E2E8F0 !important;
+    background: #FFFFFF !important;
+    color: #64748B !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    vertical-align: middle !important;
+    transition: transform 0.12s ease, background 0.14s ease, color 0.14s ease !important;
+  }
+  .ps-item-fav-btn.is-fav {
+    background: #FFF1F2 !important;
+    border-color: #FDA4AF !important;
+    color: #E11D48 !important;
+  }
+
+  #sec-favoritos {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 14px 12px 18px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .ps-fav-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .ps-fav-hdr h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #9F1239;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ps-fav-clr-btn {
+    background: #FFF1F2;
+    color: #BE123C;
+    border: 1px solid #FECDD3;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ps-fav-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    outline: none;
+    background: #F8FAFC;
+    color: #0F172A;
+  }
+  .ps-fav-search:focus {
+    border-color: #E11D48;
+    background: #FFFFFF;
+  }
+  .ps-fav-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .ps-fav-cat-btn {
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #475569;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ps-fav-cat-btn.active {
+    background: #E11D48;
+    border-color: #E11D48;
+    color: #FFFFFF;
+  }
+  .ps-fav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ps-fav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 11px;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    background: #FFFFFF;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .ps-fav-row:hover {
+    border-color: #FDA4AF;
+    background: #FFFBFB;
+  }
+  .ps-fav-open {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #0F172A;
+    font-family: inherit;
+  }
+  .ps-fav-row-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.28;
+    word-break: break-word;
+  }
+  .ps-fav-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ps-fav-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #E2E8F0;
+    color: #334155;
+  }
+  .ps-fav-tag.cat-rx { background: #CCFBF1; color: #0F766E; }
+  .ps-fav-tag.cat-gest { background: #FCE7F3; color: #9D174D; }
+  .ps-fav-tag.cat-ped { background: #E0F2FE; color: #0C4A6E; }
+  .ps-fav-tag.cat-ex { background: #FEF3C7; color: #92400E; }
+  .ps-fav-tag.cat-alta { background: #DCFCE7; color: #166534; }
+  .ps-fav-tag.cat-calc { background: #EFF6FF; color: #1E40AF; }
+  .ps-fav-tag.cat-page { background: #F1F5F9; color: #334155; }
+  .ps-fav-rm-btn {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid #FECDD3;
+    background: #FFF1F2;
+    color: #E11D48;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .ps-fav-empty {
+    text-align: center;
+    padding: 26px 14px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 12px;
+  }
+  .ps-fav-empty strong { color: #9F1239; }
+  #ps-fav-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 16px);
+    background: #0B3948;
+    color: #FFFFFF;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+    z-index: 2147483646;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    white-space: nowrap;
+  }
+  #ps-fav-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
   @media (max-width: 768px) {
     #ps-home-screen {
       margin: calc(var(--tb-h, 56px) + 6px) 8px 0 8px !important;
@@ -9245,6 +9553,36 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </div>
 </div>
 </details>
+<details class="pmenu-toggle gest-tgl">
+<summary><span>Gestantes</span><span class="pmenu-tgl-meta"><span>23</span><span class="pmenu-tgl-chev">▾</span></span></summary>
+<div class="pmenu-tgl-body">
+<div class="pmenu-chip-grid">
+<a class="pmenu-chip gest" href="#card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult" onclick="closeAppMenu()">Pré-Eclâmpsia / Eclâmpsia</a>
+<a class="pmenu-chip gest" href="#card-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult" onclick="closeAppMenu()">Síndrome HELLP</a>
+<a class="pmenu-chip gest" href="#card-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult" onclick="closeAppMenu()">Hemorragia Pós-Parto</a>
+<a class="pmenu-chip gest" href="#card-cesarea-perimortem-reanimacao-adult" onclick="closeAppMenu()">Cesárea Perimortem</a>
+<a class="pmenu-chip gest" href="#card-esteatose-hepatica-aguda-da-gestacao-ehag-adult" onclick="closeAppMenu()">EHAG</a>
+<a class="pmenu-chip gest" href="#card-descolamento-prematuro-de-placenta-dpp-febrasgo-adult" onclick="closeAppMenu()">DPP (Placenta)</a>
+<a class="pmenu-chip gest" href="#card-placenta-previa-febrasgo-adult" onclick="closeAppMenu()">Placenta Prévia</a>
+<a class="pmenu-chip gest" href="#card-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult" onclick="closeAppMenu()">Gravidez Ectópica</a>
+<a class="pmenu-chip gest" href="#card-abortamento-incompleto-retido-e-infectado-febras-adult" onclick="closeAppMenu()">Abortamento</a>
+<a class="pmenu-chip gest" href="#card-doenca-trofoblastica-gestacional-mola-adult" onclick="closeAppMenu()">Mola Hidatiforme</a>
+<a class="pmenu-chip gest" href="#card-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult" onclick="closeAppMenu()">Parto Prematuro (TPP)</a>
+<a class="pmenu-chip gest" href="#card-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult" onclick="closeAppMenu()">RPMO</a>
+<a class="pmenu-chip gest" href="#card-corioamnionite-infeccao-intra-amniotica-febrasgo-adult" onclick="closeAppMenu()">Corioamnionite</a>
+<a class="pmenu-chip gest" href="#card-hiperemese-gravidica-febrasgo-acog-adult" onclick="closeAppMenu()">Hiperêmese Gravídica</a>
+<a class="pmenu-chip gest" href="#card-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult" onclick="closeAppMenu()">ITU na Gestação</a>
+<a class="pmenu-chip gest" href="#card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult" onclick="closeAppMenu()">Diabetes Gest. (DMG)</a>
+<a class="pmenu-chip gest" href="#card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult" onclick="closeAppMenu()">Colestase Gest.</a>
+<a class="pmenu-chip gest" href="#card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult" onclick="closeAppMenu()">Toxoplasmose Gest.</a>
+<a class="pmenu-chip gest" href="#card-isoimunizacao-rh-profilaxia-com-imunoglobulina-a-adult" onclick="closeAppMenu()">Isoimunização Rh</a>
+<a class="pmenu-chip gest" href="#card-endometrite-puerperal-febrasgo-adult" onclick="closeAppMenu()">Endometrite Puerp.</a>
+<a class="pmenu-chip gest" href="#card-mastite-lactacional-e-abscesso-mamario-febrasgo-adult" onclick="closeAppMenu()">Mastite Lactacional</a>
+<a class="pmenu-chip gest" href="#card-depressao-pos-parto-manejo-clinico-e-lactacao-se-adult" onclick="closeAppMenu()">Depressão Pós-Parto</a>
+<a class="pmenu-chip gest" href="#card-psicose-puerperal-emergencia-psiquiatrica-perina-adult" onclick="closeAppMenu()">Psicose Puerperal</a>
+</div>
+</div>
+</details>
 <details class="pmenu-toggle calc-tgl">
 <summary><span>Calculadoras</span><span class="pmenu-tgl-meta"><span>8</span><span class="pmenu-tgl-chev">▾</span></span></summary>
 <div class="pmenu-tgl-body">
@@ -9262,6 +9600,7 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </details>
 <div class="pmenu-sec-lbl amb-lbl">3. Ferramentas</div>
 <div class="pmenu-grid">
+<a class="pmenu-item fav-item" href="#sec-favoritos" onclick="closeAppMenu()"><span class="pmenu-badge fav-badge">♥</span><span>Favoritos</span><span class="ps-fav-count-pill" data-fav-count="">0</span></a>
 <a class="pmenu-item amb" href="#capXX" onclick="closeAppMenu()"><span class="pmenu-badge">EX</span>Guia de Exames</a>
 <a class="pmenu-item amb" href="#folhas-alta" onclick="closeAppMenu()"><span class="pmenu-badge">ALTA</span>Orientações Pós-Alta</a>
 <a class="pmenu-item amb" href="#capXXII" onclick="closeAppMenu()"><span class="pmenu-badge">APS</span>Modelos de Atendimento APS</a>
@@ -9338,6 +9677,36 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </div>
 </div>
 </details>
+<details class="pmenu-toggle gest-tgl">
+<summary><span>Gestantes</span><span class="pmenu-tgl-meta"><span>23</span><span class="pmenu-tgl-chev">▾</span></span></summary>
+<div class="pmenu-tgl-body">
+<div class="pmenu-chip-grid">
+<a class="pmenu-chip gest" href="#card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult" onclick="closeAppMenu()">Pré-Eclâmpsia / Eclâmpsia</a>
+<a class="pmenu-chip gest" href="#card-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult" onclick="closeAppMenu()">Síndrome HELLP</a>
+<a class="pmenu-chip gest" href="#card-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult" onclick="closeAppMenu()">Hemorragia Pós-Parto</a>
+<a class="pmenu-chip gest" href="#card-cesarea-perimortem-reanimacao-adult" onclick="closeAppMenu()">Cesárea Perimortem</a>
+<a class="pmenu-chip gest" href="#card-esteatose-hepatica-aguda-da-gestacao-ehag-adult" onclick="closeAppMenu()">EHAG</a>
+<a class="pmenu-chip gest" href="#card-descolamento-prematuro-de-placenta-dpp-febrasgo-adult" onclick="closeAppMenu()">DPP (Placenta)</a>
+<a class="pmenu-chip gest" href="#card-placenta-previa-febrasgo-adult" onclick="closeAppMenu()">Placenta Prévia</a>
+<a class="pmenu-chip gest" href="#card-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult" onclick="closeAppMenu()">Gravidez Ectópica</a>
+<a class="pmenu-chip gest" href="#card-abortamento-incompleto-retido-e-infectado-febras-adult" onclick="closeAppMenu()">Abortamento</a>
+<a class="pmenu-chip gest" href="#card-doenca-trofoblastica-gestacional-mola-adult" onclick="closeAppMenu()">Mola Hidatiforme</a>
+<a class="pmenu-chip gest" href="#card-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult" onclick="closeAppMenu()">Parto Prematuro (TPP)</a>
+<a class="pmenu-chip gest" href="#card-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult" onclick="closeAppMenu()">RPMO</a>
+<a class="pmenu-chip gest" href="#card-corioamnionite-infeccao-intra-amniotica-febrasgo-adult" onclick="closeAppMenu()">Corioamnionite</a>
+<a class="pmenu-chip gest" href="#card-hiperemese-gravidica-febrasgo-acog-adult" onclick="closeAppMenu()">Hiperêmese Gravídica</a>
+<a class="pmenu-chip gest" href="#card-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult" onclick="closeAppMenu()">ITU na Gestação</a>
+<a class="pmenu-chip gest" href="#card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult" onclick="closeAppMenu()">Diabetes Gest. (DMG)</a>
+<a class="pmenu-chip gest" href="#card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult" onclick="closeAppMenu()">Colestase Gest.</a>
+<a class="pmenu-chip gest" href="#card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult" onclick="closeAppMenu()">Toxoplasmose Gest.</a>
+<a class="pmenu-chip gest" href="#card-isoimunizacao-rh-profilaxia-com-imunoglobulina-a-adult" onclick="closeAppMenu()">Isoimunização Rh</a>
+<a class="pmenu-chip gest" href="#card-endometrite-puerperal-febrasgo-adult" onclick="closeAppMenu()">Endometrite Puerp.</a>
+<a class="pmenu-chip gest" href="#card-mastite-lactacional-e-abscesso-mamario-febrasgo-adult" onclick="closeAppMenu()">Mastite Lactacional</a>
+<a class="pmenu-chip gest" href="#card-depressao-pos-parto-manejo-clinico-e-lactacao-se-adult" onclick="closeAppMenu()">Depressão Pós-Parto</a>
+<a class="pmenu-chip gest" href="#card-psicose-puerperal-emergencia-psiquiatrica-perina-adult" onclick="closeAppMenu()">Psicose Puerperal</a>
+</div>
+</div>
+</details>
 <details class="pmenu-toggle calc-tgl">
 <summary><span>Calculadoras</span><span class="pmenu-tgl-meta"><span>8</span><span class="pmenu-tgl-chev">▾</span></span></summary>
 <div class="pmenu-tgl-body">
@@ -9355,6 +9724,7 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </details>
 <div class="pmenu-sec-lbl amb-lbl">3. Ferramentas</div>
 <div class="pmenu-grid">
+<a class="pmenu-item fav-item" href="#sec-favoritos" onclick="closeAppMenu()"><span class="pmenu-badge fav-badge">♥</span><span>Favoritos</span><span class="ps-fav-count-pill" data-fav-count="">0</span></a>
 <a class="pmenu-item amb" href="#capXX" onclick="closeAppMenu()"><span class="pmenu-badge">EX</span>Guia de Exames</a>
 <a class="pmenu-item amb" href="#folhas-alta" onclick="closeAppMenu()"><span class="pmenu-badge">ALTA</span>Orientações Pós-Alta</a>
 <a class="pmenu-item amb" href="#capXXII" onclick="closeAppMenu()"><span class="pmenu-badge">APS</span>Modelos de Atendimento APS</a>
@@ -14821,10 +15191,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </div>
 </div>
 </div><div class="ex-quick-hub no-print" id="atalhos-capObs"><div class="ex-quick-hub-title">Acesso Rápido — Obstetrícia</div><div class="ex-quick-btns"><a class="ex-qbtn" href="#card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult" title="Pré-Eclâmpsia e Eclâmpsia (FEBRASGO / RBEHG 2026)">Pré-Eclâmpsia e Eclâmpsia</a><a class="ex-qbtn" href="#card-cesarea-perimortem-reanimacao-adult" title="Cesárea Perimortem / de Reanimação (PCR na Gestante)">Cesárea Perimortem / de Reanimação</a><a class="ex-qbtn" href="#card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult" title="Diabetes Mellitus Gestacional — DMG (FEBRASGO / SBD 2026)">Diabetes Gestacional — DMG</a><a class="ex-qbtn" href="#card-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult" title="Trabalho de Parto Prematuro — TPP (Tocólise e Corticoide — FEBRASGO)">Trabalho de Parto Prematuro — TPP</a><a class="ex-qbtn" href="#card-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult" title="Rotura Prematura de Membranas Ovulares — RPMO (FEBRASGO)">Rotura Prematura de Membranas Ovulares…</a><a class="ex-qbtn" href="#card-corioamnionite-infeccao-intra-amniotica-febrasgo-adult" title="Corioamnionite — Infecção Intra-Amniótica (FEBRASGO)">Corioamnionite — Infecção Intra-Amniótica</a><a class="ex-qbtn" href="#card-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult" title="Hemorragia Pós-Parto — HPP (Código Vermelho Obstétrico — FEBRASGO)">Hemorragia Pós-Parto — HPP</a><a class="ex-qbtn" href="#card-endometrite-puerperal-febrasgo-adult" title="Endometrite Puerperal (FEBRASGO)">Endometrite Puerperal</a><a class="ex-qbtn" href="#card-mastite-lactacional-e-abscesso-mamario-febrasgo-adult" title="Mastite Lactacional e Abscesso Mamário (FEBRASGO)">Mastite Lactacional</a><a class="ex-qbtn" href="#card-abortamento-incompleto-retido-e-infectado-febras-adult" title="Abortamento — Incompleto, Retido e Infectado (FEBRASGO)">Abortamento — Incompleto, Retido e…</a><a class="ex-qbtn" href="#card-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult" title="Gravidez Ectópica (Metotrexato / Cirurgia — FEBRASGO)">Gravidez Ectópica</a><a class="ex-qbtn" href="#card-descolamento-prematuro-de-placenta-dpp-febrasgo-adult" title="Descolamento Prematuro de Placenta — DPP (FEBRASGO)">Descolamento Prematuro de Placenta — DPP</a><a class="ex-qbtn" href="#card-placenta-previa-febrasgo-adult" title="Placenta Prévia (FEBRASGO)">Placenta Prévia</a><a class="ex-qbtn" href="#card-hiperemese-gravidica-febrasgo-acog-adult" title="Hiperêmese Gravídica (FEBRASGO / ACOG)">Hiperêmese Gravídica</a><a class="ex-qbtn" href="#card-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult" title="Síndrome HELLP — Emergência Obstétrica (FEBRASGO / RBEHG)">Síndrome HELLP — Emergência Obstétrica</a><a class="ex-qbtn" href="#card-isoimunizacao-rh-profilaxia-com-imunoglobulina-a-adult" title="Isoimunização Rh — Profilaxia com Imunoglobulina Anti-D (FEBRASGO / MS)">Isoimunização Rh — Profilaxia com…</a><a class="ex-qbtn" href="#card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult" title="Colestase Intra-Hepática da Gestação — CIHG (FEBRASGO / SMFM)">Colestase Intra-Hepática da Gestação…</a><a class="ex-qbtn" href="#card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult" title="Toxoplasmose Gestacional (PCDT MS / FEBRASGO)">Toxoplasmose Gestacional</a><a class="ex-qbtn" href="#card-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult" title="Bacteriúria Assintomática e ITU na Gestação (FEBRASGO / IDSA / MS)">ITU na Gestação</a></div></div>
-<div class="rx-card rx-card-adult" id="card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Pré-Eclâmpsia e Eclâmpsia (FEBRASGO / RBEHG 2026)">Pré-Eclâmpsia e Eclâmpsia</span><span class="rx-card-cid">O14.1 / O15.0</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult" title="Orientações de Alta — Pré-Eclâmpsia e Eclâmpsia">Alta</a><a class="exames-btn" href="#ex-emergencia-has">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult" title="Orientações de Alta — Pré-Eclâmpsia e Eclâmpsia">Alta</a><a class="exames-btn" href="#ex-emergencia-has">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Iminência de eclâmpsia:</strong> PA ≥ 140/90 após 20 semanas + <strong>cefaleia fronto-occipital, escotomas/visão turva e dor epigástrica em barra (sinal de Chaussier)</strong>.</li><li><strong>HELLP:</strong> dor em HCD + plaquetopenia (&lt; 100.000) + hemólise + elevação de TGO/TGP.</li></ul></div></details>
 <div class="rx-body">
@@ -14833,21 +15203,21 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-discharge rx-toggle-box rx-toggle-discharge"><summary class="rx-toggle-summary rx-discharge-lbl"><span class="rx-toggle-title">Pós-Alta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-discharge-list"><li><strong>Puerpério de alto risco:</strong> manter controle pressórico (evitar AINEs se HAS mal controlada; Enalapril/Captopril/Nifedipino são seguros na lactação) e reavaliar PA em 7–10 dias e 6 semanas.</li></ul></div></details>
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li>Sinais de gravidade (indicação de MgSO₄ + resolução da <strong>gestação</strong> conforme IG — <strong>imediata</strong> se ≥ 34 sem, eclâmpsia, HELLP, EAP, DPP ou sofrimento fetal): PA ≥ 160/110, plaquetas &lt; 100.000, Cr &gt; 1,1, TGO/TGP ≥ 2x LSN, dor epigástrica/HCD, cefaleia refratária/escotomas/turvação visual (iminência de eclâmpsia) ou EAP.</li><li><strong>Síndrome HELLP:</strong> Hemólise (DHL &gt; 600 / esquizócitos / BT ≥ 1,2) + Enzimas hepáticas ≥ 2x + Plaquetas &lt; 100.000 → estabilizar com MgSO₄ + anti-hipertensivo + interromper <strong>gestação</strong>.</li><li>Anti-hipertensivos de manutenção na <strong>gestação</strong>: Metildopa, Nifedipino retard ou Anlodipino (IECA/BRA PROIBIDOS!).</li></ul></div></details>
 <div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO / RBEHG (Atualização Abril/2026) / ACOG.</div>
-</div><div class="rx-card rx-card-adult" id="card-cesarea-perimortem-reanimacao-adult"><div class="rx-card-header"><div><span class="rx-card-title">Cesárea Perimortem / de Reanimação (PCR na Gestante)</span> <span class="rx-card-cid">O99.4</span></div><div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span> <button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button> <a class="alta-btn" href="#alta-cesarea-perimortem-reanimacao-adult" title="Orientações de Alta — Cesárea Perimortem / de Reanimação (PCR na Gestante)">Alta</a><a class="exames-btn" href="#ex-pcr">Exames</a> </div></div><details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li>Parada cardiorrespiratória em <strong>gestante</strong> com <strong>fundo uterino na cicatriz umbilical ou acima (≥ 20 semanas)</strong> sem retorno da circulação espontânea (RCE) após 4 minutos de RCP de alta qualidade.</li></ul></div></details><div class="rx-body"><div class="via-heading via-ps">SALA VERMELHA — REGRA DOS 4–5 MINUTOS (AHA 2025 / FEBRASGO)</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) 1) DESLOCAMENTO UTERINO MANUAL PARA A</span><span class="rx-dots"></span><span class="rx-qty">CONTÍNUO NA RCP</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>1) deslocamento uterino manual para a esquerda</li><li>LUD</li><li>Manter paciente em decúbito dorsal horizontal (não inclinar a maca) com 1 socorrista deslocando manualmente o útero para a esquerda para descomprimir a veia cava inferior.</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">2) 2) INCISÃO · EXTRAÇÃO FETAL EM ATÉ 5</span><span class="rx-dots"></span><span class="rx-qty">NA SALA DE PCR</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>2) incisão em 4 minutos · extração fetal em até 5 minutos</li><li>Realizar <strong>no próprio local da PCR</strong> (NÃO perder tempo transferindo para centro cirúrgico!), com bisturi estéril e incisão mediana infra/supraumbilical rápida.</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">3) 3) MANTER RCP CONTÍNUA + ACESSO ACIMA DO</span><span class="rx-dots"></span><span class="rx-qty">ACLS 2025</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>3) manter rcp contínua + acesso acima do diafragma</li><li>Doses de adrenalina, amiodarona e carga do desfibrilador são <strong>idênticas às da não gestante</strong></li><li>Acessos venosos pref. em MMSS.</li></ul></div></div></div><details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul><li><strong>Objetivo primário:</strong> salvar a <strong>vida materna</strong> (a descompressão aortocava aumenta o retorno venoso e o débito cardíaco em até 60–80%) e maximizar a sobrevida fetal.</li><li>Acionar simultaneamente Obstetrícia, Neonatologia (reanimação neonatal pronta) e Anestesiologia no minuto zero da PCR.</li></ul></div></details><div class="val-strip"><span class="val-label">Validação:</span> AHA ACLS 2025, FEBRASGO e ABRAMEDE 2025.</div></div>
-<div class="rx-card rx-card-adult" id="card-esteatose-hepatica-aguda-da-gestacao-ehag-adult">
+</div><div class="rx-card rx-card-adult rx-card-gest" id="card-cesarea-perimortem-reanimacao-adult"><div class="rx-card-header"><div><span class="rx-card-title">Cesárea Perimortem / de Reanimação (PCR na Gestante)</span> <span class="rx-card-cid">O99.4</span></div><div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span> <button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button> <a class="alta-btn" href="#alta-cesarea-perimortem-reanimacao-adult" title="Orientações de Alta — Cesárea Perimortem / de Reanimação (PCR na Gestante)">Alta</a><a class="exames-btn" href="#ex-pcr">Exames</a> </div></div><details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li>Parada cardiorrespiratória em <strong>gestante</strong> com <strong>fundo uterino na cicatriz umbilical ou acima (≥ 20 semanas)</strong> sem retorno da circulação espontânea (RCE) após 4 minutos de RCP de alta qualidade.</li></ul></div></details><div class="rx-body"><div class="via-heading via-ps">SALA VERMELHA — REGRA DOS 4–5 MINUTOS (AHA 2025 / FEBRASGO)</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) 1) DESLOCAMENTO UTERINO MANUAL PARA A</span><span class="rx-dots"></span><span class="rx-qty">CONTÍNUO NA RCP</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>1) deslocamento uterino manual para a esquerda</li><li>LUD</li><li>Manter paciente em decúbito dorsal horizontal (não inclinar a maca) com 1 socorrista deslocando manualmente o útero para a esquerda para descomprimir a veia cava inferior.</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">2) 2) INCISÃO · EXTRAÇÃO FETAL EM ATÉ 5</span><span class="rx-dots"></span><span class="rx-qty">NA SALA DE PCR</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>2) incisão em 4 minutos · extração fetal em até 5 minutos</li><li>Realizar <strong>no próprio local da PCR</strong> (NÃO perder tempo transferindo para centro cirúrgico!), com bisturi estéril e incisão mediana infra/supraumbilical rápida.</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">3) 3) MANTER RCP CONTÍNUA + ACESSO ACIMA DO</span><span class="rx-dots"></span><span class="rx-qty">ACLS 2025</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>3) manter rcp contínua + acesso acima do diafragma</li><li>Doses de adrenalina, amiodarona e carga do desfibrilador são <strong>idênticas às da não gestante</strong></li><li>Acessos venosos pref. em MMSS.</li></ul></div></div></div><details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul><li><strong>Objetivo primário:</strong> salvar a <strong>vida materna</strong> (a descompressão aortocava aumenta o retorno venoso e o débito cardíaco em até 60–80%) e maximizar a sobrevida fetal.</li><li>Acionar simultaneamente Obstetrícia, Neonatologia (reanimação neonatal pronta) e Anestesiologia no minuto zero da PCR.</li></ul></div></details><div class="val-strip"><span class="val-label">Validação:</span> AHA ACLS 2025, FEBRASGO e ABRAMEDE 2025.</div></div>
+<div class="rx-card rx-card-adult rx-card-gest" id="card-esteatose-hepatica-aguda-da-gestacao-ehag-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title">Esteatose Hepática Aguda da Gestação</span><span class="rx-card-cid">O26.6</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>3º trimestre (30–38 semanas):</strong> náuseas/vômitos persistentes, dor em hipocôndrio direito, icterícia, polidipsia/poliúria e encefalopatia hepática.</li><li><strong>Critérios de Swansea (≥ 6 critérios):</strong> vômitos, dor abdominal, encefalopatia, bilirrubina &gt; 0,8 mg/dL, <strong>hipoglicemia &lt; 72 mg/dL</strong>, leucocitose &gt; 11.000, AST/ALT &gt; 42, amônia &gt; 47, Cr &gt; 1,7, <strong>coagulopatia (INR &gt; 1,5 / fibrinogênio baixo)</strong>.</li></ul></div></details>
 <div class="rx-body"><div class="via-heading via-ps">USO EV</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) SORO GLICOSADO 10% (CONTÍNUO)</span><span class="rx-dots"></span><span class="rx-qty">500 ML</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Infundir SG 10% EV contínuo para manter glicemia capilar entre 100 e 150 mg/dL (bolus de glicose 50% 40 mL EV se hipoglicemia &lt; 70 mg/dL).</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">2) PLASMA FRESCO CONGELADO / CRIOPRECIPIT.</span><span class="rx-dots"></span><span class="rx-qty">CONFORME COAG.</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Corrigir coagulopatia agressivamente antes do parto (meta: fibrinogênio &gt; 150–200 mg/dL, INR &lt; 1,5, plaquetas &gt; 50.000/mm³).</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">3) VITAMINA K 10 MG EV</span><span class="rx-dots"></span><span class="rx-qty">01 AMPOLA</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Administrar 10 mg EV lento (diluído em SF 0,9%) para suporte à coagulação.</li></ul></div></div></div>
 <details class="rx-discharge rx-toggle-box rx-toggle-discharge"><summary class="rx-toggle-summary rx-discharge-lbl"><span class="rx-toggle-title">Pós-Alta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-discharge-list"><li>Testagem genética do recém-nascido e pais para deficiência de LCHAD (risco de recorrência em futuras gestações e hipoglicemia hipocetótica neonatal).</li></ul></div></details>
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Tratamento definitivo único:</strong> estabilização materna imediata seguida de <strong>interrupção imediata da gestação</strong> (independente da idade gestacional), preferencialmente com retaguarda de UTI.</li><li><strong>Diferencial com HELLP:</strong> EHAG cursa com hipoglicemia grave, coagulopatia intensa/hipofibrinogenemia e hiperamonemia mais pronunciadas.</li><li>Profilaxia/tratamento precoce de infecções e monitorização rigorosa de sangramento pós-parto, LRA e encefalopatia hepática.</li></ul></div></details>
 <div class="val-strip">Evidência: ACOG / SMFM • Swansea Criteria • PubMed 2025 (PMC12182335 / PMC12247011) • FEBRASGO.</div>
-</div><div class="rx-card rx-card-adult" id="card-doenca-trofoblastica-gestacional-mola-adult">
+</div><div class="rx-card rx-card-adult rx-card-gest" id="card-doenca-trofoblastica-gestacional-mola-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title">Doença Trofoblástica Gestacional (Mola)</span><span class="rx-card-cid">O01.9</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-urg">Urgência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-urg">Urgência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Sangramento de 1ª metade + útero aumentado:</strong> sangramento vaginal indolor ('suco de ameixa' ou vesículas), altura uterina maior que a esperada para IG, hiperêmese gravídica intensa e pré-eclâmpsia precoce (&lt;20 semanas).</li><li><strong>US + Beta-hCG:</strong> imagem em 'flocos de neve' / 'cachos de uva' (mola completa) + beta-hCG quantitativo muito elevado (&gt;100.000 mUI/mL) + cistos tecaluteínicos.</li></ul></div></details>
 <div class="rx-body"><div class="via-heading via-ps">USO EV</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) OCITOCINA 5 UI/ML (PÓS-ESVAZIAMENTO)</span><span class="rx-dots"></span><span class="rx-qty">20 A 40 UI EM 1L</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Infundir 20 a 40 UI em 1000 mL de Ringer Lactato EV lento <strong>somente após</strong> o início do esvaziamento uterino por vácuo-aspiração (AMIU).</li></ul></div></div><div class="via-heading via-ps">USO IM</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">2) IMUNOGLOBULINA ANTI-D 300 MCG (SE RH-)</span><span class="rx-dots"></span><span class="rx-qty">01 AMPOLA</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Aplicar 300 mcg IM em até 72 h após o esvaziamento uterino se paciente Rh negativo e Coombs indireto negativo.</li></ul></div></div></div>
@@ -14855,17 +15225,17 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Conduta padrão-ouro:</strong> vácuo-aspiração uterina (AMIU ou elétrica) com envio de todo material ao anatomopatológico; evitar misoprostol/indução medicamentosa pelo risco de embolização trofoblástica.</li><li>Solicitar pré-operatório: tipagem sanguínea/Rh, hemograma, coagulograma, função hepática/renal, TSH/T4 livre (risco de tireotoxicose) e Rx de tórax.</li><li>Encaminhar ao Centro de Referência em DTG; critério de neoplasia trofoblástica gestacional (NTG) se platô (≥4 dosagens em 3 sem) ou ascensão (≥3 dosagens em 2 sem) do beta-hCG.</li></ul></div></details>
 <div class="val-strip">Evidência: FEBRASGO / ABDTG • FIGO Guideline • Mapas Obstetrícia 2026.</div>
 </div></div>
-<div class="rx-card rx-card-adult" id="card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Diabetes Mellitus Gestacional — DMG (FEBRASGO / SBD 2026)">Diabetes Mellitus Gestacional — DMG</span><span class="rx-card-cid">O24.4</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-sus">UPA / SUS</span> <span class="badge b-cron">Crônico / Ambulatório</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult" title="Orientações de Alta — Diabetes Mellitus Gestacional — DMG">Alta</a><a class="exames-btn" href="#ex-dm2">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-sus">UPA / SUS</span> <span class="badge b-cron">Crônico / Ambulatório</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult" title="Orientações de Alta — Diabetes Mellitus Gestacional — DMG">Alta</a><a class="exames-btn" href="#ex-dm2">Exames</a></div>
 </div><details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>DMG:</strong> rastreamento universal no 1º trimestre (glicemia jejum: 92–125 = DMG; ≥ 126 = Overt DM) e <strong>TOTG 75 g entre 24 e 28 semanas</strong> se 1º trimestre normal.</li></ul></div></details><div class="rx-body">
 <div class="via-heading">1ª LINHA: TERAPIA NUTRICIONAL + EXERCÍCIO + MONITORIZAÇÃO CAPILAR (METAS SBD/FEBRASGO)</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) AUTOMONITORIZAÇÃO GLICÊMICA : JEJUM &lt; 95</span><span class="rx-dots"></span><span class="rx-qty">CONTÍNUO</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Automonitorização glicêmica (4 a 6x/dia): jejum &lt; 95 | 1h pós-prandial &lt; 140 | 2h pós-prandial &lt; 120 MG/DL</li><li>Se &gt; 20–30% das medidas acima da meta após 1–2 sem de dieta/exercício (ou CA fetal ≥ p75 na USG): iniciar farmacoterapia imediatamente!</li></ul></div></div><div class="via-heading">FARMACOTERAPIA NA GESTAÇÃO (INSULINA É 1ª ESCOLHA — SBD / FEBRASGO)</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">2) INSULINA NPH (BASAL) + INSULINA REGULAR</span><span class="rx-dots"></span><span class="rx-qty">GRATUITO NO SUS</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Dose inicial: 0,3 a 0,5 UI/kg/dia.</li><li>Ajustar semanalmente: jejum alto → NPH ao deitar</li><li>Pós-prandial alta → Regular/ultrarrápida antes da refeição</li><li>Metformina (500–2.000 mg/d) apenas como alternativa se recusa/inviabilidade de insulina (atravessa placenta).</li></ul></div></div>
 </div><div class="rx-alt-box"><div class="rx-alt-box-lbl">TRATAMENTOS ALTERNATIVOS (FORA DA 1ª LINHA — NÃO COPIADOS ACIMA)</div><div class="rx-alt-option"><div class="rx-alt-opt-head"><span class="rx-alt-opt-title"><span class="rx-alt-tag">alternativa</span> Alternativa 1 — ASPARTE/LISPRO (PRANDIAL) (substitui INSULINA NPH)</span><button class="copy-btn rx-alt-copy-btn no-print" onclick="copyAlt(this)" type="button">Copiar Alternativa</button></div><div class="rx-alt-body"><div class="via-heading">FARMACOTERAPIA NA GESTAÇÃO (INSULINA É 1ª ESCOLHA — SBD / FEBRASGO)</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) ASPARTE/LISPRO (PRANDIAL)</span><span class="rx-dots"></span><span class="rx-qty">GRATUITO NO SUS</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Dose inicial: 0,3 a 0,5 UI/kg/dia.</li><li>Ajustar semanalmente: jejum alto → NPH ao deitar</li><li>Pós-prandial alta → Regular/ultrarrápida antes da refeição</li><li>Metformina (500–2.000 mg/d) apenas como alternativa se recusa/inviabilidade de insulina (atravessa placenta).</li></ul></div></div></div></div></div><details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li>Diagnóstico de DMG (TOTG 75 g entre 24–28 semanas — basta 1 valor alterado): Jejum 92–125 mg/dL | 1h ≥ 180 mg/dL | 2h 153–199 mg/dL.</li><li>Se glicemia de jejum ≥ 126 ou HbA1c ≥ 6,5% ou TOTG 2h ≥ 200 → Overt Diabetes (DM prévio na <strong>gestação</strong>).</li><li><strong>Programação do parto:</strong> DMG controlada só com dieta → até 40–40+6 sem.</li><li>Em uso de insulina bem controlada → 39–39+6 sem.</li><li>Mal controlada/macrossomia (&gt; 4.000–4.500 g) → individualizar 37–38 sem / via de parto.</li><li><strong>No pós-parto:</strong> suspender insulina e realizar TOTG 75 g com 6 semanas!</li></ul></div></details><details class="rx-wcalc no-print rx-toggle-box rx-toggle-wcalc" data-wcalc='[{"name": "Insulina NPH (Basal) + Insulina Regular ou Asparte/Lispro (Prandial)", "rule": "0,3–0,5 UI/kg/dia", "min_d": 0.3, "max_d": 0.5, "unit": "UI", "freq": "/dia", "is_alt": false}]'><summary class="rx-toggle-summary rx-wcalc-summary"><span class="rx-toggle-title">Dose / Peso</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><div class="rx-wcalc-bar"><label class="rx-wcalc-field">Peso (kg):<input class="rx-wcalc-input rx-wcalc-kg" max="300" min="0.5" oninput="calcRxWeight(this)" placeholder="ex: 70" step="0.1" type="number"/></label><button class="rx-wcalc-clear" onclick="clearRxWeight(this)" type="button">Limpar</button></div><div class="rx-wcalc-table-wrap"></div></div></details><details class="cf-drawer rx-toggle-box" data-cf-card="card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult"><summary class="cf-hdr"><span class="cf-hdr-title">Acompanhamento</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="cf-body"><div class="cf-grid"><div class="cf-step cf-s1 cf-active" data-tip="Orientar registro diário das glicemias e sinais de hipoglicemia." onclick="cfSelectStep(this)"><span class="cf-badge">1 · INÍCIO / BASAL</span><div class="cf-stitle">MEV &amp; Automonitorização</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Dieta fracionada + atividade física + glicemia capilar 4–6x/dia (metas: jejum 95, 1h pós 140, 2h pós 120 mg/dL).</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s2" data-tip="Consultas quinzenais (semanais após 32–34 semanas) no pré-natal de alto risco." onclick="cfSelectStep(this)"><span class="cf-badge">2 · RETORNO INICIAL</span><div class="cf-stitle">Avaliação em 1–2 semanas</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Se ≥ 30% das medidas acima da meta após 1–2 semanas de MEV (ou CA fetal ≥ P75 precoce) → iniciar INSULINA (NPH/Regular ou análogos seguros)!</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s3" data-tip="Planejar via/momento do parto (39–40 sem se MEV; 38–39 sem se insulina bem controlada)." onclick="cfSelectStep(this)"><span class="cf-badge">3 · MANUTENÇÃO</span><div class="cf-stitle">Vigilância Fetal &amp; Parto</div><div class="cf-sdesc"><ul class="cf-bullets"><li>USG obstétrica a cada 3–4 semanas (crescimento/líquido amniótico) e vitalidade fetal (CTG/PBF) a partir de 32 semanas se em uso de insulina.</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s4" data-tip="Estimular aleitamento materno (reduz risco de DM2 futuro) e rastrear DM2 a cada 1–3 anos." onclick="cfSelectStep(this)"><span class="cf-badge">4 · ALERTA / ESCALONAMENTO</span><div class="cf-stitle">Pós-Parto (TOTG 6–12 sem)</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Suspender insulina no pós-parto imediato (checar glicemias 24–48h) e realizar OBRIGATORIAMENTE TOTG 75g 6–12 semanas pós-parto!</li></ul></div></div></div><div class="cf-tip show"><strong>🎯 Conduta da etapa:</strong> Orientar registro diário das glicemias e sinais de hipoglicemia.</div></div></details><div class="val-strip"><span class="val-label">Validação:</span>FEBRASGO / SBD 2025–2026 / Ministério da Saúde.</div></div>
-<div class="rx-card rx-card-adult" id="card-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Trabalho de Parto Prematuro — TPP (Tocólise e Corticoide — FEBRASGO)">Trabalho de Parto Prematuro — TPP</span><span class="rx-card-cid">O60.0</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult" title="Orientações de Alta — Trabalho de Parto Prematuro — TPP">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult" title="Orientações de Alta — Trabalho de Parto Prematuro — TPP">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>TPP:</strong> contrações uterinas regulares (≥ 2–4 em 10–20 min) + modificação cervical (dilatação ≥ 2 cm ou apagamento ≥ 80%) entre 22 e 36+6 semanas.</li></ul></div></details>
 <div class="rx-body">
@@ -14875,10 +15245,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Na RPMO:</strong> diagnóstico clínico pelo exame especular estéril (saída de líquido pelo OCE, teste da cristalização em folha de samambaia ou pH vaginal alcalino).</li><li><strong>EVITAR</strong> toque vaginal digital se não estiver em trabalho de parto (aumenta risco de corioamnionite!).</li><li><strong>Na RPMO ≥ 34 semanas:</strong> avaliar resolução vs. conduta expectante criteriosa até 36+6 sem conforme protocolo FEBRASGO (se ≥ 37 sem: indução <strong>imediata</strong>).</li></ul></div></details>
 <div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO / ACOG / Ministério da Saúde.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Rotura Prematura de Membranas Ovulares — RPMO (FEBRASGO)">Rotura Prematura de Membranas Ovulares — RPMO</span><span class="rx-card-cid">O42.9</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult" title="Orientações de Alta — Rotura Prematura de Membranas Ovulares — RPMO">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult" title="Orientações de Alta — Rotura Prematura de Membranas Ovulares — RPMO">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Corioamnionite:</strong> febre materna (≥ 38°C) + taquicardia fetal (&gt; 160 bpm) / materna (&gt; 100 bpm), líquido fétido ou dor uterina → antibiótico EV + parto <strong>imediato</strong>!</li></ul></div></details>
 <div class="rx-body">
@@ -14888,10 +15258,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Na RPMO:</strong> diagnóstico clínico pelo exame especular estéril (saída de líquido pelo OCE, teste da cristalização em folha de samambaia ou pH vaginal alcalino).</li><li><strong>EVITAR</strong> toque vaginal digital se não estiver em trabalho de parto (aumenta risco de corioamnionite!).</li><li><strong>Na RPMO ≥ 34 semanas:</strong> avaliar resolução vs. conduta expectante criteriosa até 36+6 sem conforme protocolo FEBRASGO (se ≥ 37 sem: indução <strong>imediata</strong>).</li></ul></div></details>
 <div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO / ACOG / Ministério da Saúde.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-corioamnionite-infeccao-intra-amniotica-febrasgo-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-corioamnionite-infeccao-intra-amniotica-febrasgo-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Corioamnionite — Infecção Intra-Amniótica (FEBRASGO)">Corioamnionite — Infecção Intra-Amniótica</span><span class="rx-card-cid">O41.1</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-corioamnionite-infeccao-intra-amniotica-febrasgo-adult" title="Orientações de Alta — Corioamnionite — Infecção Intra-Amniótica">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-corioamnionite-infeccao-intra-amniotica-febrasgo-adult" title="Orientações de Alta — Corioamnionite — Infecção Intra-Amniótica">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Corioamnionite:</strong> febre materna (≥ 38°C) + taquicardia fetal (&gt; 160 bpm) / materna (&gt; 100 bpm), líquido fétido ou dor uterina → antibiótico EV + parto <strong>imediato</strong>!</li></ul></div></details>
 <div class="rx-body">
@@ -14901,10 +15271,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Na RPMO:</strong> diagnóstico clínico pelo exame especular estéril (saída de líquido pelo OCE, teste da cristalização em folha de samambaia ou pH vaginal alcalino).</li><li><strong>EVITAR</strong> toque vaginal digital se não estiver em trabalho de parto (aumenta risco de corioamnionite!).</li><li><strong>Na RPMO ≥ 34 semanas:</strong> avaliar resolução vs. conduta expectante criteriosa até 36+6 sem conforme protocolo FEBRASGO (se ≥ 37 sem: indução <strong>imediata</strong>).</li></ul></div></details>
 <details class="rx-wcalc no-print rx-toggle-box rx-toggle-wcalc" data-wcalc='[{"name": "Corioamnionite (Febre Materna + Taquicardia Materna/Fetal / Útero Doloroso): Ampicilina 2 g EV 6/6h + Gentamicina 5 mg/kg/dia EV + Resolução da Gestação", "rule": "5 mg/kg/dia · 8/8h", "min_d": 5.0, "max_d": 5.0, "unit": "mg", "freq": "/dia", "is_alt": false, "div_doses": 3, "dil": "Diluir em 50–100 mL SF/SG 5%; EV em 30–60 min (não misturar com betalactâmicos)."}]'><summary class="rx-toggle-summary rx-wcalc-summary"><span class="rx-toggle-title">Dose / Peso</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><div class="rx-wcalc-bar"><label class="rx-wcalc-field">Peso (kg):<input class="rx-wcalc-input rx-wcalc-kg" max="300" min="0.5" oninput="calcRxWeight(this)" placeholder="ex: 70" step="0.1" type="number"/></label><button class="rx-wcalc-clear" onclick="clearRxWeight(this)" type="button">Limpar</button></div><div class="rx-wcalc-table-wrap"></div></div></details><div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO / ACOG / Ministério da Saúde.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Hemorragia Pós-Parto — HPP (Código Vermelho Obstétrico — FEBRASGO)">Hemorragia Pós-Parto — HPP</span><span class="rx-card-cid">O72.1</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult" title="Orientações de Alta — Hemorragia Pós-Parto — HPP">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult" title="Orientações de Alta — Hemorragia Pós-Parto — HPP">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>HPP (Atonia — 70%):</strong> sangramento vaginal volumoso pós-parto com <strong>útero amolecido acima da cicatriz umbilical</strong> + Índice de Choque ≥ 0,9.</li></ul></div></details>
 <div class="rx-body">
@@ -14914,10 +15284,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Na HPP:</strong> calcular Índice de Choque (FC ÷ PAS; ≥ 0,9 = risco grave de transfusão maciça!).</li><li><strong>Prevenção universal de HPP em TODO parto:</strong> manejo ativo do 3º período com Ocitocina 10 UI IM imediatamente após o nascimento do RN + clampeamento oportuno do cordão (≥ 60s se boa vitalidade) + contato pele a pele (Atualização MS/SBP Jun/2026).</li><li><strong>Na mastite:</strong> diferenciar de ingurgitamento mamário bilateral (sem febre alta/eritema em cunha) — no ingurgitamento não usar antibiótico.</li></ul></div></details>
 <div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>OPAS / Estratégia Zero Morte Materna por Hemorragia (MS) / FEBRASGO.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-endometrite-puerperal-febrasgo-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-endometrite-puerperal-febrasgo-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Endometrite Puerperal (FEBRASGO)">Endometrite Puerperal</span><span class="rx-card-cid">O85</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-endometrite-puerperal-febrasgo-adult" title="Orientações de Alta — Endometrite Puerperal">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-endometrite-puerperal-febrasgo-adult" title="Orientações de Alta — Endometrite Puerperal">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Endometrite:</strong> febre ≥ 38°C após 24h do parto + útero subinvoluído e doloroso + lóquios purulentos/fétidos.</li></ul></div></details>
 <div class="rx-body">
@@ -14927,10 +15297,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Na HPP:</strong> calcular Índice de Choque (FC ÷ PAS; ≥ 0,9 = risco grave de transfusão maciça!).</li><li><strong>Prevenção universal de HPP em TODO parto:</strong> manejo ativo do 3º período com Ocitocina 10 UI IM imediatamente após o nascimento do RN + clampeamento oportuno do cordão (≥ 60s se boa vitalidade) + contato pele a pele (Atualização MS/SBP Jun/2026).</li><li><strong>Na mastite:</strong> diferenciar de ingurgitamento mamário bilateral (sem febre alta/eritema em cunha) — no ingurgitamento não usar antibiótico.</li></ul></div></details>
 <details class="rx-wcalc no-print rx-toggle-box rx-toggle-wcalc" data-wcalc='[{"name": "Clindamicina 900 mg EV 8/8h + Gentamicina 5 mg/kg EV 1x/dia (Padrão-ouro)", "rule": "5 mg/kg", "min_d": 5.0, "max_d": 5.0, "unit": "mg", "freq": "", "is_alt": false, "dil": "Diluir em 50–100 mL SF/SG 5%; EV em 30–60 min (não misturar com betalactâmicos)."}]'><summary class="rx-toggle-summary rx-wcalc-summary"><span class="rx-toggle-title">Dose / Peso</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><div class="rx-wcalc-bar"><label class="rx-wcalc-field">Peso (kg):<input class="rx-wcalc-input rx-wcalc-kg" max="300" min="0.5" oninput="calcRxWeight(this)" placeholder="ex: 70" step="0.1" type="number"/></label><button class="rx-wcalc-clear" onclick="clearRxWeight(this)" type="button">Limpar</button></div><div class="rx-wcalc-table-wrap"></div></div></details><div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>OPAS / Estratégia Zero Morte Materna por Hemorragia (MS) / FEBRASGO.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-mastite-lactacional-e-abscesso-mamario-febrasgo-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-mastite-lactacional-e-abscesso-mamario-febrasgo-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Mastite Lactacional e Abscesso Mamário (FEBRASGO)">Mastite Lactacional e Abscesso Mamário</span><span class="rx-card-cid">O91.2</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-sus">UPA / SUS</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-mastite-lactacional-e-abscesso-mamario-febrasgo-adult" title="Orientações de Alta — Mastite Lactacional e Abscesso Mamário">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-sus">UPA / SUS</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-mastite-lactacional-e-abscesso-mamario-febrasgo-adult" title="Orientações de Alta — Mastite Lactacional e Abscesso Mamário">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Mastite:</strong> área hiperemiada em cunha, quente e dolorosa unilateral na mama + febre alta em puérpera lactante.</li></ul></div></details>
 <div class="rx-body">
@@ -14939,10 +15309,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Na HPP:</strong> calcular Índice de Choque (FC ÷ PAS; ≥ 0,9 = risco grave de transfusão maciça!).</li><li><strong>Prevenção universal de HPP em TODO parto:</strong> manejo ativo do 3º período com Ocitocina 10 UI IM imediatamente após o nascimento do RN + clampeamento oportuno do cordão (≥ 60s se boa vitalidade) + contato pele a pele (Atualização MS/SBP Jun/2026).</li><li><strong>Na mastite:</strong> diferenciar de ingurgitamento mamário bilateral (sem febre alta/eritema em cunha) — no ingurgitamento não usar antibiótico.</li></ul></div></details>
 <div class="val-strip"><span class="val-label">Validação:</span>OPAS / Estratégia Zero Morte Materna por Hemorragia (MS) / FEBRASGO.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-abortamento-incompleto-retido-e-infectado-febras-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-abortamento-incompleto-retido-e-infectado-febras-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Abortamento — Incompleto, Retido e Infectado (FEBRASGO)">Abortamento — Incompleto, Retido e Infectado</span><span class="rx-card-cid">O03.9</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-abortamento-incompleto-retido-e-infectado-febras-adult" title="Orientações de Alta — Abortamento — Incompleto, Retido e Infectado">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-abortamento-incompleto-retido-e-infectado-febras-adult" title="Orientações de Alta — Abortamento — Incompleto, Retido e Infectado">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Abortamento:</strong> sangramento vaginal + cólica hipogástrica na 1ª metade (&lt; 20–22 sem); avaliar colo uterino (aberto = inevitável/incompleto; fechado = ameaça/retido).</li></ul></div></details>
 <div class="rx-body">
@@ -14952,10 +15322,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Diferencial essencial na 2ª metade:</strong> DPP = dor abdominal intensa, útero lenhoso (hipertônico), sangue escuro (ou oculto), HAS/trauma, sofrimento fetal agudo.</li><li>Placenta Prévia = sangramento vermelho-vivo indolor, recidivante, útero normotônico, boa vitalidade fetal.</li><li>Rotura Uterina = dor lancinante súbita com parada das contrações, subida da apresentação (sinal de Clark/Reasens), partes fetais palpáveis no abdome e choque → laparotomia <strong>imediata</strong>.</li><li>Checar tipagem sanguínea/Rh e aplicar Anti-D (300 mcg IM) em <strong>gestantes</strong> Rh negativas não sensibilizadas após qualquer sangramento/procedimento.</li></ul></div></details>
 <div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO / Ministério da Saúde — Manual de Gestação de Alto Risco.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Gravidez Ectópica (Metotrexato / Cirurgia — FEBRASGO)">Gravidez Ectópica</span><span class="rx-card-cid">O00.9</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult" title="Orientações de Alta — Gravidez Ectópica">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult" title="Orientações de Alta — Gravidez Ectópica">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div><details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Gravidez ectópica rota:</strong> atraso menstrual + β-hCG positivo + útero vazio à USG-TV + dor abdominal súbita/choque hemorrágico (sinal de Blumberg/Lafond).</li></ul></div></details><div class="rx-body">
 <div class="via-heading">GESTAÇÃO ECTÓPICA — TRATAMENTO CLÍNICO (MTX) OU CIRÚRGICO</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) GESTAÇÃO ECTÓPICA ÍNTEGRA</span><span class="rx-dots"></span><span class="rx-qty">HOSPITALAR / AMBULATORIAL MONITORADO</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Gestação ectópica íntegra : metotrexato 50 mg/m² IM du (d1)</li><li>ESTÁVEL, β-hCG &lt; 5.000, MASSA ≤ 3,5 CM, SEM BCF</li><li>Colher hemograma, TGO/TGP, creatinina e ABO/Rh antes.</li><li>Controlar β-hCG no D4 e D7: queda ≥ 15% entre D4 e D7 → seguir β-hCG semanal até negativar ( 5 mUI/mL)</li><li>Queda 15% → 2ª dose de MTX 50 mg/m² IM ou cirurgia.</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">2) GESTAÇÃO ECTÓPICA ROTA, INSTÁVEL</span><span class="rx-dots"></span><span class="rx-qty">HOSPITALAR (BLOCO CIRÚRGICO)</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Gestação ectópica rota, instável, BCF positivo</li><li>Salpingectomia laparoscópica.</li><li>Se salpingostomia conservadora: obrigatório dosar β-hCG semanal até negativar pelo risco de trofoblasto persistente (5–15%).</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">3) IMUNOGLOBULINA ANTI-D 300 MCG IM</span><span class="rx-dots"></span><span class="rx-qty">DOSE ÚNICA IM</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>GESTANTE Rh NEGATIVA NÃO SENSIBILIZADA</li><li>Aplicar obrigatoriamente em toda paciente Rh negativo (Coombs indireto negativo) após diagnóstico, tratamento com MTX ou abordagem cirúrgica da <strong>gestação</strong> ectópica.</li></ul></div></div>
 </div><div class="rx-alt-box"><div class="rx-alt-box-lbl">TRATAMENTOS ALTERNATIVOS (FORA DA 1ª LINHA — NÃO COPIADOS ACIMA)</div><div class="rx-alt-option"><div class="rx-alt-opt-head"><span class="rx-alt-opt-title"><span class="rx-alt-tag">alternativa</span> Alternativa 1 — CONTRAINDICAÇÃO AO MTX: CIRURGIA IMEDIATA (substitui GESTAÇÃO ECTÓPICA ROTA, INSTÁVEL, BCF POSITIVO)</span><button class="copy-btn rx-alt-copy-btn no-print" onclick="copyAlt(this)" type="button">Copiar Alternativa</button></div><div class="rx-alt-body"><div class="via-heading">GESTAÇÃO ECTÓPICA — TRATAMENTO CLÍNICO (MTX) OU CIRÚRGICO</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) CONTRAINDICAÇÃO AO MTX: CIRURGIA IMEDIATA</span><span class="rx-dots"></span><span class="rx-qty">HOSPITALAR (BLOCO CIRÚRGICO)</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Laparotômica se choque hemorrágico</li></ul></div></div></div></div></div><details class="rx-discharge rx-toggle-box rx-toggle-discharge"><summary class="rx-toggle-summary rx-discharge-lbl"><span class="rx-toggle-title">Pós-Alta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-discharge-list"><li><strong>1) Curva de β-hCG obrigatória:</strong> após MTX (D4, D7 e semanal até &lt; 5 mUI/mL) e após salpingostomia conservadora (semanal até negativar).</li><li><strong>2) Contracepção pós-MTX:</strong> evitar nova gestação por pelo menos 3 meses após uso de Metotrexato.</li></ul></div></details><details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Contraindicações absolutas ao Metotrexato:</strong> instabilidade hemodinâmica, <strong>gestação</strong> intrauterina/heterotópica, lactação, imunodeficiência, anemia/leucopenia/plaquetopenia importantes, hepatopatia ou nefropatia clinicamente significativas e úlcera péptica ativa.</li><li><strong>Durante o tratamento com MTX:</strong> suspender ácido fólico, <strong>evitar</strong> AINEs, álcool, exposição solar intensa e relação sexual até negativação do β-hCG.</li><li>Orientar retorno <strong>imediato</strong> ao PS se dor abdominal súbita, tontura, síncope ou dor escapular (sinal de Lafond).</li></ul></div></details><details class="ect-flow-wrap" id="ectopica-flow-drawer">
@@ -15131,10 +15501,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </div>
 </div>
 </details><div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO / ACOG Practice Bulletin / Ministério da Saúde — Manual de Gestação de Alto Risco.</div></div>
-<div class="rx-card rx-card-adult" id="card-descolamento-prematuro-de-placenta-dpp-febrasgo-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-descolamento-prematuro-de-placenta-dpp-febrasgo-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Descolamento Prematuro de Placenta — DPP (FEBRASGO)">Descolamento Prematuro de Placenta — DPP</span><span class="rx-card-cid">O45.9</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-descolamento-prematuro-de-placenta-dpp-febrasgo-adult" title="Orientações de Alta — Descolamento Prematuro de Placenta — DPP">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-descolamento-prematuro-de-placenta-dpp-febrasgo-adult" title="Orientações de Alta — Descolamento Prematuro de Placenta — DPP">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Ectópica rota:</strong> atraso menstrual + β-hCG positivo + dor pélvica unilateral súbita + <strong>sinal de Blumberg/choque hipovolêmico</strong> + útero vazio na USG.</li></ul></div></details>
 <div class="rx-body">
@@ -15144,10 +15514,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Diferencial essencial na 2ª metade:</strong> DPP = dor abdominal intensa, útero lenhoso (hipertônico), sangue escuro (ou oculto), HAS/trauma, sofrimento fetal agudo.</li><li>Placenta Prévia = sangramento vermelho-vivo indolor, recidivante, útero normotônico, boa vitalidade fetal.</li><li>Rotura Uterina = dor lancinante súbita com parada das contrações, subida da apresentação (sinal de Clark/Reasens), partes fetais palpáveis no abdome e choque → laparotomia <strong>imediata</strong>.</li><li>Checar tipagem sanguínea/Rh e aplicar Anti-D (300 mcg IM) em <strong>gestantes</strong> Rh negativas não sensibilizadas após qualquer sangramento/procedimento.</li></ul></div></details>
 <div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO / Ministério da Saúde — Manual de Gestação de Alto Risco.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-placenta-previa-febrasgo-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-placenta-previa-febrasgo-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title">Placenta Prévia (FEBRASGO)</span><span class="rx-card-cid">O44.1</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-placenta-previa-febrasgo-adult" title="Orientações de Alta — Placenta Prévia (FEBRASGO)">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-placenta-previa-febrasgo-adult" title="Orientações de Alta — Placenta Prévia (FEBRASGO)">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>DPP vs. Placenta Prévia:</strong> <strong>DPP</strong> = dor + útero hipertônico/lenhoso + sofrimento fetal; <strong>Placenta Prévia</strong> = sangramento vivo indolor + útero relaxado (PROIBIDO toque vaginal!).</li></ul></div></details>
 <div class="rx-body">
@@ -15157,10 +15527,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Diferencial essencial na 2ª metade:</strong> DPP = dor abdominal intensa, útero lenhoso (hipertônico), sangue escuro (ou oculto), HAS/trauma, sofrimento fetal agudo.</li><li>Placenta Prévia = sangramento vermelho-vivo indolor, recidivante, útero normotônico, boa vitalidade fetal.</li><li>Rotura Uterina = dor lancinante súbita com parada das contrações, subida da apresentação (sinal de Clark/Reasens), partes fetais palpáveis no abdome e choque → laparotomia <strong>imediata</strong>.</li><li>Checar tipagem sanguínea/Rh e aplicar Anti-D (300 mcg IM) em <strong>gestantes</strong> Rh negativas não sensibilizadas após qualquer sangramento/procedimento.</li></ul></div></details>
 <div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO / Ministério da Saúde — Manual de Gestação de Alto Risco.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-hiperemese-gravidica-febrasgo-acog-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-hiperemese-gravidica-febrasgo-acog-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Hiperêmese Gravídica (FEBRASGO / ACOG)">Hiperêmese Gravídica</span><span class="rx-card-cid">O21.0</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-hiperemese-gravidica-febrasgo-acog-adult" title="Orientações de Alta — Hiperêmese Gravídica">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-hiperemese-gravidica-febrasgo-acog-adult" title="Orientações de Alta — Hiperêmese Gravídica">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Regra de segurança neurológica:</strong> <strong>nunca</strong> administrar glicose EV sem Tiamina prévia em <strong>gestante</strong> com vômitos persistentes e perda ponderal.</li><li><strong>Exames essenciais na admissão:</strong> eletrólitos (Na⁺, K⁺, Mg²⁺), função renal, TGO/TGP, bilirrubinas, amilase/lipase, TSH/T4L, EAS (cetonúria/ITU) e USG obstétrica (excluir mola/gemelaridade).</li></ul></div></details>
 <div class="rx-body">
@@ -15170,10 +15540,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Critérios clássicos:</strong> vômitos incoercíveis no 1º trimestre associados a perda ponderal &gt; 5% do peso pré-gestacional, desidratação, cetonúria e distúrbios hidroeletrolíticos.</li><li>Investigar sempre diagnósticos diferenciais: <strong>gestação</strong> molar (Doença Trofoblástica), <strong>gestação</strong> múltipla, hipertireoidismo transitório da gestação (TSH/T4L), ITU/pielonefrite, hepatite e apendicite.</li></ul></div></details>
 <div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO; ACOG Practice Bulletin — Nausea and Vomiting of Pregnancy.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Síndrome HELLP — Emergência Obstétrica (FEBRASGO / RBEHG)">Síndrome HELLP — Emergência Obstétrica</span><span class="rx-card-cid">O14.2</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult" title="Orientações de Alta — Síndrome HELLP — Emergência Obstétrica">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-emerg">Emergência</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult" title="Orientações de Alta — Síndrome HELLP — Emergência Obstétrica">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Anestesia na HELLP:</strong> bloqueio neuroaxial (raqui/peridural) é geralmente <strong>contraindicado</strong> se plaquetas &lt; 70.000–75.000/mm³ pelo risco de hematoma espinhal → anestesia geral.</li><li><strong>Vigilância no puerpério:</strong> a síndrome HELLP pode surgir ou piorar nas primeiras 48h pós-parto; manter <strong>internação</strong> em <strong>UTI</strong>/semi-intensiva até ascensão consistente das plaquetas e queda de LDH/TGO.</li></ul></div></details>
 <div class="rx-body">
@@ -15183,10 +15553,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li>Critérios laboratoriais (Tennessee): **H**emólise (esquizócitos, LDH ≥ 600 U/L ou bilirrubina ≥ 1,2 mg/dL) + **EL**evated Liver enzymes (TGO/TGP ≥ 2× limite superior ou ≥ 70 U/L) + **LP** Low Platelets (&lt; 100.000/mm³).</li><li><strong>Atenção:</strong> 15–20% das pacientes com HELLP NÃO têm hipertensão grave ou proteinúria na admissão.</li><li>Dor em epigástrio/hipocôndrio direito pode sinalizar hematoma subcapsular hepático (risco de rotura fatal — solicitar USG/TC abdominal urgente!).</li></ul></div></details>
 <div class="val-strip val-warn"><span class="val-label">Alerta de Diretriz:</span>FEBRASGO; Rede Brasileira de Estudos sobre Hipertensão na Gravidez (RBEHG 2026); ACOG.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-isoimunizacao-rh-profilaxia-com-imunoglobulina-a-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-isoimunizacao-rh-profilaxia-com-imunoglobulina-a-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Isoimunização Rh — Profilaxia com Imunoglobulina Anti-D (FEBRASGO / MS)">Isoimunização Rh — Profilaxia com Imunoglobulina Anti-D</span><span class="rx-card-cid">O36.0</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-sus">UPA / SUS</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-isoimunizacao-rh-profilaxia-com-imunoglobulina-a-adult" title="Orientações de Alta — Isoimunização Rh — Profilaxia com Imunoglobulina Anti-D">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-sus">UPA / SUS</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-isoimunizacao-rh-profilaxia-com-imunoglobulina-a-adult" title="Orientações de Alta — Isoimunização Rh — Profilaxia com Imunoglobulina Anti-D">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Pré-requisito obrigatório:</strong> checar tipagem sanguínea ABO/Rh da <strong>gestante</strong> e resultado de <strong>Coombs Indireto</strong>; se parceiro comprovadamente Rh negativo, a profilaxia pode ser dispensada (quando certeza biológica).</li><li><strong>Validade da proteção:</strong> a meia-vida da Imunoglobulina Anti-D é de ~21–28 dias (proteção ~12 semanas), por isso a dose das 28 semanas cobre até o termo, exigindo nova dose pós-parto se RN Rh+.</li></ul></div></details>
 <div class="rx-body">
@@ -15195,17 +15565,17 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li>No 1º trimestre (&lt; 12 semanas) após abortamento ou gravidez ectópica, a dose de 50–120 mcg é suficiente, porém na prática do SUS utiliza-se a ampola padrão disponível de 300 mcg IM (cobre até 30 mL de sangue fetal total ou 15 mL de hemácias fetais).</li><li>Em hemorragia feto-materna maciça (trauma grave, DPP), quantificar pelo teste de Kleihauer-Betke para eventual dose adicional.</li></ul></div></details>
 <div class="val-strip"><span class="val-label">Validação:</span>FEBRASGO — Protocolo de Doença Hemolítica Perinatal; Manual de Gestação de Alto Risco (MS).</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Colestase Intra-Hepática da Gestação — CIHG (FEBRASGO / SMFM)">Colestase Intra-Hepática da Gestação — CIHG</span><span class="rx-card-cid">O26.6</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-cron">Crônico / Ambulatório</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-colestase-intra-hepatica-da-gestacao-cihg-febras-adult" title="Orientações de Alta — Colestase Intra-Hepática da Gestação — CIHG">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-cron">Crônico / Ambulatório</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-colestase-intra-hepatica-da-gestacao-cihg-febras-adult" title="Orientações de Alta — Colestase Intra-Hepática da Gestação — CIHG">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div><details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Principal risco é FETAL:</strong> parto prematuro, líquido amniótico meconial, desconforto respiratório neonatal e <strong>óbito fetal intrauterino súbito</strong> (risco dispara quando ácidos biliares ≥ 100 µmol/L).</li><li><strong>Resolução espontânea pós-parto:</strong> prurido e exames normalizam em até 4–6 semanas pós-parto — repetir TGO/TGP e ácidos biliares no puerpério para excluir hepatopatia crônica subjacente.</li></ul></div></details><div class="rx-body">
 <div class="via-heading">CONTROLE DO PRURIDO, REDUÇÃO DE ÁCIDOS BILIARES E VIGILÂNCIA FETAL</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) ÁCIDO URSODESOXICÓLICO 300 MG</span><span class="rx-dots"></span><span class="rx-qty">USO ATÉ O PARTO</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Ácido ursodesoxicólico 300 mg — 10 a 15 MG/KG/dia VO</li><li>UDCA</li><li>Comprimido</li><li>Tomar 300 mg VO de 8/8h ou 12/12h (habitualmente 900 a 1.200 mg/dia divididos em 2–3 doses) até o parto — <strong>1ª linha</strong> para alívio do prurido materno e redução de ácidos biliares/transaminases.</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">2) ANTI-HISTAMÍNICO SEDATIVO + EMOLIENTES</span><span class="rx-dots"></span><span class="rx-qty">SINTOMÁTICO</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Dexclorfeniramina 2 mg à noite</li><li>Auxilia no conforto noturno quando prurido intenso refratário.</li><li>Avaliar Vitamina K (10 mg/d) se prolongamento de TP/RNI por má absorção lipídica.</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">3) PLANEJAMENTO DA RESOLUÇÃO DA GESTAÇÃO</span><span class="rx-dots"></span><span class="rx-qty">OBSTETRÍCIA</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Planejamento da resolução da gestação conforme ácidos biliares totais</li><li>Smfm / febrasgo</li><li>Ácidos biliares ≥ 100 µmol/L (alto risco de óbito fetal súbito): planejar parto às 36 sem.</li><li>Ácidos biliares 100 µmol/L: planejar parto entre 36 e 39 sem conforme gravidade clínica/laboratorial.</li></ul></div></div>
 </div><details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Quadro típico:</strong> prurido intenso de início no final do 2º ou 3º trimestre, predominantemente **palmoplantar e noturno**, **SEM lesões cutâneas primárias** (apenas escoriações secundárias ao ato de coçar), associado a elevação de **ácidos biliares séricos totais ≥ 10 µmol/L** (em jejum ou pós-prandial) e/ou transaminases (TGO/TGP).</li><li>Excluir hepatites virais, colelitíase (USG abdominal) e pré-eclâmpsia/HELLP.</li></ul></div></details><details class="rx-wcalc no-print rx-toggle-box rx-toggle-wcalc" data-wcalc='[{"name": "Ácido Ursodesoxicólico (Udca) 300 mg (Comprimido) — 10 a 15 mg/kg/dia VO", "rule": "10–15 mg/kg/dia · 8/8h", "min_d": 10.0, "max_d": 15.0, "unit": "mg", "freq": "/dia", "is_alt": false, "tab_mg": 300.0, "tab_word": "comprimido", "div_doses": 3, "dil": "VO: administrar com água (se comprimido sulcado, fracionar conforme dose calculada)."}]'><summary class="rx-toggle-summary rx-wcalc-summary"><span class="rx-toggle-title">Dose / Peso</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><div class="rx-wcalc-bar"><label class="rx-wcalc-field">Peso (kg):<input class="rx-wcalc-input rx-wcalc-kg" max="300" min="0.5" oninput="calcRxWeight(this)" placeholder="ex: 70" step="0.1" type="number"/></label><button class="rx-wcalc-clear" onclick="clearRxWeight(this)" type="button">Limpar</button></div><div class="rx-wcalc-table-wrap"></div></div></details><details class="cf-drawer rx-toggle-box" data-cf-card="card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult"><summary class="cf-hdr"><span class="cf-hdr-title">Acompanhamento</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="cf-body"><div class="cf-grid"><div class="cf-step cf-s1 cf-active" data-tip="Excluir hepatites virais, pré-eclâmpsia/HELLP e esteatose hepática aguda da gestação." onclick="cfSelectStep(this)"><span class="cf-badge">1 · INÍCIO / BASAL</span><div class="cf-stitle">Confirmação &amp; AUDC</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Prurido palmoplantar noturno sem lesões primárias: dosar Ácidos Biliares Totais (ABT ≥ 10 µmol/L) e TGO/TGP</li><li>Iniciar Ácido Ursodesoxicólico (AUDC 10–15 mg/kg/dia).</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s2" data-tip="Checar TP/INR (suplementar Vitamina K se alargado) e orientar mobilograma diário." onclick="cfSelectStep(this)"><span class="cf-badge">2 · RETORNO INICIAL</span><div class="cf-stitle">Monitorização Semanal</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Repetir ABT e TGO/TGP semanalmente (ou a cada 1–2 sem) para estratificar pico de ABT ( 40, 40–99 ou ≥ 100 µmol/L — risco de óbito fetal!).</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s3" data-tip="Suspender AUDC imediatamente após o parto." onclick="cfSelectStep(this)"><span class="cf-badge">3 · MANUTENÇÃO</span><div class="cf-stitle">Programação do Parto</div><div class="cf-sdesc"><ul class="cf-bullets"><li>ABT ≥ 100 µmol/L: parto às 36 semanas</li><li>ABT 40–99: 36–38 semanas</li><li>ABT 40: 37–39 semanas + vigilância fetal semanal (CTG).</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s4" data-tip="Orientar risco de recorrência (60–70%) em futuras gestações e evitar ACO com estrogênio se recidiva." onclick="cfSelectStep(this)"><span class="cf-badge">4 · ALERTA / ESCALONAMENTO</span><div class="cf-stitle">Pós-Parto (6–12 semanas)</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Confirmar resolução do prurido e normalização de TGO/TGP e ABT 6–12 semanas pós-parto</li><li>Se permanecerem alterados → Hepatologia!</li></ul></div></div></div><div class="cf-tip show"><strong>🎯 Conduta da etapa:</strong> Excluir hepatites virais, pré-eclâmpsia/HELLP e esteatose hepática aguda da gestação.</div></div></details><div class="val-strip"><span class="val-label">Validação:</span>SMFM Consult Series — Intrahepatic Cholestasis of Pregnancy; FEBRASGO; RCOG.</div></div>
-<div class="rx-card rx-card-adult" id="card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Toxoplasmose Gestacional (PCDT MS / FEBRASGO)">Toxoplasmose Gestacional</span><span class="rx-card-cid">O98.6 / B58</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-cron">Crônico / Ambulatório</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult" title="Orientações de Alta — Toxoplasmose Gestacional">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-cron">Crônico / Ambulatório</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult" title="Orientações de Alta — Toxoplasmose Gestacional">Alta</a><a class="exames-btn" href="#ex-sepse">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Regra crítica do Ácido Folínico (Leucovorina):</strong> o esquema tríplice exige <strong>Ácido Folínico</strong> (NÃO ácido fólico comum, que inativa a pirimetamina e não protege adequadamente a medula óssea).</li><li><strong>Conduta ao nascimento:</strong> todo RN de mãe com toxoplasmose gestacional exige avaliação neonatal completa (fundo de olho, USG transfontanela, sorologia IgM/IgA/IgG pareada e protocolo de Toxoplasmose Congênita).</li></ul></div></details>
 <div class="rx-body">
@@ -15214,10 +15584,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Interpretação sorológica no pré-natal:</strong> IgG− e IgM− = suscetível (repetir sorologia trimestral + orientar profilaxia alimentar/higiene).</li><li>IgG+ e IgM+ no 1º trimestre (&lt; 16 semanas): solicitar **Teste de Avidez de IgG** — avidez ALTA (&gt; 60%) indica infecção antiga (&gt; 4 meses, pré-concepcional, sem risco fetal).</li><li>Avidez BAIXA ou INTERMEDIÁRIA = iniciar Espiramicina imediatamente.</li><li>Após 16 semanas, avidez alta NÃO exclui infecção no início da <strong>gestação</strong>.</li></ul></div></details><details class="cf-drawer rx-toggle-box" data-cf-card="card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult"><summary class="cf-hdr"><span class="cf-hdr-title">Acompanhamento</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="cf-body"><div class="cf-grid"><div class="cf-step cf-s1 cf-active" data-tip="Encaminhar ao Pré-Natal de Alto Risco (PNAR) sem atrasar o início do medicamento." onclick="cfSelectStep(this)"><span class="cf-badge">1 · INÍCIO / BASAL</span><div class="cf-stitle">Início Imediato &amp; Avidez</div><div class="cf-sdesc"><ul class="cf-bullets"><li>IgM+ / soroconversão: notificar e iniciar Espiramicina 3 g/dia IMEDIATAMENTE.</li><li>Ou esquema tríplice se &gt; 16 sem/infecção fetal confirmada</li><li>Checar teste de avidez se 16 sem.</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s2" data-tip="Se PCR positiva: trocar para Sulfadiazina + Pirimetamina + Ácido Folínico até o parto!" onclick="cfSelectStep(this)"><span class="cf-badge">2 · RETORNO INICIAL</span><div class="cf-stitle">Diagnóstico Fetal (≥ 18 sem)</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Avaliar amniocentese (PCR de líquido amniótico ≥ 18 sem e ≥ 4 sem após infecção) + USG morfológica seriada mensal (ventriculomegalia, calcificações).</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s3" data-tip="Manter USG fetal mensal monitorando crescimento e sinais de infecção congênita." onclick="cfSelectStep(this)"><span class="cf-badge">3 · MANUTENÇÃO</span><div class="cf-stitle">Monitorização Hematológica</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Em uso de esquema tríplice: hemograma a cada 2 semanas (risco de mielotoxicidade — manter Ácido Folínico 10–15 mg/dia!).</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s4" data-tip="Se suspeito assintomático, acompanhar sorologia do RN até negativação de IgG materna (~12 meses)." onclick="cfSelectStep(this)"><span class="cf-badge">4 · ALERTA / ESCALONAMENTO</span><div class="cf-stitle">Seguimento do RN (1º Ano)</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Ao nascer: investigar RN completo (IgM/IgG, LCR, USG transfontanela, fundo de olho, BERA) e iniciar tratamento neonatal por 12 meses se confirmado.</li></ul></div></div></div><div class="cf-tip show"><strong>🎯 Conduta da etapa:</strong> Encaminhar ao Pré-Natal de Alto Risco (PNAR) sem atrasar o início do medicamento.</div></div></details>
 <div class="val-strip"><span class="val-label">Validação:</span>Protocolo de Notificação e Investigação: Toxoplasmose Gestacional e Congênita — Ministério da Saúde (MS); FEBRASGO.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Bacteriúria Assintomática e ITU na Gestação (FEBRASGO / IDSA / MS)">Bacteriúria Assintomática e ITU na Gestação</span><span class="rx-card-cid">O23.4</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-sus">UPA / SUS</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult" title="Orientações de Alta — Bacteriúria Assintomática e ITU na Gestação">Alta</a><a class="exames-btn" href="#ex-pielonefrite">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-sus">UPA / SUS</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult" title="Orientações de Alta — Bacteriúria Assintomática e ITU na Gestação">Alta</a><a class="exames-btn" href="#ex-pielonefrite">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Antibióticos CONTRAINDICADOS na gestação:</strong> fluoroquinolonas (ciprofloxacino/norfloxacino), tetraciclinas/doxiciclina, aminoglicosídeos (salvo exceção grave), SMX-TMP no 1º trimestre e próximo ao termo, e Nitrofurantoína após 37 semanas (risco de anemia hemolítica neonatal).</li><li><strong>EGB na urina:</strong> qualquer isolamento de Estreptococo do Grupo B na urocultura já dispensa swab vaginorretal de 35–37 semanas e indica profilaxia intraparto obrigatória.</li></ul></div></details>
 <div class="rx-body">
@@ -16297,10 +16667,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li>O diagnóstico do Transtorno Neurológico Funcional (fraqueza funcional, crises não epilépticas psicogênicas — CNEP, tremores funcionais, afonia) NÃO é apenas de exclusão — exige sinais clínicos POSITIVOS de inconsistência/incongruência ao exame neurológico (ex.: sinal de Hoover positivo na paresia de membro inferior, entrainement/distratibilidade no tremor, olhos firmemente fechados com resistência à abertura nas CNEP).</li></ul></div></details>
 <div class="val-strip"><span class="val-label">Validação:</span>DSM-5-TR / BMJ Practical Neurology Consensus on Functional Neurological Disorder / ABN / ABP.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-depressao-pos-parto-manejo-clinico-e-lactacao-se-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-depressao-pos-parto-manejo-clinico-e-lactacao-se-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Depressão Pós-Parto — Manejo Clínico e Lactação Segura (FEBRASGO / ABP / ACOG)">Depressão Pós-Parto — Manejo Clínico e Lactação Segura</span><span class="rx-card-cid">F53.0</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-adult">Puérpera / Lactante</span> <span class="badge b-amb">Ambulatório / Obstetrícia / Psiquiatria</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-depressao-pos-parto-manejo-clinico-e-lactacao-se-adult" title="Orientações de Alta — Depressão Pós-Parto — Manejo Clínico e Lactação Segura">Alta</a><a class="exames-btn" href="#ex-ansiedade">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-adult">Puérpera / Lactante</span> <span class="badge b-amb">Ambulatório / Obstetrícia / Psiquiatria</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-depressao-pos-parto-manejo-clinico-e-lactacao-se-adult" title="Orientações de Alta — Depressão Pós-Parto — Manejo Clínico e Lactação Segura">Alta</a><a class="exames-btn" href="#ex-ansiedade">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>NÃO suspender a amamentação sem necessidade:</strong> Sertralina, Escitalopram e Paroxetina são compatíveis com o aleitamento materno exclusivo.</li></ul></div></details>
 <div class="rx-body">
@@ -16309,10 +16679,10 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li>Diferenciar do "Baby Blues" (tristeza puerperal fisiológica que atinge 70–80% das puérperas, inicia entre D3–D5 e se resolve espontaneamente em até 14 dias sem prejuízo funcional grave nem ideação suicida).</li><li>Rastrear todas as puérperas com a Escala de Depressão Pós-Parto de Edimburgo (EPDS ≥ 13 sugere Depressão Pós-Parto; item 10 positivo exige avaliação <strong>imediata</strong> de risco de suicídio).</li><li>Excluir hipotireoidismo/tireoidite pós-parto (TSH) e anemia ferropriva.</li></ul></div></details><details class="cf-drawer rx-toggle-box" data-cf-card="card-depressao-pos-parto-manejo-clinico-e-lactacao-se-adult"><summary class="cf-hdr"><span class="cf-hdr-title">Acompanhamento</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="cf-body"><div class="cf-grid"><div class="cf-step cf-s1 cf-active" data-tip="Checar TSH (tireoidite pós-parto!) e anemia ferropriva; acionar rede de apoio para sono materno." onclick="cfSelectStep(this)"><span class="cf-badge">1 · INÍCIO / BASAL</span><div class="cf-stitle">Rastreio &amp; Terapia Segura</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Aplicar escala de Edimburgo (EPDS ≥ 13), avaliar risco suicida/infanticídio e excluir psicose pós-parto</li><li>Iniciar psicoterapia + Sertralina (1ª escolha na lactação).</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s2" data-tip="Sertralina e Paroxetina têm passagem mínima no leite materno e são compatíveis com amamentação." onclick="cfSelectStep(this)"><span class="cf-badge">2 · RETORNO INICIAL</span><div class="cf-stitle">Retorno em 1–2 semanas</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Reavaliação precoce em 7–14 dias (segurança materno-infantil, vínculo com bebê, adesão e aleitamento) e ajuste de dose em 4 semanas.</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s3" data-tip="Integrar acompanhamento com a puericultura do bebê." onclick="cfSelectStep(this)"><span class="cf-badge">3 · MANUTENÇÃO</span><div class="cf-stitle">Manutenção (6–12 meses)</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Manter tratamento por pelo menos 6–12 meses após remissão completa</li><li>Consultas mensais nos primeiros 3 meses, depois bimestrais.</li></ul></div></div><div aria-hidden="true" class="cf-arrow">➜</div><div class="cf-step cf-s4" data-tip="Encaminhar à Psiquiatria se falha ao ISRS ou histórico de Transtorno Bipolar." onclick="cfSelectStep(this)"><span class="cf-badge">4 · ALERTA / ESCALONAMENTO</span><div class="cf-stitle">Emergência Psiquiátrica</div><div class="cf-sdesc"><ul class="cf-bullets"><li>Alucinações, delírios, confusão mental (Psicose Pós-Parto!) ou pensamentos de auto/heteroagressão → emergência psiquiátrica imediata.</li></ul></div></div></div><div class="cf-tip show"><strong>🎯 Conduta da etapa:</strong> Checar TSH (tireoidite pós-parto!) e anemia ferropriva; acionar rede de apoio para sono materno.</div></div></details>
 <div class="val-strip"><span class="val-label">Validação:</span>ACOG Clinical Practice Guideline: Mental Health Conditions During Pregnancy and Postpartum (2023) / FEBRASGO / ABP.</div>
 </div>
-<div class="rx-card rx-card-adult" id="card-psicose-puerperal-emergencia-psiquiatrica-perina-adult">
+<div class="rx-card rx-card-adult rx-card-gest" id="card-psicose-puerperal-emergencia-psiquiatrica-perina-adult">
 <div class="rx-card-header">
 <div><span class="rx-card-title" title="Psicose Puerperal — Emergência Psiquiátrica Perinatal (FEBRASGO / ABP / ACOG)">Psicose Puerperal — Emergência Psiquiátrica Perinatal</span><span class="rx-card-cid">F53.1</span></div>
-<div><span class="badge b-adult">Adulto</span> <span class="badge b-adult">Puérpera</span> <span class="badge b-emerg">EMERGÊNCIA PSIQUIÁTRICA</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-psicose-puerperal-emergencia-psiquiatrica-perina-adult" title="Orientações de Alta — Psicose Puerperal — Emergência Psiquiátrica Perinatal">Alta</a><a class="exames-btn" href="#ex-ansiedade">Exames</a></div>
+<div><span class="badge b-gest">Gestante</span> <span class="badge b-adult">Puérpera</span> <span class="badge b-emerg">EMERGÊNCIA PSIQUIÁTRICA</span><button class="copy-btn no-print" onclick="copyRx(this)" title="Copiar Receita" type="button">📋 Copiar</button><a class="alta-btn" href="#alta-psicose-puerperal-emergencia-psiquiatrica-perina-adult" title="Orientações de Alta — Psicose Puerperal — Emergência Psiquiátrica Perinatal">Alta</a><a class="exames-btn" href="#ex-ansiedade">Exames</a></div>
 </div>
 <details class="rx-signs rx-toggle-box rx-toggle-signs"><summary class="rx-toggle-summary rx-signs-lbl"><span class="rx-toggle-title">Sinais Clínicos</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-signs-list"><li><strong>Fator de risco máximo:</strong> história prévia de Transtorno Afetivo Bipolar ou episódio anterior de psicose pós-parto confere risco de recorrência de 30–50% em gestações futuras (exige plano profilático com psiquiatra no pré-natal).</li></ul></div></details>
 <div class="rx-body">
@@ -26938,7 +27308,24 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <div class="rx-body"><div class="via-heading">USO VO (PROFILAXIA)</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) CEFALEXINA 250 MG/5 ML (&lt; 2 MESES)</span><span class="rx-dots"></span><span class="rx-qty">CONFORME PESO</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Administrar 10 mg/kg/dose VO 1x/dia à noite em lactentes &lt; 2 meses (enquanto aguarda UCM ou com RVU grau III–V).</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">2) NITROFURANTOÍNA OU SMX-TMP (&gt; 2 MESES)</span><span class="rx-dots"></span><span class="rx-qty">CONFORME PESO</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Nitrofurantoína 1–2 mg/kg/dia VO 1x/noite OU SMX-TMP 2 mg/kg/dia (TMP) VO 1x/noite nos graus III–V ou ITU febril recorrente.</li></ul></div></div></div>
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Medida mais eficaz em crianças continentes:</strong> tratar agressivamente constipação intestinal e disfunção miccional (BBD — micção programada, hidratação, PEG 3350 se constipação).</li><li><strong>RVU graus I–II isolados:</strong> alta taxa de resolução espontânea; profilaxia antibiótica contínua geralmente NÃO é necessária se sem ITU recorrente (AAP/EAU/SBP).</li><li>Encaminhar à Nefropediatria / Uropediatria; solicitar cintilografia DMSA após 4–6 meses da ITU febril para avaliar cicatriz renal e monitorar PA/crescimento.</li></ul></div></details>
 <div class="val-strip">Evidência: EAU/ESPU Pediatric Urology Guideline • AAP • SBP • Mapas Pediatria 2026.</div>
-</div></main>
+</div><section aria-label="Favoritos do PrescSOS" class="no-print" id="sec-favoritos">
+<div class="ps-fav-hdr">
+<h2><span>♥</span><span>Favoritos</span><span class="ps-fav-count-pill" id="ps-fav-page-count">0</span></h2>
+<button class="ps-fav-clr-btn" id="ps-fav-clear-btn" onclick="psClearAllFavorites()" style="display:none;" type="button">Limpar todos</button>
+</div>
+<input aria-label="Filtrar favoritos" class="ps-fav-search" id="ps-fav-search" oninput="psRenderFavoritesPage()" placeholder="Filtrar seus favoritos..." type="search"/>
+<div class="ps-fav-cats" id="ps-fav-cats">
+<button class="ps-fav-cat-btn active" data-cat="all" onclick="psSetFavCat('all', this)" type="button">Todos</button>
+<button class="ps-fav-cat-btn" data-cat="rx" onclick="psSetFavCat('rx', this)" type="button">Prescrições</button>
+<button class="ps-fav-cat-btn" data-cat="gest" onclick="psSetFavCat('gest', this)" type="button">Gestantes</button>
+<button class="ps-fav-cat-btn" data-cat="ex" onclick="psSetFavCat('ex', this)" type="button">Exames</button>
+<button class="ps-fav-cat-btn" data-cat="alta" onclick="psSetFavCat('alta', this)" type="button">Pós-Alta</button>
+<button class="ps-fav-cat-btn" data-cat="calc" onclick="psSetFavCat('calc', this)" type="button">Calculadoras</button>
+<button class="ps-fav-cat-btn" data-cat="page" onclick="psSetFavCat('page', this)" type="button">Páginas</button>
+</div>
+<div class="ps-fav-list" id="ps-fav-list"></div>
+</section>
+</main>
 <script>
 function _doCopy(text, btn) {
   const orig = btn.textContent;
@@ -34399,7 +34786,7 @@ document.addEventListener("keydown", function(e) {
 <button class="ps-modal-btn" id="ps-modal-back-btn" onclick="subpageModalBack()" style="display:none;" type="button">← Anterior</button>
 <span class="ps-modal-title" id="ps-modal-title">Detalhes</span>
 </div>
-<button aria-label="Fechar" class="ps-modal-close" onclick="closeSubpageModal()" type="button">✕ Fechar</button>
+<div class="ps-modal-hdr-right"><button aria-label="Adicionar aos Favoritos" aria-pressed="false" class="ps-modal-fav-btn" id="ps-modal-fav-btn" onclick="psToggleCurrentFavorite()" title="Favoritar esta página" type="button">♡</button><button aria-label="Fechar" class="ps-modal-close" onclick="closeSubpageModal()" type="button">✕ Fechar</button></div>
 </div>
 <div class="ps-modal-body" id="ps-modal-body"></div>
 </div>
@@ -34842,6 +35229,7 @@ document.addEventListener("keydown", function(e) {
     "carteira-vacinal": "💉 Carteira Vacinal",
     "ecg-ia-sec": "⚡ ECG-IA",
     "sec-carteira-vacinacao-fluxo": "💉 Carteira de Vacinação",
+    "sec-favoritos": "♥ Favoritos",
     "ps-wrap-apoio": "🩺 PrescIA",
     "hma-triagem-sec": "🩺 PrescIA",
     "ps-wrap-pcr": "⚡ PCR (AHA)",
@@ -35390,7 +35778,7 @@ document.addEventListener("keydown", function(e) {
     ) {
       return [secParent];
     }
-    if (target.tagName === "SECTION" && (target.id === "sec-calculadoras" || target.id === "sec-docs-aps" || target.id === "sec-carteira-vacinal" || target.id === "ecg-ia-sec" || target.id === "sec-carteira-vacinacao-fluxo")) {
+    if (target.tagName === "SECTION" && (target.id === "sec-calculadoras" || target.id === "sec-docs-aps" || target.id === "sec-carteira-vacinal" || target.id === "ecg-ia-sec" || target.id === "sec-carteira-vacinacao-fluxo" || target.id === "sec-favoritos")) {
       return [target];
     }
     let startEl = target;
@@ -35578,6 +35966,12 @@ document.addEventListener("keydown", function(e) {
     }
 
     _recordRecent(targetId, lbl);
+    if (typeof window.psSyncFavoriteUI === "function") {
+      window.psSyncFavoriteUI(targetId, bodyEl);
+    }
+    if (targetId === "sec-favoritos" && typeof window.psRenderFavoritesPage === "function") {
+      window.psRenderFavoritesPage();
+    }
     return true;
   };
 
@@ -36026,11 +36420,257 @@ document.addEventListener("keydown", function(e) {
     window.addEventListener("resize", updateCompactHeaderButtons);
   }
 
+
+  // --- 6. Sistema de Favoritos (localStorage offline-first, qualquer página/prescrição/exame) ---
+  const FAV_STORAGE_KEY = "prescsos_favorites_v1";
+  let _favActiveCat = "all";
+  let _favToastTimer = null;
+
+  function _readFavs() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(x => x && typeof x.id === "string" && x.id.trim());
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function _writeFavs(list) {
+    try {
+      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function _isFavorited(id) {
+    if (!id) return false;
+    return _readFavs().some(x => x.id === id);
+  }
+
+  function _inferFavMeta(id, el) {
+    const node = el || document.getElementById(id);
+    let title = "";
+    if (EXACT_SHORT_TITLES[id]) {
+      title = EXACT_SHORT_TITLES[id].replace(/^[^\p{L}\p{N}]+/u, "").trim();
+    }
+    if (!title && node) {
+      const tEl = node.querySelector(".rx-card-title, .ex-card-title, .ex-title, .alta-card-title, .alta-title, .calc-card-title, .calc-title, .aps-card-title, .flx-title, h1, h2, h3");
+      if (tEl) title = (tEl.getAttribute("title") || tEl.textContent || "").replace(/\s+/g, " ").trim();
+    }
+    if (!title) {
+      const modalTitle = document.getElementById("ps-modal-title");
+      title = (modalTitle ? modalTitle.textContent : id).replace(/^[^\p{L}\p{N}]+/u, "").trim() || id;
+    }
+
+    let cat = "page";
+    let catLabel = "Página";
+    if (id.startsWith("card-")) {
+      if (node && (node.classList.contains("rx-card-gest") || node.querySelector(".b-gest"))) {
+        cat = "gest";
+        catLabel = "Gestantes";
+      } else if (id.endsWith("-ped") || (node && node.classList.contains("rx-card-ped"))) {
+        cat = "ped";
+        catLabel = "Pediatria";
+      } else {
+        cat = "rx";
+        catLabel = "Prescrição";
+      }
+    } else if (id.startsWith("ex-") || id === "capXX") {
+      cat = "ex";
+      catLabel = "Exames";
+    } else if (id.startsWith("alta-") || id === "folhas-alta") {
+      cat = "alta";
+      catLabel = "Pós-Alta";
+    } else if (id.startsWith("calc-") || id === "capXXI" || id === "sec-calculadoras") {
+      cat = "calc";
+      catLabel = "Calculadora";
+    } else if (id.startsWith("aps-") || id === "capXXII" || id === "sec-docs-aps") {
+      cat = "page";
+      catLabel = "APS";
+    }
+    return { id, title, cat, catLabel };
+  }
+
+  function _showFavToast(msg) {
+    let t = document.getElementById("ps-fav-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "ps-fav-toast";
+      t.className = "no-print";
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(_favToastTimer);
+    _favToastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  function _syncFavBadges() {
+    const count = _readFavs().length;
+    document.querySelectorAll("[data-fav-count], #ps-fav-page-count").forEach(el => {
+      el.textContent = String(count);
+      el.classList.toggle("has-items", count > 0);
+    });
+    const clrBtn = document.getElementById("ps-fav-clear-btn");
+    if (clrBtn) clrBtn.style.display = count > 0 ? "inline-flex" : "none";
+  }
+
+  function _syncModalHeartButton(targetId) {
+    const btn = document.getElementById("ps-modal-fav-btn");
+    if (!btn) return;
+    if (!targetId || targetId === "sec-favoritos") {
+      btn.classList.add("is-hidden");
+      return;
+    }
+    btn.classList.remove("is-hidden");
+    const active = _isFavorited(targetId);
+    btn.classList.toggle("is-fav", active);
+    btn.textContent = active ? "♥" : "♡";
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+    btn.setAttribute("aria-label", active ? "Remover dos Favoritos" : "Adicionar aos Favoritos");
+    btn.title = active ? "Remover dos Favoritos" : "Salvar em Favoritos";
+  }
+
+  function _hydrateInlineFavButtons(root) {
+    if (!root) return;
+    const selectors = [
+      ".ex-card[id]",
+      ".alta-card[id]",
+      ".calc-card[id]",
+      ".aps-card[id]"
+    ];
+    root.querySelectorAll(selectors.join(",")).forEach(card => {
+      const cid = card.id;
+      if (!cid) return;
+      const hdr = card.querySelector(".ex-card-hdr, .alta-card-hdr, .calc-card-hdr, .aps-card-hdr, .ex-card-header, .alta-card-header, .calc-card-header, .aps-card-header");
+      if (!hdr) return;
+      let btn = hdr.querySelector(".ps-item-fav-btn[data-fav-id]");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ps-item-fav-btn no-print";
+        btn.setAttribute("data-fav-id", cid);
+        btn.addEventListener("click", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.psToggleFavoriteById(cid, card);
+        });
+        const actionWrap = hdr.querySelector(".ex-hdr-links, .alta-hdr-actions, .calc-hdr-links, .aps-hdr-btns") || hdr.querySelector("div:last-child") || hdr;
+        actionWrap.appendChild(btn);
+      }
+      const active = _isFavorited(cid);
+      btn.classList.toggle("is-fav", active);
+      btn.textContent = active ? "♥" : "♡";
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.title = active ? "Remover dos Favoritos" : "Salvar em Favoritos";
+    });
+  }
+
+  window.psSyncFavoriteUI = function(targetId, container) {
+    _syncFavBadges();
+    _syncModalHeartButton(targetId !== undefined ? targetId : _ovCurrentId);
+    if (container) _hydrateInlineFavButtons(container);
+  };
+
+  window.psToggleFavoriteById = function(targetId, el) {
+    if (!targetId || targetId === "sec-favoritos") return false;
+    const list = _readFavs();
+    const idx = list.findIndex(x => x.id === targetId);
+    let added = false;
+    if (idx >= 0) {
+      list.splice(idx, 1);
+      added = false;
+    } else {
+      const meta = _inferFavMeta(targetId, el);
+      meta.savedAt = Date.now();
+      list.unshift(meta);
+      added = true;
+    }
+    _writeFavs(list);
+    _syncFavBadges();
+    _syncModalHeartButton(_ovCurrentId);
+    const bodyEl = document.getElementById("ps-modal-body");
+    if (bodyEl) _hydrateInlineFavButtons(bodyEl);
+    if (_ovCurrentId === "sec-favoritos") window.psRenderFavoritesPage();
+    _showFavToast(added ? "Salvo em Favoritos ♥" : "Removido dos Favoritos");
+    return added;
+  };
+
+  window.psToggleCurrentFavorite = function() {
+    if (!_ovCurrentId || _ovCurrentId === "sec-favoritos") return false;
+    const bodyEl = document.getElementById("ps-modal-body");
+    const targetEl = (bodyEl && bodyEl.querySelector("#" + CSS.escape(_ovCurrentId))) || document.getElementById(_ovCurrentId);
+    return window.psToggleFavoriteById(_ovCurrentId, targetEl);
+  };
+
+  window.psSetFavCat = function(cat, btn) {
+    _favActiveCat = cat || "all";
+    document.querySelectorAll("#ps-fav-cats .ps-fav-cat-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-cat") === _favActiveCat);
+    });
+    window.psRenderFavoritesPage();
+  };
+
+  window.psClearAllFavorites = function() {
+    _writeFavs([]);
+    _syncFavBadges();
+    _syncModalHeartButton(_ovCurrentId);
+    window.psRenderFavoritesPage();
+    _showFavToast("Favoritos limpos");
+  };
+
+  window.psRenderFavoritesPage = function() {
+    _syncFavBadges();
+    const listEl = document.getElementById("ps-fav-list");
+    if (!listEl) return;
+    const qInput = document.getElementById("ps-fav-search");
+    const q = (qInput ? qInput.value : "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const all = _readFavs();
+    const filtered = all.filter(item => {
+      if (_favActiveCat !== "all") {
+        if (_favActiveCat === "rx") {
+          if (item.cat !== "rx" && item.cat !== "ped" && item.cat !== "gest") return false;
+        } else if (item.cat !== _favActiveCat) {
+          return false;
+        }
+      }
+      if (q) {
+        const hay = (item.title + " " + (item.catLabel || "")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = all.length === 0
+        ? '<div class="ps-fav-empty">Nenhum favorito salvo ainda.<br/>Toque no botão de coração <strong>♡</strong> no topo de qualquer prescrição, guia de exame, calculadora ou página do PrescSOS para salvá-la aqui.</div>'
+        : '<div class="ps-fav-empty">Nenhum favorito encontrado neste filtro.</div>';
+      return;
+    }
+
+    const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    listEl.innerHTML = filtered.map(item => {
+      const catCls = "cat-" + (item.cat || "page");
+      return (
+        '<div class="ps-fav-row" data-fav-row="' + esc(item.id) + '">' +
+          '<button class="ps-fav-open" type="button" onclick="openInSubpageModal(\'' + esc(item.id) + '\', true)">' +
+            '<span class="ps-fav-row-title">' + esc(item.title) + '</span>' +
+            '<span class="ps-fav-row-meta"><span class="ps-fav-tag ' + catCls + '">' + esc(item.catLabel || "Página") + '</span></span>' +
+          '</button>' +
+          '<button class="ps-fav-rm-btn" type="button" aria-label="Remover dos Favoritos" title="Remover dos Favoritos" onclick="psToggleFavoriteById(\'' + esc(item.id) + '\')">♥</button>' +
+        '</div>'
+      );
+    }).join("");
+  };
+
   function init() {
     compactMenuAndToggles();
     buildHomeFromMenu();
     wireSmartSearchAndTabbar();
     updateCompactHeaderButtons();
+    _syncFavBadges();
   }
 
   if (document.readyState === "loading") {

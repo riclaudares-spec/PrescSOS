@@ -735,6 +735,104 @@ async function run() {
         }));
         const c8bOk = stillAtBAfterScroll && backToAOnSwipe.modalOpen && backToAOnSwipe.hasA && !backToHomeOnSwipe.modalOpen;
         assertCheck(`C-${vp.name}`, 'Deslizar dedo da esquerda p/ direita na tela volta B → A → Início (sem disparar em rolagem vertical)', c8bOk, JSON.stringify({ stillAtBAfterScroll, backToAOnSwipe, backToHomeOnSwipe }));
+
+        // C9: Nova classe "Gestantes" (toggle rosa no menu e na página inicial + 23 cards com badge rosa)
+        const gestCheck = await page.evaluate(() => {
+          const homeTgl = document.querySelector('#ps-home-screen details.pmenu-toggle.gest-tgl');
+          const menuTgl = document.querySelector('#prescsos-menu-drawer details.pmenu-toggle.gest-tgl');
+          if (!homeTgl || !menuTgl) return { ok: false, reason: 'missing gest-tgl' };
+          const homeSum = homeTgl.querySelector('summary');
+          const cs = getComputedStyle(homeSum);
+          const homeChips = homeTgl.querySelectorAll('a.pmenu-chip.gest').length;
+          const menuChips = menuTgl.querySelectorAll('a.pmenu-chip.gest').length;
+          const gestCards = document.querySelectorAll('main.app-shell .rx-card.rx-card-gest').length;
+          const gestBadges = document.querySelectorAll('main.app-shell .rx-card.rx-card-gest .badge.b-gest').length;
+          return {
+            ok: !homeTgl.open && !menuTgl.open &&
+              homeChips === 23 && menuChips === 23 &&
+              gestCards === 23 && gestBadges === 23 &&
+              cs.backgroundColor === 'rgb(252, 231, 243)' &&
+              cs.color === 'rgb(157, 23, 77)',
+            bg: cs.backgroundColor,
+            color: cs.color,
+            homeChips,
+            menuChips,
+            gestCards,
+            gestBadges,
+          };
+        });
+        assertCheck(`C-${vp.name}`, 'Classe Gestantes (toggle rosa #FCE7F3 no menu e na Home com 23 cards + badge rosa)', gestCheck.ok, JSON.stringify(gestCheck));
+
+        // C10: Botão de coração (❤️/♡) universal + página "Favoritos" (Prescrição Gestante, Guia de Exame e PrescIA)
+        await page.evaluate(() => window.psClearAllFavorites && window.psClearAllFavorites());
+        // 1) Favorite a Gestante prescription via modal header heart button
+        await page.evaluate(() => window.openMenuModal('card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult'));
+        await page.waitForTimeout(80);
+        await page.click('#ps-modal-fav-btn');
+        await page.waitForTimeout(80);
+        const favStep1 = await page.evaluate(() => ({
+          isFav: document.getElementById('ps-modal-fav-btn')?.classList.contains('is-fav'),
+          heart: document.getElementById('ps-modal-fav-btn')?.textContent?.trim(),
+          count: document.querySelector('#ps-home-screen [data-fav-count]')?.textContent?.trim(),
+        }));
+        // 2) Favorite an individual exam sheet via inline heart button inside Guia de Exames (#capXX)
+        await page.evaluate(() => window.openMenuModal('capXX'));
+        await page.waitForTimeout(120);
+        const favStep2 = await page.evaluate(() => {
+          const btn = document.querySelector('#ps-modal-body .ex-card .ps-item-fav-btn');
+          if (!btn) return { ok: false };
+          btn.click();
+          return {
+            ok: btn.classList.contains('is-fav'),
+            exId: btn.getAttribute('data-fav-id'),
+            count: document.querySelector('#ps-home-screen [data-fav-count]')?.textContent?.trim(),
+          };
+        });
+        // 3) Favorite PrescIA page via modal header heart button
+        await page.evaluate(() => window.openPrescPage('apoio-diagnostico'));
+        await page.waitForTimeout(100);
+        await page.click('#ps-modal-fav-btn');
+        await page.waitForTimeout(80);
+        const favStep3 = await page.evaluate(() => ({
+          isFav: document.getElementById('ps-modal-fav-btn')?.classList.contains('is-fav'),
+          count: document.querySelector('#ps-home-screen [data-fav-count]')?.textContent?.trim(),
+        }));
+        // 4) Open Favoritos page (#sec-favoritos), test listing, category filter, open item & back, remove & clear
+        await page.evaluate(() => window.openMenuModal('sec-favoritos'));
+        await page.waitForTimeout(120);
+        const favPageCheck = await page.evaluate(() => {
+          const rowsAll = document.querySelectorAll('#ps-fav-list .ps-fav-row').length;
+          const modalFavHidden = getComputedStyle(document.getElementById('ps-modal-fav-btn')).display === 'none';
+          const overflow = document.documentElement.scrollWidth > window.innerWidth;
+          // Filter by Gestantes
+          window.psSetFavCat('gest');
+          const rowsGest = document.querySelectorAll('#ps-fav-list .ps-fav-row').length;
+          window.psSetFavCat('all');
+          // Remove 1 item via heart button inside Favoritos
+          const firstRm = document.querySelector('#ps-fav-list .ps-fav-rm-btn');
+          if (firstRm) firstRm.click();
+          const rowsAfterRm = document.querySelectorAll('#ps-fav-list .ps-fav-row').length;
+          // Open first remaining favorite
+          const firstOpen = document.querySelector('#ps-fav-list .ps-fav-open');
+          if (firstOpen) firstOpen.click();
+          const openedTitle = document.getElementById('ps-modal-title')?.textContent?.trim() || '';
+          const backLabel = document.getElementById('ps-modal-back-btn')?.textContent?.trim() || '';
+          // Return to Favoritos via subpageModalBack()
+          window.subpageModalBack();
+          const returnedToFav = !!document.querySelector('#ps-modal-body #sec-favoritos');
+          // Clean up
+          window.psClearAllFavorites();
+          const countFinal = document.querySelector('#ps-home-screen [data-fav-count]')?.textContent?.trim();
+          window.closeSubpageModal();
+          return { rowsAll, modalFavHidden, overflow, rowsGest, rowsAfterRm, openedTitle, backLabel, returnedToFav, countFinal };
+        });
+        const c10Ok = favStep1.isFav && favStep1.heart === '♥' && favStep1.count === '1' &&
+          favStep2.ok && favStep2.count === '2' &&
+          favStep3.isFav && favStep3.count === '3' &&
+          favPageCheck.rowsAll === 3 && favPageCheck.modalFavHidden && !favPageCheck.overflow &&
+          favPageCheck.rowsGest === 1 && favPageCheck.rowsAfterRm === 2 &&
+          favPageCheck.backLabel === '← Voltar' && favPageCheck.returnedToFav && favPageCheck.countFinal === '0';
+        assertCheck(`C-${vp.name}`, 'Favoritos: botão coração (Prescrição, Exame, Página), filtros, abrir/voltar e remoção', c10Ok, JSON.stringify({ favStep1, favStep2, favStep3, favPageCheck }));
       }
 
       // [A] Final zero console.error / pageerror check AFTER all interactions in this viewport

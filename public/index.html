@@ -8848,15 +8848,19 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
   /* Padronização global: texto do fármaco justificado sem quebras feias + caixas de toggle uniformes */
   .rx-line {
     display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: baseline !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
     justify-content: space-between !important;
-    gap: 4px 10px !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
   .rx-line .rx-dots { display: none !important; }
   .rx-line .rx-drug {
-    flex: 1 0 100% !important;
-    width: 100% !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
     min-width: 0 !important;
     font-size: 11.5px !important;
     letter-spacing: -0.015em !important;
@@ -8869,15 +8873,18 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
     -webkit-hyphens: none !important;
   }
   .rx-line .rx-qty {
-    flex: 0 0 auto !important;
+    flex: 0 1 auto !important;
     margin-left: auto !important;
-    max-width: 100% !important;
+    min-width: 0 !important;
+    max-width: 44% !important;
     font-size: 9.5px !important;
     line-height: 1.2 !important;
-    padding: 2px 7px !important;
+    padding: 2px 6px !important;
     text-align: right !important;
     white-space: nowrap !important;
-    align-self: flex-start !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    align-self: center !important;
   }
   .rx-poso,
   .rx-poso-list li,
@@ -9139,11 +9146,12 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
   }
   .ps-fav-count-pill {
     margin-left: auto;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
+    min-width: 18px;
+    height: 18px;
+    line-height: 18px;
+    padding: 0 5px;
     border-radius: 999px;
     background: #FFE4E6;
     color: #BE123C;
@@ -9400,6 +9408,42 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
   #ps-fav-toast.show {
     opacity: 1;
     transform: translate(-50%, 0);
+  }
+
+  /* Padronização anti-overflow 360px+ nos cabeçalhos de Exames, Pós-Alta, Calculadoras e APS */
+  .ex-card, .alta-card, .calc-card, .aps-card {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word !important;
+  }
+  .ex-card-hdr, .alta-card-hdr, .calc-card-hdr, .aps-card-hdr {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px 8px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .ex-card-hdr > *, .alta-card-hdr > *, .calc-card-hdr > *, .aps-card-hdr > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .ex-card-title, .alta-card-title, .calc-card-title, .aps-card-title {
+    flex: 1 1 170px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    white-space: normal !important;
+  }
+  .ex-hdr-links, .alta-hdr-actions, .calc-hdr-links, .aps-hdr-btns {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+    max-width: 100% !important;
   }
 
   @media (max-width: 768px) {
@@ -35715,21 +35759,35 @@ document.addEventListener("keydown", function(e) {
 
   function psFitDrugLines(root) {
     if (!root) return;
-    root.querySelectorAll(".rx-drug").forEach(el => {
-      el.style.fontSize = "";
-      const cw = el.clientWidth;
-      const sw = el.scrollWidth;
-      if (cw > 40 && sw > cw + 1) {
-        const base = parseFloat(getComputedStyle(el).fontSize) || 11.5;
-        const scaled = Math.max(8.2, Math.floor((base * (cw / sw) * 0.985) * 20) / 20);
-        el.style.fontSize = scaled + "px";
+    root.querySelectorAll(".rx-line").forEach(line => {
+      const drug = line.querySelector(".rx-drug");
+      const qty = line.querySelector(".rx-qty");
+      if (qty) {
+        qty.style.removeProperty("font-size");
+        const qcw = qty.clientWidth;
+        const qsw = qty.scrollWidth;
+        if (qcw > 24 && qsw > qcw + 1) {
+          const qBase = parseFloat(getComputedStyle(qty).fontSize) || 9.5;
+          const qScaled = Math.max(7.6, Math.floor((qBase * (qcw / qsw) * 0.98) * 20) / 20);
+          qty.style.setProperty("font-size", qScaled + "px", "important");
+        }
+      }
+      if (drug) {
+        drug.style.removeProperty("font-size");
+        const cw = drug.clientWidth;
+        const sw = drug.scrollWidth;
+        if (cw > 40 && sw > cw + 1) {
+          const base = parseFloat(getComputedStyle(drug).fontSize) || 11.5;
+          const scaled = Math.max(8.2, Math.floor((base * (cw / sw) * 0.985) * 20) / 20);
+          drug.style.setProperty("font-size", scaled + "px", "important");
+        }
       }
     });
   }
   window.psFitDrugLines = psFitDrugLines;
   window.addEventListener("resize", () => {
     const m = document.getElementById("ps-subpage-modal");
-    if (m && m.classList.contains("open")) psFitDrugLines(m);
+    if (m && getComputedStyle(m).display !== "none") psFitDrugLines(m);
   });
   // Auto-fit whenever subpage modal opens or updates
   const _psFitObs = new MutationObserver(() => {

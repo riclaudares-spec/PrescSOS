@@ -367,6 +367,58 @@ async function run() {
           }
         }
 
+        // Exhaustive .rx-line lateral alignment (.rx-qty ALWAYS on right side, never wrapped below .rx-drug)
+        const wrappedQty = [];
+        const lineOverflows = [];
+        document.querySelectorAll('main.app-shell .rx-card .rx-line').forEach(line => {
+          const cid = line.closest('.rx-card')?.id || '';
+          const drug = line.querySelector('.rx-drug');
+          const qty = line.querySelector('.rx-qty');
+          if (drug && qty) {
+            const dr = drug.getBoundingClientRect();
+            const qr = qty.getBoundingClientRect();
+            if (Math.abs(dr.top - qr.top) > 8) {
+              wrappedQty.push(`${cid}:${drug.textContent.trim().slice(0,24)}`);
+            }
+          }
+          if (line.scrollWidth > line.clientWidth + 2) {
+            lineOverflows.push(`${cid}(${line.scrollWidth}>${line.clientWidth})`);
+          }
+        });
+
+        // Exhaustive overflow check on ALL 180 .ex-card, 643 .alta-card, 38 .calc-card, 24 .aps-card, 22 .flx-card
+        const otherOverflows = [];
+        for (const sel of ['.ex-card', '.alta-card', '.calc-card', '.aps-card', '.flx-card']) {
+          document.querySelectorAll('main.app-shell ' + sel).forEach(el => {
+            if (el.scrollWidth > el.clientWidth + 2) {
+              otherOverflows.push(`${sel}#${el.id}(${el.scrollWidth}>${el.clientWidth})`);
+            }
+          });
+        }
+
+        // Exhaustive audit of ALL inline handlers (onclick/onchange/oninput/onkeydown) for undefined global functions
+        const missingHandlers = [];
+        const fnRe = /\b([a-zA-Z_$][\w$]*)\s*\(/g;
+        const jsBuiltins = new Set(['if','for','while','switch','return','typeof','Boolean','String','Number','Array','Math','Date','parseInt','parseFloat','encodeURIComponent','decodeURIComponent','setTimeout','clearTimeout','requestAnimationFrame','alert','confirm','console','event','window','document','this','close','open','focus','select','click','preventDefault','stopPropagation','querySelector','getElementById','closest','remove','add','toggle','trim','includes','toLowerCase','replace','scrollTo','scrollIntoView']);
+        document.querySelectorAll('[onclick],[onchange],[oninput],[onkeydown]').forEach(el => {
+          for (const attr of ['onclick','onchange','oninput','onkeydown']) {
+            const val = el.getAttribute(attr);
+            if (!val) continue;
+            const stripped = val.replace(/\.\s*[a-zA-Z_$][\w$]*\s*\(/g, ' ');
+            let m;
+            while ((m = fnRe.exec(stripped)) !== null) {
+              const fn = m[1];
+              if (!jsBuiltins.has(fn) && typeof window[fn] !== 'function' && !missingHandlers.includes(fn)) {
+                missingHandlers.push(fn);
+              }
+            }
+          }
+        });
+
+        // Uniform height on 3. Ferramentas items in #ps-home-screen
+        const toolHeights = Array.from(document.querySelectorAll('#ps-home-screen .pmenu-grid > .pmenu-item')).map(el => Math.round(el.getBoundingClientRect().height));
+        const uniformTools = toolHeights.length === 5 && toolHeights.every(h => Math.abs(h - toolHeights[0]) <= 1);
+
         // Restore original visibility
         if (prevMainStyle === null) main.removeAttribute('style'); else main.setAttribute('style', prevMainStyle);
         if (pcrPage) { if (prevPcrStyle === null) pcrPage.removeAttribute('style'); else pcrPage.setAttribute('style', prevPcrStyle); }
@@ -399,6 +451,15 @@ async function run() {
           orderViolationsSample: orderViolations.slice(0, 5),
           cardOverflowsCount: cardOverflows.length,
           cardOverflowsSample: cardOverflows.slice(0, 5),
+          wrappedQtyCount: wrappedQty.length,
+          wrappedQtySample: wrappedQty.slice(0, 5),
+          lineOverflowsCount: lineOverflows.length,
+          lineOverflowsSample: lineOverflows.slice(0, 5),
+          otherOverflowsCount: otherOverflows.length,
+          otherOverflowsSample: otherOverflows.slice(0, 6),
+          missingHandlers,
+          uniformTools,
+          toolHeights,
         };
       });
 
@@ -412,9 +473,12 @@ async function run() {
       assertCheck(`B-${vp.name}`, '0 truncamento, 0 reticências e rótulos canônicos nos toggles', layoutB.truncatedCount === 0 && layoutB.ellipsisCount === 0 && layoutB.badLabelsCount === 0, `trunc=${layoutB.truncatedCount} ell=${layoutB.ellipsisCount} lbl=${layoutB.badLabelsCount}`);
       assertCheck(`B-${vp.name}`, `Todas ${layoutB.altBoxCount} .rx-alt-box padronizadas (#FFF7ED + #EA580C + botão)`, layoutB.badAltBoxesCount === 0, layoutB.badAltSample.join(' | '));
       assertCheck(`B-${vp.name}`, `Todos ${layoutB.drugCount} .rx-drug <= 46 chars e em 1 linha`, layoutB.longDrugsCount === 0 && layoutB.wrappedDrugsCount === 0, `long=${layoutB.longDrugsCount} wrap=${layoutB.wrappedDrugsCount} ${layoutB.wrappedDrugsSample.join(' | ')}`);
+      assertCheck(`B-${vp.name}`, 'Todos 2.119 .rx-qty alinhados na lateral direita (0 quebrando abaixo) e 0 overflow em .rx-line', layoutB.wrappedQtyCount === 0 && layoutB.lineOverflowsCount === 0, `wrapQty=${layoutB.wrappedQtyCount} lineOv=${layoutB.lineOverflowsCount} ${layoutB.wrappedQtySample.concat(layoutB.lineOverflowsSample).join(' | ')}`);
       assertCheck(`B-${vp.name}`, 'Posologias 12px / line-height 1.38 / justify', layoutB.badPosoCount === 0, `bad=${layoutB.badPosoCount}`);
       assertCheck(`B-${vp.name}`, 'Ordem canônica de filhos em 100% dos 675 cards', layoutB.orderViolationsCount === 0, layoutB.orderViolationsSample.join(' | '));
-      assertCheck(`B-${vp.name}`, '0 cards com overflow horizontal', layoutB.cardOverflowsCount === 0, layoutB.cardOverflowsSample.join(' | '));
+      assertCheck(`B-${vp.name}`, '0 cards com overflow horizontal (675 rx-card + 180 ex + 643 alta + 38 calc + 24 aps + 22 flx)', layoutB.cardOverflowsCount === 0 && layoutB.otherOverflowsCount === 0, layoutB.cardOverflowsSample.concat(layoutB.otherOverflowsSample).join(' | '));
+      assertCheck(`B-${vp.name}`, '0 handlers inline (onclick/oninput/onchange) apontando p/ função inexistente', layoutB.missingHandlers.length === 0, layoutB.missingHandlers.join(', '));
+      assertCheck(`B-${vp.name}`, 'Altura uniforme dos 5 itens em 3. Ferramentas na Home', layoutB.uniformTools, JSON.stringify(layoutB.toolHeights));
 
       // [B-Interactive] Click open/close toggles on 30 cards (15 old + 15 new) in mobile-390
       if (vp.name === 'mobile-390') {

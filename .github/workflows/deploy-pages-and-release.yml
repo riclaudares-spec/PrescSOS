@@ -135,10 +135,10 @@ jobs:
           - **Cache Service Worker:** \`${CACHE_NAME}\` (invalidação automática de versões anteriores + aviso *"Nova versão disponível"*)
 
           ## Novidades Consolidadas (${TAG})
-          - **+30 novas condições clínicas (${CARDS_COUNT} prescrições clínicas totais):** inclui Angioedema Hereditário, Rabdomiólise Aguda, Esteatose Hepática Aguda da Gestação (EHAG), Acatisia Induzida por Antipsicóticos, Comportamento Suicida/Autolesão Ped, Síndrome da Pele Escaldada Estafilocócica (SSSS), Onfalite Neonatal e Enterocolite Necrosante Neonatal (ECN).
-          - **Padronização Total & QA Bruto (93/93 asserts em 360px, 390px e 1280px):** 2.010 toggles fechados por padrão (48 px, margem 12 px, gap 8 px), 2.119 títulos de fármacos em 1 linha sem hifenização, 364 caixas alternativas padronizadas (\`#FFF7ED\` + \`#EA580C\`), ordem canônica em 100% dos 675 cards, 0 \`.rx-route\`, 0 \`.rx-ref\`, 0 \`style=\` inline e cópia Rich HTML (\`copyRx()\` + \`copyAltBox()\`).
-          - **Fluxograma Interativo "Carteira de Vacinação" (PNI/MS 2026):** 4 perfis, grade simétrica em 2 colunas (UI e PNG), 3 estados por vacina, cópia dupla (\`ClipboardItem\` + HTML \`<img>\`) e download em PNG.
-          - **PrescIA & ECG-IA com IA Pronta (Gemini 3.8 Flash):** ancoradas exclusivamente em Diretrizes Oficiais, PCDTs e PubMed via proxy oficial (\`prescsos-ai-proxy\`) + alternância simples *Chave Própria ↔ Voltar para IA Pronta*.
+          - **Botão \`♥ Favoritos\` em rosa no topo absoluto + Modal \`#prescsos-fav-modal\`:** posicionado acima de \`1. Principais ⏰\` na Tela Inicial e no Menu com gradiente rosa (\`#EC4899 → #DB2777\`), contador ao vivo, busca, filtros por categoria e botão de coração em todos os cards, no topo do modal e nas listas de Exames, Pós-Alta, Calculadoras e APS.
+          - **5 toggles organizados em \`2. Pronto-Socorro & Calculadoras\`:** \`Adulto (20)\` → \`Pediatria (14)\` → \`Gestantes (23)\` → \`Saúde da Mulher (24)\` → \`Calculadoras (8)\` com 100% de âncoras válidas e 0 duplicidades em \`3. Ferramentas\`.
+          - **Navegação Mobile & Busca Inteligente:** deslizar o dedo para voltar no celular (History API + gesto tátil com indicador \`←\`) e menu superior nítido/editável acima do backdrop durante a busca inteligente.
+          - **Padronização Integral & QA Bruto (113/113 asserts em 360px, 390px e 1280px):** 675 prescrições, 2.010 toggles fechados de 48 px, 2.119 \`.rx-drug\` em 1 linha com \`.rx-qty\` alinhado na lateral direita, 0 overflow em todos os 1.582 cards, cópia Rich HTML (\`copyRx()\` + \`copyAltBox()\`), Carteira de Vacinação PNI/MS 2026 e PrescIA/ECG-IA com Gemini 3.8 Flash + proxy ativo.
           - **${CARDS_COUNT} prescrições clínicas + 646 fichas individuais de pós-alta + ${EXAMS_COUNT} folhas TUSS + 245 calculadoras DOSE / PESO + 38 calculadoras clínicas.**
 
           ## Arquivos desta Release

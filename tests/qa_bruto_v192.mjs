@@ -415,9 +415,53 @@ async function run() {
           }
         });
 
-        // Uniform height on 3. Ferramentas items in #ps-home-screen
-        const toolHeights = Array.from(document.querySelectorAll('#ps-home-screen .pmenu-grid > .pmenu-item')).map(el => Math.round(el.getBoundingClientRect().height));
-        const uniformTools = toolHeights.length === 5 && toolHeights.every(h => Math.abs(h - toolHeights[0]) <= 1);
+        // 3. Ferramentas must have exactly 4 items (no duplicate Favoritos) with uniform height
+        const toolEls = Array.from(document.querySelectorAll('#ps-home-screen .pmenu-grid > .pmenu-item'));
+        const toolHeights = toolEls.map(el => Math.round(el.getBoundingClientRect().height));
+        const hasDupFavInTools = toolEls.some(el => /favorit/i.test(el.textContent || ''));
+        const uniformTools = toolHeights.length === 4 && !hasDupFavInTools && toolHeights.every(h => Math.abs(h - toolHeights[0]) <= 1);
+
+        // .fav-top-btn absolute top position (above 1. Principais & hero grid) + pink gradient + white text
+        const favBtn = document.querySelector('#ps-home-screen .fav-top-btn');
+        const urgLbl = document.querySelector('#ps-home-screen .urg-lbl');
+        const heroGrid = document.querySelector('#ps-home-screen .ps-home-hero-grid');
+        let favTopCheck = { ok: false };
+        if (favBtn && urgLbl && heroGrid) {
+          const favR = favBtn.getBoundingClientRect();
+          const urgR = urgLbl.getBoundingClientRect();
+          const heroR = heroGrid.getBoundingClientRect();
+          const cs = getComputedStyle(favBtn);
+          const bgImg = cs.backgroundImage || '';
+          favTopCheck = {
+            ok: favR.height >= 40 && favR.top < urgR.top && favR.top < heroR.top &&
+              bgImg.includes('236, 72, 153') && bgImg.includes('219, 39, 119') &&
+              cs.color === 'rgb(255, 255, 255)',
+            favTop: Math.round(favR.top),
+            urgTop: Math.round(urgR.top),
+            heroTop: Math.round(heroR.top),
+            color: cs.color,
+            bgImg: bgImg.slice(0, 80),
+          };
+        }
+
+        // 5 toggles in 2. Pronto-Socorro & Calculadoras in exact order + 0 broken chip anchors
+        const p2Toggles = Array.from(document.querySelectorAll('#ps-home-screen details.pmenu-toggle'));
+        const p2Order = p2Toggles.map(d => {
+          const lbl = d.querySelector('summary > span:first-child')?.textContent?.trim() || '';
+          const cnt = d.querySelectorAll('a.pmenu-chip').length;
+          const broken = Array.from(d.querySelectorAll('a.pmenu-chip[href^="#"]')).filter(a => !document.getElementById(a.getAttribute('href').slice(1))).length;
+          return { lbl, cnt, broken, open: d.open };
+        });
+        const expectedOrder = [
+          ['Adulto', 20],
+          ['Pediatria', 14],
+          ['Gestantes', 23],
+          ['Saúde da Mulher', 24],
+          ['Calculadoras', 8],
+        ];
+        const p2OrderOk = p2Order.length === 5 && expectedOrder.every(([l, c], i) =>
+          p2Order[i].lbl === l && p2Order[i].cnt === c && p2Order[i].broken === 0 && !p2Order[i].open
+        );
 
         // Restore original visibility
         if (prevMainStyle === null) main.removeAttribute('style'); else main.setAttribute('style', prevMainStyle);
@@ -460,6 +504,10 @@ async function run() {
           missingHandlers,
           uniformTools,
           toolHeights,
+          hasDupFavInTools,
+          favTopCheck,
+          p2OrderOk,
+          p2Order,
         };
       });
 
@@ -478,7 +526,9 @@ async function run() {
       assertCheck(`B-${vp.name}`, 'Ordem canônica de filhos em 100% dos 675 cards', layoutB.orderViolationsCount === 0, layoutB.orderViolationsSample.join(' | '));
       assertCheck(`B-${vp.name}`, '0 cards com overflow horizontal (675 rx-card + 180 ex + 643 alta + 38 calc + 24 aps + 22 flx)', layoutB.cardOverflowsCount === 0 && layoutB.otherOverflowsCount === 0, layoutB.cardOverflowsSample.concat(layoutB.otherOverflowsSample).join(' | '));
       assertCheck(`B-${vp.name}`, '0 handlers inline (onclick/oninput/onchange) apontando p/ função inexistente', layoutB.missingHandlers.length === 0, layoutB.missingHandlers.join(', '));
-      assertCheck(`B-${vp.name}`, 'Altura uniforme dos 5 itens em 3. Ferramentas na Home', layoutB.uniformTools, JSON.stringify(layoutB.toolHeights));
+      assertCheck(`B-${vp.name}`, '3. Ferramentas sem Favoritos duplicado (4 itens uniformes)', layoutB.uniformTools, JSON.stringify({ heights: layoutB.toolHeights, dupFav: layoutB.hasDupFavInTools }));
+      assertCheck(`B-${vp.name}`, 'Botão ♥ Favoritos (.fav-top-btn) rosa no topo absoluto acima de 1. Principais e Hero Grid', layoutB.favTopCheck.ok, JSON.stringify(layoutB.favTopCheck));
+      assertCheck(`B-${vp.name}`, '5 toggles na ordem Adulto(20)→Pediatria(14)→Gestantes(23)→Saúde da Mulher(24)→Calculadoras(8) com 0 links quebrados', layoutB.p2OrderOk, JSON.stringify(layoutB.p2Order));
 
       // [B-Interactive] Click open/close toggles on 30 cards (15 old + 15 new) in mobile-390
       if (vp.name === 'mobile-390') {
@@ -800,103 +850,84 @@ async function run() {
         const c8bOk = stillAtBAfterScroll && backToAOnSwipe.modalOpen && backToAOnSwipe.hasA && !backToHomeOnSwipe.modalOpen;
         assertCheck(`C-${vp.name}`, 'Deslizar dedo da esquerda p/ direita na tela volta B → A → Início (sem disparar em rolagem vertical)', c8bOk, JSON.stringify({ stillAtBAfterScroll, backToAOnSwipe, backToHomeOnSwipe }));
 
-        // C9: Nova classe "Gestantes" (toggle rosa no menu e na página inicial + 23 cards com badge rosa)
-        const gestCheck = await page.evaluate(() => {
-          const homeTgl = document.querySelector('#ps-home-screen details.pmenu-toggle.gest-tgl');
-          const menuTgl = document.querySelector('#prescsos-menu-drawer details.pmenu-toggle.gest-tgl');
-          if (!homeTgl || !menuTgl) return { ok: false, reason: 'missing gest-tgl' };
-          const homeSum = homeTgl.querySelector('summary');
-          const cs = getComputedStyle(homeSum);
-          const homeChips = homeTgl.querySelectorAll('a.pmenu-chip.gest').length;
-          const menuChips = menuTgl.querySelectorAll('a.pmenu-chip.gest').length;
-          const gestCards = document.querySelectorAll('main.app-shell .rx-card.rx-card-gest').length;
-          const gestBadges = document.querySelectorAll('main.app-shell .rx-card.rx-card-gest .badge.b-gest').length;
+        // C9: Toggles Gestantes (23) e Saúde da Mulher (24) no Menu e na Página Inicial (rosa, 0 âncoras quebradas)
+        const gestMulherCheck = await page.evaluate(() => {
+          const hGest = document.querySelector('#ps-home-screen details.pmenu-toggle.gest-tgl');
+          const mGest = document.querySelector('#prescsos-menu-drawer details.pmenu-toggle.gest-tgl');
+          const hMul = document.querySelector('#ps-home-screen details.pmenu-toggle.mulher-tgl');
+          const mMul = document.querySelector('#prescsos-menu-drawer details.pmenu-toggle.mulher-tgl');
+          if (!hGest || !mGest || !hMul || !mMul) return { ok: false, reason: 'missing gest/mulher toggles' };
+          const hGestChips = Array.from(hGest.querySelectorAll('a.pmenu-chip'));
+          const mGestChips = Array.from(mGest.querySelectorAll('a.pmenu-chip'));
+          const hMulChips = Array.from(hMul.querySelectorAll('a.pmenu-chip'));
+          const mMulChips = Array.from(mMul.querySelectorAll('a.pmenu-chip'));
+          const brokenAll = [...hGestChips, ...hMulChips].filter(a => !document.getElementById(a.getAttribute('href').slice(1))).length;
+          const csG = getComputedStyle(hGest.querySelector('summary'));
+          const csM = getComputedStyle(hMul.querySelector('summary'));
           return {
-            ok: !homeTgl.open && !menuTgl.open &&
-              homeChips === 23 && menuChips === 23 &&
-              gestCards === 23 && gestBadges === 23 &&
-              cs.backgroundColor === 'rgb(252, 231, 243)' &&
-              cs.color === 'rgb(157, 23, 77)',
-            bg: cs.backgroundColor,
-            color: cs.color,
-            homeChips,
-            menuChips,
-            gestCards,
-            gestBadges,
+            ok: !hGest.open && !mGest.open && !hMul.open && !mMul.open &&
+              hGestChips.length === 23 && mGestChips.length === 23 &&
+              hMulChips.length === 24 && mMulChips.length === 24 &&
+              brokenAll === 0 &&
+              csG.color === 'rgb(157, 23, 77)' && csM.color === 'rgb(131, 24, 67)',
+            hGestCount: hGestChips.length,
+            hMulCount: hMulChips.length,
+            brokenAll,
+            gestColor: csG.color,
+            mulherColor: csM.color,
           };
         });
-        assertCheck(`C-${vp.name}`, 'Classe Gestantes (toggle rosa #FCE7F3 no menu e na Home com 23 cards + badge rosa)', gestCheck.ok, JSON.stringify(gestCheck));
+        assertCheck(`C-${vp.name}`, 'Toggles Gestantes (23) e Saúde da Mulher (24) no Menu e na Home com 0 âncoras quebradas', gestMulherCheck.ok, JSON.stringify(gestMulherCheck));
 
-        // C10: Botão de coração (❤️/♡) universal + página "Favoritos" (Prescrição Gestante, Guia de Exame e PrescIA)
+        // C10: .fav-top-btn contador 0 -> 1 -> 0 + abrir/fechar #prescsos-fav-modal + favoritar Prescrição, Exame e PrescIA
         await page.evaluate(() => window.psClearAllFavorites && window.psClearAllFavorites());
-        // 1) Favorite a Gestante prescription via modal header heart button
+        const c0 = await page.evaluate(() => document.querySelector('#ps-home-screen .fav-top-count')?.textContent?.trim());
+        // 1) Favorite a card via modal heart button -> count 0 -> 1
         await page.evaluate(() => window.openMenuModal('card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult'));
         await page.waitForTimeout(80);
         await page.click('#ps-modal-fav-btn');
         await page.waitForTimeout(80);
-        const favStep1 = await page.evaluate(() => ({
-          isFav: document.getElementById('ps-modal-fav-btn')?.classList.contains('is-fav'),
-          heart: document.getElementById('ps-modal-fav-btn')?.textContent?.trim(),
-          count: document.querySelector('#ps-home-screen [data-fav-count]')?.textContent?.trim(),
-        }));
-        // 2) Favorite an individual exam sheet via inline heart button inside Guia de Exames (#capXX)
-        await page.evaluate(() => window.openMenuModal('capXX'));
-        await page.waitForTimeout(120);
-        const favStep2 = await page.evaluate(() => {
-          const btn = document.querySelector('#ps-modal-body .ex-card .ps-item-fav-btn');
-          if (!btn) return { ok: false };
-          btn.click();
-          return {
-            ok: btn.classList.contains('is-fav'),
-            exId: btn.getAttribute('data-fav-id'),
-            count: document.querySelector('#ps-home-screen [data-fav-count]')?.textContent?.trim(),
-          };
-        });
-        // 3) Favorite PrescIA page via modal header heart button
-        await page.evaluate(() => window.openPrescPage('apoio-diagnostico'));
-        await page.waitForTimeout(100);
-        await page.click('#ps-modal-fav-btn');
+        const c1 = await page.evaluate(() => document.querySelector('#ps-home-screen .fav-top-count')?.textContent?.trim());
+        // Unfavorite via card's own .rx-fav-btn -> count 1 -> 0
+        await page.click('#ps-modal-body .rx-fav-btn');
         await page.waitForTimeout(80);
-        const favStep3 = await page.evaluate(() => ({
-          isFav: document.getElementById('ps-modal-fav-btn')?.classList.contains('is-fav'),
-          count: document.querySelector('#ps-home-screen [data-fav-count]')?.textContent?.trim(),
-        }));
-        // 4) Open Favoritos page (#sec-favoritos), test listing, category filter, open item & back, remove & clear
-        await page.evaluate(() => window.openMenuModal('sec-favoritos'));
-        await page.waitForTimeout(120);
-        const favPageCheck = await page.evaluate(() => {
-          const rowsAll = document.querySelectorAll('#ps-fav-list .ps-fav-row').length;
-          const modalFavHidden = getComputedStyle(document.getElementById('ps-modal-fav-btn')).display === 'none';
-          const overflow = document.documentElement.scrollWidth > window.innerWidth;
-          // Filter by Gestantes
-          window.psSetFavCat('gest');
-          const rowsGest = document.querySelectorAll('#ps-fav-list .ps-fav-row').length;
-          window.psSetFavCat('all');
-          // Remove 1 item via heart button inside Favoritos
-          const firstRm = document.querySelector('#ps-fav-list .ps-fav-rm-btn');
-          if (firstRm) firstRm.click();
-          const rowsAfterRm = document.querySelectorAll('#ps-fav-list .ps-fav-row').length;
-          // Open first remaining favorite
-          const firstOpen = document.querySelector('#ps-fav-list .ps-fav-open');
-          if (firstOpen) firstOpen.click();
-          const openedTitle = document.getElementById('ps-modal-title')?.textContent?.trim() || '';
-          const backLabel = document.getElementById('ps-modal-back-btn')?.textContent?.trim() || '';
-          // Return to Favoritos via subpageModalBack()
-          window.subpageModalBack();
-          const returnedToFav = !!document.querySelector('#ps-modal-body #sec-favoritos');
-          // Clean up
-          window.psClearAllFavorites();
-          const countFinal = document.querySelector('#ps-home-screen [data-fav-count]')?.textContent?.trim();
-          window.closeSubpageModal();
-          return { rowsAll, modalFavHidden, overflow, rowsGest, rowsAfterRm, openedTitle, backLabel, returnedToFav, countFinal };
+        const cBack0 = await page.evaluate(() => document.querySelector('#ps-home-screen .fav-top-count')?.textContent?.trim());
+        // Re-favorite card + favorite Saúde da Mulher card + Exam + PrescIA
+        await page.click('#ps-modal-fav-btn');
+        await page.evaluate(() => window.toggleFavoriteCard('card-endometriose-febrasgo-adult'));
+        await page.evaluate(() => window.openMenuModal('capXX'));
+        await page.waitForTimeout(100);
+        const exFavOk = await page.evaluate(() => {
+          const btn = document.querySelector('#ps-modal-body .ex-card .ps-item-fav-btn');
+          if (!btn) return false;
+          btn.click();
+          return btn.classList.contains('is-fav');
         });
-        const c10Ok = favStep1.isFav && favStep1.heart === '♥' && favStep1.count === '1' &&
-          favStep2.ok && favStep2.count === '2' &&
-          favStep3.isFav && favStep3.count === '3' &&
-          favPageCheck.rowsAll === 3 && favPageCheck.modalFavHidden && !favPageCheck.overflow &&
-          favPageCheck.rowsGest === 1 && favPageCheck.rowsAfterRm === 2 &&
-          favPageCheck.backLabel === '← Voltar' && favPageCheck.returnedToFav && favPageCheck.countFinal === '0';
-        assertCheck(`C-${vp.name}`, 'Favoritos: botão coração (Prescrição, Exame, Página), filtros, abrir/voltar e remoção', c10Ok, JSON.stringify({ favStep1, favStep2, favStep3, favPageCheck }));
+        await page.evaluate(() => window.closeSubpageModal && window.closeSubpageModal());
+        await page.waitForTimeout(80);
+        // Click pink .fav-top-btn on Home -> opens #prescsos-fav-modal
+        await page.click('#ps-home-screen .fav-top-btn');
+        await page.waitForTimeout(100);
+        const favModalCheck = await page.evaluate(() => {
+          const m = document.getElementById('prescsos-fav-modal');
+          const isOpen = !!m?.classList.contains('open');
+          const rowsAll = document.querySelectorAll('#ps-fav-list-body .ps-fav-row').length;
+          window.psSetFavCat('mulher');
+          const rowsMulher = document.querySelectorAll('#ps-fav-list-body .ps-fav-row').length;
+          window.psSetFavCat('all');
+          const rmBtn = document.querySelector('#ps-fav-list-body .ps-fav-rm');
+          if (rmBtn) rmBtn.click();
+          const rowsAfterRm = document.querySelectorAll('#ps-fav-list-body .ps-fav-row').length;
+          window.closeFavoritesModal();
+          const closedOk = !m?.classList.contains('open');
+          window.psClearAllFavorites();
+          const finalCount = document.querySelector('#ps-home-screen .fav-top-count')?.textContent?.trim();
+          return { isOpen, rowsAll, rowsMulher, rowsAfterRm, closedOk, finalCount };
+        });
+        const c10Ok = c0 === '0' && c1 === '1' && cBack0 === '0' && exFavOk &&
+          favModalCheck.isOpen && favModalCheck.rowsAll === 3 && favModalCheck.rowsMulher === 1 &&
+          favModalCheck.rowsAfterRm === 2 && favModalCheck.closedOk && favModalCheck.finalCount === '0';
+        assertCheck(`C-${vp.name}`, 'Favoritos v193: contador 0→1→0, #prescsos-fav-modal abrir/fechar, filtros (Mulher/Gest/Exame) e remoção', c10Ok, JSON.stringify({ c0, c1, cBack0, exFavOk, favModalCheck }));
       }
 
       // [A] Final zero console.error / pageerror check AFTER all interactions in this viewport

@@ -9101,23 +9101,101 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
     color: #042F2E;
   }
 
-  /* ===== CLASSE GESTANTES (ROSA) ===== */
-  .gest-tgl > summary {
-    background: #FCE7F3 !important;
+  /* ===== PrescSOS v193 — Botão Favoritos em Rosa no Topo + Gestantes + Saúde da Mulher + Modal Favoritos ===== */
+  .pmenu-top-cta.fav-top-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 10px 14px !important;
+    margin: 0 0 12px 0 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%) !important;
+    color: #FFFFFF !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.28) !important;
+    text-decoration: none !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+    box-sizing: border-box !important;
+  }
+  .pmenu-top-cta.fav-top-btn:active {
+    transform: scale(0.985);
+  }
+  .fav-top-left {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+  }
+  .fav-top-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+  }
+  .fav-top-count {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 26px !important;
+    height: 24px !important;
+    padding: 0 8px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.24) !important;
+    color: #FFFFFF !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
+
+  .pmenu-toggle.gest-tgl {
+    background: #FDF2F8 !important;
+    border-color: #FBCFE8 !important;
+  }
+  .pmenu-toggle.gest-tgl > summary {
+    background: #FDF2F8 !important;
     color: #9D174D !important;
+  }
+  .pmenu-toggle.gest-tgl > summary:hover {
+    background: #FCE7F3 !important;
+  }
+  .pmenu-toggle.mulher-tgl {
+    background: #FCE7F3 !important;
     border-color: #F9A8D4 !important;
   }
-  .gest-tgl > summary:hover {
+  .pmenu-toggle.mulher-tgl > summary {
+    background: #FCE7F3 !important;
+    color: #831843 !important;
+  }
+  .pmenu-toggle.mulher-tgl > summary:hover {
     background: #FBCFE8 !important;
   }
-  .pmenu-chip.gest {
-    background: #FDF2F8 !important;
-    border-color: #F9A8D4 !important;
+  .pmenu-chip.gest-chip {
+    background: #FFFFFF !important;
+    border: 1px solid #FBCFE8 !important;
     color: #9D174D !important;
   }
-  .pmenu-chip.gest:hover {
-    background: #FCE7F3 !important;
+  .pmenu-chip.gest-chip:hover {
+    background: #FDF2F8 !important;
     border-color: #F472B6 !important;
+  }
+  .pmenu-chip.mulher-chip {
+    background: #FFFFFF !important;
+    border: 1px solid #F9A8D4 !important;
+    color: #831843 !important;
+  }
+  .pmenu-chip.mulher-chip:hover {
+    background: #FCE7F3 !important;
+    border-color: #EC4899 !important;
   }
   .badge.b-gest {
     background: #FCE7F3 !important;
@@ -9128,43 +9206,27 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
     border-top: 3px solid #EC4899 !important;
   }
 
-  /* ===== FAVORITOS (BOTÃO CORAÇÃO + PÁGINA DEDICADA) ===== */
-  .pmenu-item.fav-item {
-    background: #FFF1F2 !important;
-    border-color: #FECDD3 !important;
-    color: #9F1239 !important;
-    position: relative;
+  .rx-fav-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    padding: 3px 6px !important;
+    border-radius: 7px !important;
+    border: 1px solid #FBCFE8 !important;
+    background: #FDF2F8 !important;
+    color: #DB2777 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
   }
-  .pmenu-item.fav-item:hover {
-    background: #FFE4E6 !important;
-    border-color: #FDA4AF !important;
-  }
-  .pmenu-badge.fav-badge {
-    background: #E11D48 !important;
+  .rx-fav-btn.is-fav {
+    background: #DB2777 !important;
+    border-color: #BE185D !important;
     color: #FFFFFF !important;
-    font-size: 12px !important;
-  }
-  .ps-fav-count-pill {
-    margin-left: auto;
-    font-size: 10.5px;
-    font-weight: 800;
-    min-width: 18px;
-    height: 18px;
-    line-height: 18px;
-    padding: 0 5px;
-    border-radius: 999px;
-    background: #FFE4E6;
-    color: #BE123C;
-    border: 1px solid #FDA4AF;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .ps-fav-count-pill.has-items {
-    background: #E11D48;
-    color: #FFFFFF;
-    border-color: #E11D48;
   }
 
   #ps-subpage-modal .ps-modal-hdr-right {
@@ -9194,9 +9256,9 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
     transform: scale(0.92) !important;
   }
   #ps-subpage-modal .ps-modal-fav-btn.is-fav {
-    background: #FFF1F2 !important;
-    color: #E11D48 !important;
-    border-color: #FDA4AF !important;
+    background: #FDF2F8 !important;
+    color: #DB2777 !important;
+    border-color: #F9A8D4 !important;
   }
   #ps-subpage-modal .ps-modal-fav-btn.is-hidden {
     display: none !important;
@@ -9211,188 +9273,206 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
     padding: 0 !important;
     margin-left: 4px !important;
     border-radius: 7px !important;
-    border: 1px solid #E2E8F0 !important;
-    background: #FFFFFF !important;
-    color: #64748B !important;
+    border: 1px solid #FBCFE8 !important;
+    background: #FDF2F8 !important;
+    color: #DB2777 !important;
     font-size: 14px !important;
     line-height: 1 !important;
     cursor: pointer !important;
     flex-shrink: 0 !important;
     vertical-align: middle !important;
-    transition: transform 0.12s ease, background 0.14s ease, color 0.14s ease !important;
   }
   .ps-item-fav-btn.is-fav {
-    background: #FFF1F2 !important;
-    border-color: #FDA4AF !important;
-    color: #E11D48 !important;
+    background: #DB2777 !important;
+    border-color: #BE185D !important;
+    color: #FFFFFF !important;
   }
 
-  #sec-favoritos {
+  #prescsos-fav-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999998;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  #prescsos-fav-modal.open {
+    display: flex;
+  }
+  .ps-fav-dialog {
+    width: 100%;
+    max-width: 460px;
+    max-height: 82vh;
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    padding: 14px 12px 18px 12px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .ps-fav-hdr {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 8px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+    color: #FFFFFF;
   }
-  .ps-fav-hdr h2 {
+  .ps-fav-hdr h3 {
     margin: 0;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
-    color: #9F1239;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .ps-fav-hdr-actions {
     display: flex;
     align-items: center;
     gap: 6px;
   }
   .ps-fav-clr-btn {
-    background: #FFF1F2;
-    color: #BE123C;
-    border: 1px solid #FECDD3;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
     border-radius: 8px;
-    padding: 5px 10px;
+    padding: 5px 9px;
     font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
   }
+  .ps-fav-close {
+    border: none;
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ps-fav-toolbar {
+    padding: 10px 14px 6px 14px;
+    border-bottom: 1px solid #F1F5F9;
+    background: #FFFFFF;
+  }
   .ps-fav-search {
     width: 100%;
     box-sizing: border-box;
-    padding: 9px 11px;
+    padding: 8px 10px;
     border: 1px solid #CBD5E1;
-    border-radius: 10px;
-    font-size: 14px;
-    margin-bottom: 10px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
     outline: none;
     background: #F8FAFC;
     color: #0F172A;
+    font-family: inherit;
   }
   .ps-fav-search:focus {
-    border-color: #E11D48;
+    border-color: #DB2777;
     background: #FFFFFF;
   }
   .ps-fav-cats {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
+    gap: 5px;
   }
   .ps-fav-cat-btn {
     border: 1px solid #E2E8F0;
     background: #F8FAFC;
     color: #475569;
     border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 11.5px;
+    padding: 4px 9px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
   }
   .ps-fav-cat-btn.active {
-    background: #E11D48;
-    border-color: #E11D48;
+    background: #DB2777;
+    border-color: #DB2777;
     color: #FFFFFF;
   }
-  .ps-fav-list {
+  .ps-fav-body {
+    padding: 12px 14px;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
+  .ps-fav-empty {
+    text-align: center;
+    padding: 24px 12px;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .ps-fav-empty strong { color: #BE185D; }
   .ps-fav-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 10px 11px;
-    border: 1px solid #E2E8F0;
-    border-radius: 11px;
-    background: #FFFFFF;
-    transition: border-color 0.14s ease, background 0.14s ease;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #FBCFE8;
+    background: #FDF2F8;
   }
-  .ps-fav-row:hover {
-    border-color: #FDA4AF;
-    background: #FFFBFB;
-  }
-  .ps-fav-open {
+  .ps-fav-link {
     flex: 1 1 auto;
     min-width: 0;
+    color: #831843;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     gap: 3px;
-    text-align: left;
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    color: #0F172A;
-    font-family: inherit;
-  }
-  .ps-fav-row-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #0F172A;
-    line-height: 1.28;
     word-break: break-word;
-  }
-  .ps-fav-row-meta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
   }
   .ps-fav-tag {
     display: inline-flex;
-    align-items: center;
-    padding: 2px 7px;
-    border-radius: 6px;
-    font-size: 10.5px;
+    align-self: flex-start;
+    padding: 1.5px 6px;
+    border-radius: 5px;
+    font-size: 10px;
     font-weight: 700;
-    background: #E2E8F0;
-    color: #334155;
+    background: #FCE7F3;
+    color: #9D174D;
   }
   .ps-fav-tag.cat-rx { background: #CCFBF1; color: #0F766E; }
   .ps-fav-tag.cat-gest { background: #FCE7F3; color: #9D174D; }
+  .ps-fav-tag.cat-mulher { background: #FBCFE8; color: #831843; }
   .ps-fav-tag.cat-ped { background: #E0F2FE; color: #0C4A6E; }
   .ps-fav-tag.cat-ex { background: #FEF3C7; color: #92400E; }
   .ps-fav-tag.cat-alta { background: #DCFCE7; color: #166534; }
   .ps-fav-tag.cat-calc { background: #EFF6FF; color: #1E40AF; }
-  .ps-fav-tag.cat-page { background: #F1F5F9; color: #334155; }
-  .ps-fav-rm-btn {
+  .ps-fav-tag.cat-page { background: #E2E8F0; color: #334155; }
+  .ps-fav-rm {
     flex: 0 0 auto;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    border: 1px solid #FECDD3;
-    background: #FFF1F2;
-    color: #E11D48;
-    font-size: 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    border: 1px solid #F9A8D4;
+    background: #FFFFFF;
+    color: #BE185D;
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
     cursor: pointer;
   }
-  .ps-fav-empty {
-    text-align: center;
-    padding: 26px 14px;
-    color: #475569;
-    font-size: 13px;
-    line-height: 1.5;
-    background: #F8FAFC;
-    border: 1px dashed #CBD5E1;
-    border-radius: 12px;
-  }
-  .ps-fav-empty strong { color: #9F1239; }
   #ps-fav-toast {
     position: fixed;
     left: 50%;
     bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     transform: translate(-50%, 16px);
-    background: #0B3948;
+    background: #831843;
     color: #FFFFFF;
     padding: 8px 14px;
     border-radius: 999px;
@@ -9541,6 +9621,7 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </div>
 <div class="pmenu-chip-grid" id="pmenu-recent-grid"></div>
 </div>
+<button class="pmenu-top-cta fav-top-btn" onclick="openFavoritesModal(event)" type="button"><span class="fav-top-left"><span class="fav-top-icon">♥</span><span>Favoritos</span></span><span class="fav-top-count">0</span></button>
 <div class="pmenu-sec-lbl urg-lbl" style="margin-top:2px;">1. Principais ⏰️</div>
 <a class="pmenu-top-cta dx" href="#page=apoio-diagnostico" onclick="openPrescPage('apoio-diagnostico', event)"><span class="pmenu-top-pill">IA</span>PrescIA</a>
 <a class="pmenu-top-cta ecg-cta" href="#ecg-ia-sec" onclick="closeAppMenu()"><span class="pmenu-top-pill">ECG</span>ECG-IA (Foto + Checklist)</a>
@@ -9599,33 +9680,59 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </details>
 <details class="pmenu-toggle gest-tgl">
 <summary><span>Gestantes</span><span class="pmenu-tgl-meta"><span>23</span><span class="pmenu-tgl-chev">▾</span></span></summary>
-<div class="pmenu-tgl-body">
-<div class="pmenu-chip-grid">
-<a class="pmenu-chip gest" href="#card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult" onclick="closeAppMenu()">Pré-Eclâmpsia / Eclâmpsia</a>
-<a class="pmenu-chip gest" href="#card-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult" onclick="closeAppMenu()">Síndrome HELLP</a>
-<a class="pmenu-chip gest" href="#card-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult" onclick="closeAppMenu()">Hemorragia Pós-Parto</a>
-<a class="pmenu-chip gest" href="#card-cesarea-perimortem-reanimacao-adult" onclick="closeAppMenu()">Cesárea Perimortem</a>
-<a class="pmenu-chip gest" href="#card-esteatose-hepatica-aguda-da-gestacao-ehag-adult" onclick="closeAppMenu()">EHAG</a>
-<a class="pmenu-chip gest" href="#card-descolamento-prematuro-de-placenta-dpp-febrasgo-adult" onclick="closeAppMenu()">DPP (Placenta)</a>
-<a class="pmenu-chip gest" href="#card-placenta-previa-febrasgo-adult" onclick="closeAppMenu()">Placenta Prévia</a>
-<a class="pmenu-chip gest" href="#card-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult" onclick="closeAppMenu()">Gravidez Ectópica</a>
-<a class="pmenu-chip gest" href="#card-abortamento-incompleto-retido-e-infectado-febras-adult" onclick="closeAppMenu()">Abortamento</a>
-<a class="pmenu-chip gest" href="#card-doenca-trofoblastica-gestacional-mola-adult" onclick="closeAppMenu()">Mola Hidatiforme</a>
-<a class="pmenu-chip gest" href="#card-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult" onclick="closeAppMenu()">Parto Prematuro (TPP)</a>
-<a class="pmenu-chip gest" href="#card-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult" onclick="closeAppMenu()">RPMO</a>
-<a class="pmenu-chip gest" href="#card-corioamnionite-infeccao-intra-amniotica-febrasgo-adult" onclick="closeAppMenu()">Corioamnionite</a>
-<a class="pmenu-chip gest" href="#card-hiperemese-gravidica-febrasgo-acog-adult" onclick="closeAppMenu()">Hiperêmese Gravídica</a>
-<a class="pmenu-chip gest" href="#card-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult" onclick="closeAppMenu()">ITU na Gestação</a>
-<a class="pmenu-chip gest" href="#card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult" onclick="closeAppMenu()">Diabetes Gest. (DMG)</a>
-<a class="pmenu-chip gest" href="#card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult" onclick="closeAppMenu()">Colestase Gest.</a>
-<a class="pmenu-chip gest" href="#card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult" onclick="closeAppMenu()">Toxoplasmose Gest.</a>
-<a class="pmenu-chip gest" href="#card-isoimunizacao-rh-profilaxia-com-imunoglobulina-a-adult" onclick="closeAppMenu()">Isoimunização Rh</a>
-<a class="pmenu-chip gest" href="#card-endometrite-puerperal-febrasgo-adult" onclick="closeAppMenu()">Endometrite Puerp.</a>
-<a class="pmenu-chip gest" href="#card-mastite-lactacional-e-abscesso-mamario-febrasgo-adult" onclick="closeAppMenu()">Mastite Lactacional</a>
-<a class="pmenu-chip gest" href="#card-depressao-pos-parto-manejo-clinico-e-lactacao-se-adult" onclick="closeAppMenu()">Depressão Pós-Parto</a>
-<a class="pmenu-chip gest" href="#card-psicose-puerperal-emergencia-psiquiatrica-perina-adult" onclick="closeAppMenu()">Psicose Puerperal</a>
-</div>
-</div>
+<div class="pmenu-tgl-body"><div class="pmenu-chip-grid">
+<a class="pmenu-chip gest-chip" href="#card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult" onclick="closeAppMenu()">Pré-Eclâmpsia</a>
+<a class="pmenu-chip gest-chip" href="#card-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult" onclick="closeAppMenu()">Síndrome HELLP</a>
+<a class="pmenu-chip gest-chip" href="#card-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult" onclick="closeAppMenu()">HPP (Cód. Verm.)</a>
+<a class="pmenu-chip gest-chip" href="#card-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult" onclick="closeAppMenu()">Parto Prematuro</a>
+<a class="pmenu-chip gest-chip" href="#card-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult" onclick="closeAppMenu()">RPMO</a>
+<a class="pmenu-chip gest-chip" href="#card-descolamento-prematuro-de-placenta-dpp-febrasgo-adult" onclick="closeAppMenu()">DPP</a>
+<a class="pmenu-chip gest-chip" href="#card-placenta-previa-febrasgo-adult" onclick="closeAppMenu()">Placenta Prévia</a>
+<a class="pmenu-chip gest-chip" href="#card-abortamento-incompleto-retido-e-infectado-febras-adult" onclick="closeAppMenu()">Abortamento</a>
+<a class="pmenu-chip gest-chip" href="#card-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult" onclick="closeAppMenu()">Gravidez Ectópica</a>
+<a class="pmenu-chip gest-chip" href="#card-doenca-trofoblastica-gestacional-mola-adult" onclick="closeAppMenu()">Mola / DTG</a>
+<a class="pmenu-chip gest-chip" href="#card-hiperemese-gravidica-febrasgo-acog-adult" onclick="closeAppMenu()">Hiperêmese</a>
+<a class="pmenu-chip gest-chip" href="#card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult" onclick="closeAppMenu()">DMG</a>
+<a class="pmenu-chip gest-chip" href="#card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult" onclick="closeAppMenu()">Colestase (CIHG)</a>
+<a class="pmenu-chip gest-chip" href="#card-esteatose-hepatica-aguda-da-gestacao-ehag-adult" onclick="closeAppMenu()">Esteatose (EHAG)</a>
+<a class="pmenu-chip gest-chip" href="#card-endometrite-puerperal-febrasgo-adult" onclick="closeAppMenu()">Endometrite</a>
+<a class="pmenu-chip gest-chip" href="#card-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult" onclick="closeAppMenu()">ITU na Gestação</a>
+<a class="pmenu-chip gest-chip" href="#card-cistite-itu-baixa-adulto-e-gestante-adult" onclick="closeAppMenu()">Cistite Gest.</a>
+<a class="pmenu-chip gest-chip" href="#card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult" onclick="closeAppMenu()">Toxoplasmose</a>
+<a class="pmenu-chip gest-chip" href="#card-hipotireoidismo-adulto-idoso-e-gestacao-sbem-202-adult" onclick="closeAppMenu()">Hipotireoidismo</a>
+<a class="pmenu-chip gest-chip" href="#card-hipertireoidismo-graves-e-gestacao-sbem-adult" onclick="closeAppMenu()">Hipertireoidismo</a>
+<a class="pmenu-chip gest-chip" href="#card-hepatite-viral-aguda-e-manejo-clinico-e-cuidados-adult" onclick="closeAppMenu()">Hepatite E Gest.</a>
+<a class="pmenu-chip gest-chip" href="#card-psicose-puerperal-emergencia-psiquiatrica-perina-adult" onclick="closeAppMenu()">Psicose Puerperal</a>
+<a class="pmenu-chip gest-chip" href="#card-cesarea-perimortem-reanimacao-adult" onclick="closeAppMenu()">Cesárea Perimort.</a>
+</div></div>
+</details><details class="pmenu-toggle mulher-tgl">
+<summary><span>Saúde da Mulher</span><span class="pmenu-tgl-meta"><span>24</span><span class="pmenu-tgl-chev">▾</span></span></summary>
+<div class="pmenu-tgl-body"><div class="pmenu-chip-grid">
+<a class="pmenu-chip mulher-chip" href="#card-contracepcao-triagem-rapida-e-prescricao-febrasg-adult" onclick="closeAppMenu()">Contracepção</a>
+<a class="pmenu-chip mulher-chip" href="#card-anticoncepcao-de-emergencia-febrasgo-no-82-2025--adult" onclick="closeAppMenu()">Anticoncep. Emerg.</a>
+<a class="pmenu-chip mulher-chip" href="#card-sangramento-uterino-anormal-sua-adult" onclick="closeAppMenu()">SUA</a>
+<a class="pmenu-chip mulher-chip" href="#card-dismenorreia-primaria-febrasgo-adult" onclick="closeAppMenu()">Dismenorreia</a>
+<a class="pmenu-chip mulher-chip" href="#card-endometriose-febrasgo-adult" onclick="closeAppMenu()">Endometriose</a>
+<a class="pmenu-chip mulher-chip" href="#card-somp-sindrome-ovariana-metabolica-poliendocrina--adult" onclick="closeAppMenu()">SOMP / SOP</a>
+<a class="pmenu-chip mulher-chip" href="#card-leiomioma-uterino-sintomatico-pcdt-ms-2026-adult" onclick="closeAppMenu()">Leiomioma</a>
+<a class="pmenu-chip mulher-chip" href="#card-climaterio-e-terapia-hormonal-da-menopausa-thm-f-adult" onclick="closeAppMenu()">Climatério / THM</a>
+<a class="pmenu-chip mulher-chip" href="#card-tdpm-sindrome-pre-menstrual-adult" onclick="closeAppMenu()">TDPM / SPM</a>
+<a class="pmenu-chip mulher-chip" href="#card-vaginose-bacteriana-pcdt-ist-ms-adult" onclick="closeAppMenu()">Vaginose Bact.</a>
+<a class="pmenu-chip mulher-chip" href="#card-candidiase-vulvovaginal-pcdt-ist-ms-adult" onclick="closeAppMenu()">Candidíase VV</a>
+<a class="pmenu-chip mulher-chip" href="#card-tricomoniase-pcdt-ist-ms-adult" onclick="closeAppMenu()">Tricomoníase</a>
+<a class="pmenu-chip mulher-chip" href="#card-cervicite-aguda-pcdt-ist-ms-adult" onclick="closeAppMenu()">Cervicite</a>
+<a class="pmenu-chip mulher-chip" href="#card-doenca-inflamatoria-pelvica-dip-pcdt-ist-ms-adult" onclick="closeAppMenu()">DIP</a>
+<a class="pmenu-chip mulher-chip" href="#card-herpes-genital-pcdt-ist-ms-adult" onclick="closeAppMenu()">Herpes Genital</a>
+<a class="pmenu-chip mulher-chip" href="#card-cancro-mole-pcdt-ist-ms-adult" onclick="closeAppMenu()">Cancro Mole</a>
+<a class="pmenu-chip mulher-chip" href="#card-condiloma-acuminado-anal-e-perianal-hpv-anorreta-adult" onclick="closeAppMenu()">HPV / Condiloma</a>
+<a class="pmenu-chip mulher-chip" href="#card-mastalgia-e-mastite-nao-lactacional-febrasgo-sbm-adult" onclick="closeAppMenu()">Mastalgia</a>
+<a class="pmenu-chip mulher-chip" href="#card-mastite-nao-lactacional-adult" onclick="closeAppMenu()">Mastite Não Lact.</a>
+<a class="pmenu-chip mulher-chip" href="#card-mastite-lactacional-e-abscesso-mamario-febrasgo-adult" onclick="closeAppMenu()">Mastite Lactac.</a>
+<a class="pmenu-chip mulher-chip" href="#card-incontinencia-urinaria-feminina-esforco-e-urgenc-adult" onclick="closeAppMenu()">Incont. Urinária</a>
+<a class="pmenu-chip mulher-chip" href="#card-cistite-intersticial-bexiga-dolorosa-adult" onclick="closeAppMenu()">Bexiga Dolorosa</a>
+<a class="pmenu-chip mulher-chip" href="#card-osteoporose-tratamento-farmacologico-sbem-febras-adult" onclick="closeAppMenu()">Osteoporose</a>
+<a class="pmenu-chip mulher-chip" href="#card-profilaxia-pos-violencia-sexual-ms-adult" onclick="closeAppMenu()">Violência Sexual</a>
+</div></div>
 </details>
 <details class="pmenu-toggle calc-tgl">
 <summary><span>Calculadoras</span><span class="pmenu-tgl-meta"><span>8</span><span class="pmenu-tgl-chev">▾</span></span></summary>
@@ -9644,7 +9751,6 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </details>
 <div class="pmenu-sec-lbl amb-lbl">3. Ferramentas</div>
 <div class="pmenu-grid">
-<a class="pmenu-item fav-item" href="#sec-favoritos" onclick="closeAppMenu()"><span class="pmenu-badge fav-badge">♥</span><span>Favoritos</span><span class="ps-fav-count-pill" data-fav-count="">0</span></a>
 <a class="pmenu-item amb" href="#capXX" onclick="closeAppMenu()"><span class="pmenu-badge">EX</span>Guia de Exames</a>
 <a class="pmenu-item amb" href="#folhas-alta" onclick="closeAppMenu()"><span class="pmenu-badge">ALTA</span>Orientações Pós-Alta</a>
 <a class="pmenu-item amb" href="#capXXII" onclick="closeAppMenu()"><span class="pmenu-badge">APS</span>Modelos de Atendimento APS</a>
@@ -9666,6 +9772,7 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </div>
 <div class="pmenu-chip-grid" id="phome-recent-grid"></div>
 </div>
+<button class="pmenu-top-cta fav-top-btn" onclick="openFavoritesModal(event)" type="button"><span class="fav-top-left"><span class="fav-top-icon">♥</span><span>Favoritos</span></span><span class="fav-top-count">0</span></button>
 <div class="pmenu-sec-lbl urg-lbl" style="margin-top:2px;">1. Principais ⏰️</div>
 <a class="pmenu-top-cta dx" href="#page=apoio-diagnostico" onclick="openPrescPage('apoio-diagnostico', event)"><span class="pmenu-top-pill">IA</span>PrescIA</a>
 <a class="pmenu-top-cta ecg-cta" href="#ecg-ia-sec" onclick="closeAppMenu()"><span class="pmenu-top-pill">ECG</span>ECG-IA (Foto + Checklist)</a>
@@ -9723,33 +9830,59 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </details>
 <details class="pmenu-toggle gest-tgl">
 <summary><span>Gestantes</span><span class="pmenu-tgl-meta"><span>23</span><span class="pmenu-tgl-chev">▾</span></span></summary>
-<div class="pmenu-tgl-body">
-<div class="pmenu-chip-grid">
-<a class="pmenu-chip gest" href="#card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult" onclick="closeAppMenu()">Pré-Eclâmpsia / Eclâmpsia</a>
-<a class="pmenu-chip gest" href="#card-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult" onclick="closeAppMenu()">Síndrome HELLP</a>
-<a class="pmenu-chip gest" href="#card-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult" onclick="closeAppMenu()">Hemorragia Pós-Parto</a>
-<a class="pmenu-chip gest" href="#card-cesarea-perimortem-reanimacao-adult" onclick="closeAppMenu()">Cesárea Perimortem</a>
-<a class="pmenu-chip gest" href="#card-esteatose-hepatica-aguda-da-gestacao-ehag-adult" onclick="closeAppMenu()">EHAG</a>
-<a class="pmenu-chip gest" href="#card-descolamento-prematuro-de-placenta-dpp-febrasgo-adult" onclick="closeAppMenu()">DPP (Placenta)</a>
-<a class="pmenu-chip gest" href="#card-placenta-previa-febrasgo-adult" onclick="closeAppMenu()">Placenta Prévia</a>
-<a class="pmenu-chip gest" href="#card-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult" onclick="closeAppMenu()">Gravidez Ectópica</a>
-<a class="pmenu-chip gest" href="#card-abortamento-incompleto-retido-e-infectado-febras-adult" onclick="closeAppMenu()">Abortamento</a>
-<a class="pmenu-chip gest" href="#card-doenca-trofoblastica-gestacional-mola-adult" onclick="closeAppMenu()">Mola Hidatiforme</a>
-<a class="pmenu-chip gest" href="#card-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult" onclick="closeAppMenu()">Parto Prematuro (TPP)</a>
-<a class="pmenu-chip gest" href="#card-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult" onclick="closeAppMenu()">RPMO</a>
-<a class="pmenu-chip gest" href="#card-corioamnionite-infeccao-intra-amniotica-febrasgo-adult" onclick="closeAppMenu()">Corioamnionite</a>
-<a class="pmenu-chip gest" href="#card-hiperemese-gravidica-febrasgo-acog-adult" onclick="closeAppMenu()">Hiperêmese Gravídica</a>
-<a class="pmenu-chip gest" href="#card-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult" onclick="closeAppMenu()">ITU na Gestação</a>
-<a class="pmenu-chip gest" href="#card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult" onclick="closeAppMenu()">Diabetes Gest. (DMG)</a>
-<a class="pmenu-chip gest" href="#card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult" onclick="closeAppMenu()">Colestase Gest.</a>
-<a class="pmenu-chip gest" href="#card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult" onclick="closeAppMenu()">Toxoplasmose Gest.</a>
-<a class="pmenu-chip gest" href="#card-isoimunizacao-rh-profilaxia-com-imunoglobulina-a-adult" onclick="closeAppMenu()">Isoimunização Rh</a>
-<a class="pmenu-chip gest" href="#card-endometrite-puerperal-febrasgo-adult" onclick="closeAppMenu()">Endometrite Puerp.</a>
-<a class="pmenu-chip gest" href="#card-mastite-lactacional-e-abscesso-mamario-febrasgo-adult" onclick="closeAppMenu()">Mastite Lactacional</a>
-<a class="pmenu-chip gest" href="#card-depressao-pos-parto-manejo-clinico-e-lactacao-se-adult" onclick="closeAppMenu()">Depressão Pós-Parto</a>
-<a class="pmenu-chip gest" href="#card-psicose-puerperal-emergencia-psiquiatrica-perina-adult" onclick="closeAppMenu()">Psicose Puerperal</a>
-</div>
-</div>
+<div class="pmenu-tgl-body"><div class="pmenu-chip-grid">
+<a class="pmenu-chip gest-chip" href="#card-pre-eclampsia-e-eclampsia-febrasgo-rbehg-2026-adult" onclick="closeAppMenu()">Pré-Eclâmpsia</a>
+<a class="pmenu-chip gest-chip" href="#card-sindrome-hellp-emergencia-obstetrica-febrasgo-rb-adult" onclick="closeAppMenu()">Síndrome HELLP</a>
+<a class="pmenu-chip gest-chip" href="#card-hemorragia-pos-parto-hpp-codigo-vermelho-obstetr-adult" onclick="closeAppMenu()">HPP (Cód. Verm.)</a>
+<a class="pmenu-chip gest-chip" href="#card-trabalho-de-parto-prematuro-tpp-tocolise-e-corti-adult" onclick="closeAppMenu()">Parto Prematuro</a>
+<a class="pmenu-chip gest-chip" href="#card-rotura-prematura-de-membranas-ovulares-rpmo-febr-adult" onclick="closeAppMenu()">RPMO</a>
+<a class="pmenu-chip gest-chip" href="#card-descolamento-prematuro-de-placenta-dpp-febrasgo-adult" onclick="closeAppMenu()">DPP</a>
+<a class="pmenu-chip gest-chip" href="#card-placenta-previa-febrasgo-adult" onclick="closeAppMenu()">Placenta Prévia</a>
+<a class="pmenu-chip gest-chip" href="#card-abortamento-incompleto-retido-e-infectado-febras-adult" onclick="closeAppMenu()">Abortamento</a>
+<a class="pmenu-chip gest-chip" href="#card-gravidez-ectopica-metotrexato-cirurgia-febrasgo-adult" onclick="closeAppMenu()">Gravidez Ectópica</a>
+<a class="pmenu-chip gest-chip" href="#card-doenca-trofoblastica-gestacional-mola-adult" onclick="closeAppMenu()">Mola / DTG</a>
+<a class="pmenu-chip gest-chip" href="#card-hiperemese-gravidica-febrasgo-acog-adult" onclick="closeAppMenu()">Hiperêmese</a>
+<a class="pmenu-chip gest-chip" href="#card-diabetes-mellitus-gestacional-dmg-febrasgo-sbd-2-adult" onclick="closeAppMenu()">DMG</a>
+<a class="pmenu-chip gest-chip" href="#card-colestase-intra-hepatica-da-gestacao-cihg-febras-adult" onclick="closeAppMenu()">Colestase (CIHG)</a>
+<a class="pmenu-chip gest-chip" href="#card-esteatose-hepatica-aguda-da-gestacao-ehag-adult" onclick="closeAppMenu()">Esteatose (EHAG)</a>
+<a class="pmenu-chip gest-chip" href="#card-endometrite-puerperal-febrasgo-adult" onclick="closeAppMenu()">Endometrite</a>
+<a class="pmenu-chip gest-chip" href="#card-bacteriuria-assintomatica-e-itu-na-gestacao-febr-adult" onclick="closeAppMenu()">ITU na Gestação</a>
+<a class="pmenu-chip gest-chip" href="#card-cistite-itu-baixa-adulto-e-gestante-adult" onclick="closeAppMenu()">Cistite Gest.</a>
+<a class="pmenu-chip gest-chip" href="#card-toxoplasmose-gestacional-pcdt-ms-febrasgo-adult" onclick="closeAppMenu()">Toxoplasmose</a>
+<a class="pmenu-chip gest-chip" href="#card-hipotireoidismo-adulto-idoso-e-gestacao-sbem-202-adult" onclick="closeAppMenu()">Hipotireoidismo</a>
+<a class="pmenu-chip gest-chip" href="#card-hipertireoidismo-graves-e-gestacao-sbem-adult" onclick="closeAppMenu()">Hipertireoidismo</a>
+<a class="pmenu-chip gest-chip" href="#card-hepatite-viral-aguda-e-manejo-clinico-e-cuidados-adult" onclick="closeAppMenu()">Hepatite E Gest.</a>
+<a class="pmenu-chip gest-chip" href="#card-psicose-puerperal-emergencia-psiquiatrica-perina-adult" onclick="closeAppMenu()">Psicose Puerperal</a>
+<a class="pmenu-chip gest-chip" href="#card-cesarea-perimortem-reanimacao-adult" onclick="closeAppMenu()">Cesárea Perimort.</a>
+</div></div>
+</details><details class="pmenu-toggle mulher-tgl">
+<summary><span>Saúde da Mulher</span><span class="pmenu-tgl-meta"><span>24</span><span class="pmenu-tgl-chev">▾</span></span></summary>
+<div class="pmenu-tgl-body"><div class="pmenu-chip-grid">
+<a class="pmenu-chip mulher-chip" href="#card-contracepcao-triagem-rapida-e-prescricao-febrasg-adult" onclick="closeAppMenu()">Contracepção</a>
+<a class="pmenu-chip mulher-chip" href="#card-anticoncepcao-de-emergencia-febrasgo-no-82-2025--adult" onclick="closeAppMenu()">Anticoncep. Emerg.</a>
+<a class="pmenu-chip mulher-chip" href="#card-sangramento-uterino-anormal-sua-adult" onclick="closeAppMenu()">SUA</a>
+<a class="pmenu-chip mulher-chip" href="#card-dismenorreia-primaria-febrasgo-adult" onclick="closeAppMenu()">Dismenorreia</a>
+<a class="pmenu-chip mulher-chip" href="#card-endometriose-febrasgo-adult" onclick="closeAppMenu()">Endometriose</a>
+<a class="pmenu-chip mulher-chip" href="#card-somp-sindrome-ovariana-metabolica-poliendocrina--adult" onclick="closeAppMenu()">SOMP / SOP</a>
+<a class="pmenu-chip mulher-chip" href="#card-leiomioma-uterino-sintomatico-pcdt-ms-2026-adult" onclick="closeAppMenu()">Leiomioma</a>
+<a class="pmenu-chip mulher-chip" href="#card-climaterio-e-terapia-hormonal-da-menopausa-thm-f-adult" onclick="closeAppMenu()">Climatério / THM</a>
+<a class="pmenu-chip mulher-chip" href="#card-tdpm-sindrome-pre-menstrual-adult" onclick="closeAppMenu()">TDPM / SPM</a>
+<a class="pmenu-chip mulher-chip" href="#card-vaginose-bacteriana-pcdt-ist-ms-adult" onclick="closeAppMenu()">Vaginose Bact.</a>
+<a class="pmenu-chip mulher-chip" href="#card-candidiase-vulvovaginal-pcdt-ist-ms-adult" onclick="closeAppMenu()">Candidíase VV</a>
+<a class="pmenu-chip mulher-chip" href="#card-tricomoniase-pcdt-ist-ms-adult" onclick="closeAppMenu()">Tricomoníase</a>
+<a class="pmenu-chip mulher-chip" href="#card-cervicite-aguda-pcdt-ist-ms-adult" onclick="closeAppMenu()">Cervicite</a>
+<a class="pmenu-chip mulher-chip" href="#card-doenca-inflamatoria-pelvica-dip-pcdt-ist-ms-adult" onclick="closeAppMenu()">DIP</a>
+<a class="pmenu-chip mulher-chip" href="#card-herpes-genital-pcdt-ist-ms-adult" onclick="closeAppMenu()">Herpes Genital</a>
+<a class="pmenu-chip mulher-chip" href="#card-cancro-mole-pcdt-ist-ms-adult" onclick="closeAppMenu()">Cancro Mole</a>
+<a class="pmenu-chip mulher-chip" href="#card-condiloma-acuminado-anal-e-perianal-hpv-anorreta-adult" onclick="closeAppMenu()">HPV / Condiloma</a>
+<a class="pmenu-chip mulher-chip" href="#card-mastalgia-e-mastite-nao-lactacional-febrasgo-sbm-adult" onclick="closeAppMenu()">Mastalgia</a>
+<a class="pmenu-chip mulher-chip" href="#card-mastite-nao-lactacional-adult" onclick="closeAppMenu()">Mastite Não Lact.</a>
+<a class="pmenu-chip mulher-chip" href="#card-mastite-lactacional-e-abscesso-mamario-febrasgo-adult" onclick="closeAppMenu()">Mastite Lactac.</a>
+<a class="pmenu-chip mulher-chip" href="#card-incontinencia-urinaria-feminina-esforco-e-urgenc-adult" onclick="closeAppMenu()">Incont. Urinária</a>
+<a class="pmenu-chip mulher-chip" href="#card-cistite-intersticial-bexiga-dolorosa-adult" onclick="closeAppMenu()">Bexiga Dolorosa</a>
+<a class="pmenu-chip mulher-chip" href="#card-osteoporose-tratamento-farmacologico-sbem-febras-adult" onclick="closeAppMenu()">Osteoporose</a>
+<a class="pmenu-chip mulher-chip" href="#card-profilaxia-pos-violencia-sexual-ms-adult" onclick="closeAppMenu()">Violência Sexual</a>
+</div></div>
 </details>
 <details class="pmenu-toggle calc-tgl">
 <summary><span>Calculadoras</span><span class="pmenu-tgl-meta"><span>8</span><span class="pmenu-tgl-chev">▾</span></span></summary>
@@ -9768,7 +9901,6 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 </details>
 <div class="pmenu-sec-lbl amb-lbl">3. Ferramentas</div>
 <div class="pmenu-grid">
-<a class="pmenu-item fav-item" href="#sec-favoritos" onclick="closeAppMenu()"><span class="pmenu-badge fav-badge">♥</span><span>Favoritos</span><span class="ps-fav-count-pill" data-fav-count="">0</span></a>
 <a class="pmenu-item amb" href="#capXX" onclick="closeAppMenu()"><span class="pmenu-badge">EX</span>Guia de Exames</a>
 <a class="pmenu-item amb" href="#folhas-alta" onclick="closeAppMenu()"><span class="pmenu-badge">ALTA</span>Orientações Pós-Alta</a>
 <a class="pmenu-item amb" href="#capXXII" onclick="closeAppMenu()"><span class="pmenu-badge">APS</span>Modelos de Atendimento APS</a>
@@ -27352,24 +27484,7 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 <div class="rx-body"><div class="via-heading">USO VO (PROFILAXIA)</div><div class="rx-item"><div class="rx-line"><span class="rx-drug">1) CEFALEXINA 250 MG/5 ML (&lt; 2 MESES)</span><span class="rx-dots"></span><span class="rx-qty">CONFORME PESO</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Administrar 10 mg/kg/dose VO 1x/dia à noite em lactentes &lt; 2 meses (enquanto aguarda UCM ou com RVU grau III–V).</li></ul></div></div><div class="rx-item"><div class="rx-line"><span class="rx-drug">2) NITROFURANTOÍNA OU SMX-TMP (&gt; 2 MESES)</span><span class="rx-dots"></span><span class="rx-qty">CONFORME PESO</span></div><div class="rx-poso"><ul class="rx-poso-list"><li>Nitrofurantoína 1–2 mg/kg/dia VO 1x/noite OU SMX-TMP 2 mg/kg/dia (TMP) VO 1x/noite nos graus III–V ou ITU febril recorrente.</li></ul></div></div></div>
 <details class="rx-conduct rx-toggle-box rx-toggle-conduct"><summary class="rx-toggle-summary rx-conduct-lbl"><span class="rx-toggle-title">Conduta</span><span aria-hidden="true" class="rx-toggle-caret">▾</span></summary><div class="rx-toggle-content"><ul class="rx-conduct-list"><li><strong>Medida mais eficaz em crianças continentes:</strong> tratar agressivamente constipação intestinal e disfunção miccional (BBD — micção programada, hidratação, PEG 3350 se constipação).</li><li><strong>RVU graus I–II isolados:</strong> alta taxa de resolução espontânea; profilaxia antibiótica contínua geralmente NÃO é necessária se sem ITU recorrente (AAP/EAU/SBP).</li><li>Encaminhar à Nefropediatria / Uropediatria; solicitar cintilografia DMSA após 4–6 meses da ITU febril para avaliar cicatriz renal e monitorar PA/crescimento.</li></ul></div></details>
 <div class="val-strip">Evidência: EAU/ESPU Pediatric Urology Guideline • AAP • SBP • Mapas Pediatria 2026.</div>
-</div><section aria-label="Favoritos do PrescSOS" class="no-print" id="sec-favoritos">
-<div class="ps-fav-hdr">
-<h2><span>♥</span><span>Favoritos</span><span class="ps-fav-count-pill" id="ps-fav-page-count">0</span></h2>
-<button class="ps-fav-clr-btn" id="ps-fav-clear-btn" onclick="psClearAllFavorites()" style="display:none;" type="button">Limpar todos</button>
-</div>
-<input aria-label="Filtrar favoritos" class="ps-fav-search" id="ps-fav-search" oninput="psRenderFavoritesPage()" placeholder="Filtrar seus favoritos..." type="search"/>
-<div class="ps-fav-cats" id="ps-fav-cats">
-<button class="ps-fav-cat-btn active" data-cat="all" onclick="psSetFavCat('all', this)" type="button">Todos</button>
-<button class="ps-fav-cat-btn" data-cat="rx" onclick="psSetFavCat('rx', this)" type="button">Prescrições</button>
-<button class="ps-fav-cat-btn" data-cat="gest" onclick="psSetFavCat('gest', this)" type="button">Gestantes</button>
-<button class="ps-fav-cat-btn" data-cat="ex" onclick="psSetFavCat('ex', this)" type="button">Exames</button>
-<button class="ps-fav-cat-btn" data-cat="alta" onclick="psSetFavCat('alta', this)" type="button">Pós-Alta</button>
-<button class="ps-fav-cat-btn" data-cat="calc" onclick="psSetFavCat('calc', this)" type="button">Calculadoras</button>
-<button class="ps-fav-cat-btn" data-cat="page" onclick="psSetFavCat('page', this)" type="button">Páginas</button>
-</div>
-<div class="ps-fav-list" id="ps-fav-list"></div>
-</section>
-</main>
+</div></main>
 <script>
 function _doCopy(text, btn) {
   const orig = btn.textContent;
@@ -35273,7 +35388,6 @@ document.addEventListener("keydown", function(e) {
     "carteira-vacinal": "💉 Carteira Vacinal",
     "ecg-ia-sec": "⚡ ECG-IA",
     "sec-carteira-vacinacao-fluxo": "💉 Carteira de Vacinação",
-    "sec-favoritos": "♥ Favoritos",
     "ps-wrap-apoio": "🩺 PrescIA",
     "hma-triagem-sec": "🩺 PrescIA",
     "ps-wrap-pcr": "⚡ PCR (AHA)",
@@ -35836,7 +35950,7 @@ document.addEventListener("keydown", function(e) {
     ) {
       return [secParent];
     }
-    if (target.tagName === "SECTION" && (target.id === "sec-calculadoras" || target.id === "sec-docs-aps" || target.id === "sec-carteira-vacinal" || target.id === "ecg-ia-sec" || target.id === "sec-carteira-vacinacao-fluxo" || target.id === "sec-favoritos")) {
+    if (target.tagName === "SECTION" && (target.id === "sec-calculadoras" || target.id === "sec-docs-aps" || target.id === "sec-carteira-vacinal" || target.id === "ecg-ia-sec" || target.id === "sec-carteira-vacinacao-fluxo")) {
       return [target];
     }
     let startEl = target;
@@ -36027,9 +36141,6 @@ document.addEventListener("keydown", function(e) {
     if (typeof window.psSyncFavoriteUI === "function") {
       window.psSyncFavoriteUI(targetId, bodyEl);
     }
-    if (targetId === "sec-favoritos" && typeof window.psRenderFavoritesPage === "function") {
-      window.psRenderFavoritesPage();
-    }
     return true;
   };
 
@@ -36067,6 +36178,14 @@ document.addEventListener("keydown", function(e) {
     const now = Date.now();
     if (!fromPopstate && now - _psLastBackTs < 240) return false;
     _psLastBackTs = now;
+
+    // 0. Fechar modal de Favoritos se aberto
+    const favModal = document.getElementById("prescsos-fav-modal");
+    if (favModal && favModal.classList.contains("open")) {
+      if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal();
+      else favModal.classList.remove("open");
+      return true;
+    }
 
     // 1. Fechar modal de imagem da Carteira de Vacinação se aberto
     const vaxImg = document.getElementById("ps-vax-img-modal");
@@ -36147,6 +36266,8 @@ document.addEventListener("keydown", function(e) {
     function hasBackTarget() {
       const modal = document.getElementById("ps-subpage-modal");
       if (modal && modal.style.display !== "none") return true;
+      const favM = document.getElementById("prescsos-fav-modal");
+      if (favM && favM.classList.contains("open")) return true;
       const vaxImg = document.getElementById("ps-vax-img-modal");
       if (vaxImg && vaxImg.classList.contains("open")) return true;
       const dilModal = document.getElementById("ps-wcalc-dil-modal");
@@ -36479,7 +36600,7 @@ document.addEventListener("keydown", function(e) {
   }
 
 
-  // --- 6. Sistema de Favoritos (localStorage offline-first, qualquer página/prescrição/exame) ---
+  // --- 6. Sistema Unificado de Favoritos v193 (.fav-top-btn + #prescsos-fav-modal + .rx-fav-btn + #ps-modal-fav-btn) ---
   const FAV_STORAGE_KEY = "prescsos_favorites_v1";
   let _favActiveCat = "all";
   let _favToastTimer = null;
@@ -36488,7 +36609,18 @@ document.addEventListener("keydown", function(e) {
     try {
       const raw = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
       if (!Array.isArray(raw)) return [];
-      return raw.filter(x => x && typeof x.id === "string" && x.id.trim());
+      const out = [];
+      const seen = new Set();
+      raw.forEach(item => {
+        if (typeof item === "string" && item.trim() && !seen.has(item.trim())) {
+          seen.add(item.trim());
+          out.push(_inferFavMeta(item.trim()));
+        } else if (item && typeof item.id === "string" && item.id.trim() && !seen.has(item.id.trim())) {
+          seen.add(item.id.trim());
+          out.push(item);
+        }
+      });
+      return out;
     } catch (e) {
       return [];
     }
@@ -36526,6 +36658,9 @@ document.addEventListener("keydown", function(e) {
       if (node && (node.classList.contains("rx-card-gest") || node.querySelector(".b-gest"))) {
         cat = "gest";
         catLabel = "Gestantes";
+      } else if (document.querySelector('.mulher-tgl a[href="#' + CSS.escape(id) + '"]')) {
+        cat = "mulher";
+        catLabel = "Saúde da Mulher";
       } else if (id.endsWith("-ped") || (node && node.classList.contains("rx-card-ped"))) {
         cat = "ped";
         catLabel = "Pediatria";
@@ -36566,10 +36701,19 @@ document.addEventListener("keydown", function(e) {
   }
 
   function _syncFavBadges() {
-    const count = _readFavs().length;
-    document.querySelectorAll("[data-fav-count], #ps-fav-page-count").forEach(el => {
+    const favs = _readFavs();
+    const favSet = new Set(favs.map(x => x.id));
+    const count = favs.length;
+    document.querySelectorAll(".fav-top-count, [data-fav-count]").forEach(el => {
       el.textContent = String(count);
-      el.classList.toggle("has-items", count > 0);
+    });
+    document.querySelectorAll(".rx-fav-btn[data-fav-id], .ps-item-fav-btn[data-fav-id]").forEach(btn => {
+      const cid = btn.getAttribute("data-fav-id");
+      const active = favSet.has(cid);
+      btn.classList.toggle("is-fav", active);
+      btn.textContent = active ? "♥" : "♡";
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.title = active ? "Remover dos Favoritos" : "Adicionar aos Favoritos";
     });
     const clrBtn = document.getElementById("ps-fav-clear-btn");
     if (clrBtn) clrBtn.style.display = count > 0 ? "inline-flex" : "none";
@@ -36578,7 +36722,7 @@ document.addEventListener("keydown", function(e) {
   function _syncModalHeartButton(targetId) {
     const btn = document.getElementById("ps-modal-fav-btn");
     if (!btn) return;
-    if (!targetId || targetId === "sec-favoritos") {
+    if (!targetId) {
       btn.classList.add("is-hidden");
       return;
     }
@@ -36591,14 +36735,27 @@ document.addEventListener("keydown", function(e) {
     btn.title = active ? "Remover dos Favoritos" : "Salvar em Favoritos";
   }
 
+  function _injectCardFavButtons() {
+    document.querySelectorAll(".rx-card[id]").forEach(card => {
+      const cid = card.id;
+      const actions = card.querySelector(".rx-card-header > div:last-child");
+      if (!actions || actions.querySelector(".rx-fav-btn")) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rx-fav-btn no-print";
+      btn.setAttribute("data-fav-id", cid);
+      btn.setAttribute("aria-label", "Adicionar aos Favoritos");
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = "♡";
+      btn.addEventListener("click", function(e) { window.toggleFavoriteCard(cid, e); });
+      actions.appendChild(btn);
+    });
+    _syncFavBadges();
+  }
+
   function _hydrateInlineFavButtons(root) {
     if (!root) return;
-    const selectors = [
-      ".ex-card[id]",
-      ".alta-card[id]",
-      ".calc-card[id]",
-      ".aps-card[id]"
-    ];
+    const selectors = [".ex-card[id]", ".alta-card[id]", ".calc-card[id]", ".aps-card[id]"];
     root.querySelectorAll(selectors.join(",")).forEach(card => {
       const cid = card.id;
       if (!cid) return;
@@ -36626,6 +36783,120 @@ document.addEventListener("keydown", function(e) {
     });
   }
 
+  function _ensureFavModal() {
+    let modal = document.getElementById("prescsos-fav-modal");
+    if (modal) return modal;
+    modal = document.createElement("div");
+    modal.id = "prescsos-fav-modal";
+    modal.className = "no-print";
+    modal.innerHTML =
+      '<div class="ps-fav-dialog" role="dialog" aria-modal="true" aria-label="Favoritos">' +
+        '<div class="ps-fav-hdr">' +
+          '<h3><span>♥</span><span>Favoritos</span></h3>' +
+          '<div class="ps-fav-hdr-actions">' +
+            '<button type="button" class="ps-fav-clr-btn" id="ps-fav-clear-btn" onclick="psClearAllFavorites()" style="display:none;">Limpar</button>' +
+            '<button type="button" class="ps-fav-close" aria-label="Fechar Favoritos" onclick="closeFavoritesModal()">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ps-fav-toolbar">' +
+          '<input type="search" class="ps-fav-search" id="ps-fav-search" placeholder="Filtrar favoritos..." oninput="psRenderFavoritesModal()" aria-label="Filtrar favoritos"/>' +
+          '<div class="ps-fav-cats" id="ps-fav-cats">' +
+            '<button type="button" class="ps-fav-cat-btn active" data-cat="all" onclick="psSetFavCat(\'all\')">Todos</button>' +
+            '<button type="button" class="ps-fav-cat-btn" data-cat="rx" onclick="psSetFavCat(\'rx\')">Prescrições</button>' +
+            '<button type="button" class="ps-fav-cat-btn" data-cat="gest" onclick="psSetFavCat(\'gest\')">Gestantes</button>' +
+            '<button type="button" class="ps-fav-cat-btn" data-cat="mulher" onclick="psSetFavCat(\'mulher\')">Mulher</button>' +
+            '<button type="button" class="ps-fav-cat-btn" data-cat="ex" onclick="psSetFavCat(\'ex\')">Exames</button>' +
+            '<button type="button" class="ps-fav-cat-btn" data-cat="alta" onclick="psSetFavCat(\'alta\')">Pós-Alta</button>' +
+            '<button type="button" class="ps-fav-cat-btn" data-cat="calc" onclick="psSetFavCat(\'calc\')">Calc</button>' +
+            '<button type="button" class="ps-fav-cat-btn" data-cat="page" onclick="psSetFavCat(\'page\')">Páginas</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ps-fav-body" id="ps-fav-list-body"></div>' +
+      '</div>';
+    modal.addEventListener("click", function(e) {
+      if (e.target === modal) window.closeFavoritesModal();
+    });
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  window.psRenderFavoritesModal = function() {
+    _syncFavBadges();
+    const body = document.getElementById("ps-fav-list-body");
+    if (!body) return;
+    const qInput = document.getElementById("ps-fav-search");
+    const q = (qInput ? qInput.value : "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const all = _readFavs();
+    const filtered = all.filter(item => {
+      if (_favActiveCat !== "all") {
+        if (_favActiveCat === "rx") {
+          if (item.cat !== "rx" && item.cat !== "ped" && item.cat !== "gest" && item.cat !== "mulher") return false;
+        } else if (item.cat !== _favActiveCat) {
+          return false;
+        }
+      }
+      if (q) {
+        const hay = (item.title + " " + (item.catLabel || "")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      body.innerHTML = all.length === 0
+        ? '<div class="ps-fav-empty">Nenhum favorito salvo ainda.<br/>Toque no coração <strong>♡</strong> no topo de qualquer prescrição, guia de exame, calculadora ou página para salvar aqui.</div>'
+        : '<div class="ps-fav-empty">Nenhum favorito encontrado neste filtro.</div>';
+      return;
+    }
+
+    body.innerHTML = "";
+    filtered.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "ps-fav-row";
+      row.setAttribute("data-fav-row", item.id);
+
+      const a = document.createElement("a");
+      a.className = "ps-fav-link";
+      a.href = "#" + item.id;
+      const tSpan = document.createElement("span");
+      tSpan.textContent = item.title;
+      const tag = document.createElement("span");
+      tag.className = "ps-fav-tag cat-" + (item.cat || "page");
+      tag.textContent = item.catLabel || "Página";
+      a.appendChild(tSpan);
+      a.appendChild(tag);
+      a.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.closeFavoritesModal();
+        if (typeof window.closeAppMenu === "function") window.closeAppMenu();
+        window.openInSubpageModal(item.id, false);
+      });
+
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "ps-fav-rm";
+      rm.textContent = "Remover";
+      rm.addEventListener("click", function() { window.psToggleFavoriteById(item.id); });
+
+      row.appendChild(a);
+      row.appendChild(rm);
+      body.appendChild(row);
+    });
+  };
+  window.psRenderFavoritesPage = window.psRenderFavoritesModal;
+
+  window.openFavoritesModal = function(evt) {
+    if (evt) { evt.preventDefault(); evt.stopPropagation(); }
+    const modal = _ensureFavModal();
+    window.psRenderFavoritesModal();
+    modal.classList.add("open");
+  };
+
+  window.closeFavoritesModal = function() {
+    const modal = document.getElementById("prescsos-fav-modal");
+    if (modal) modal.classList.remove("open");
+  };
+
   window.psSyncFavoriteUI = function(targetId, container) {
     _syncFavBadges();
     _syncModalHeartButton(targetId !== undefined ? targetId : _ovCurrentId);
@@ -36633,7 +36904,7 @@ document.addEventListener("keydown", function(e) {
   };
 
   window.psToggleFavoriteById = function(targetId, el) {
-    if (!targetId || targetId === "sec-favoritos") return false;
+    if (!targetId) return false;
     const list = _readFavs();
     const idx = list.findIndex(x => x.id === targetId);
     let added = false;
@@ -36651,76 +36922,39 @@ document.addEventListener("keydown", function(e) {
     _syncModalHeartButton(_ovCurrentId);
     const bodyEl = document.getElementById("ps-modal-body");
     if (bodyEl) _hydrateInlineFavButtons(bodyEl);
-    if (_ovCurrentId === "sec-favoritos") window.psRenderFavoritesPage();
+    const favModal = document.getElementById("prescsos-fav-modal");
+    if (favModal && favModal.classList.contains("open")) window.psRenderFavoritesModal();
     _showFavToast(added ? "Salvo em Favoritos ♥" : "Removido dos Favoritos");
     return added;
   };
 
+  window.toggleFavoriteCard = function(cardId, evt) {
+    if (evt) { evt.preventDefault(); evt.stopPropagation(); }
+    if (!cardId) return false;
+    return window.psToggleFavoriteById(cardId, document.getElementById(cardId));
+  };
+
   window.psToggleCurrentFavorite = function() {
-    if (!_ovCurrentId || _ovCurrentId === "sec-favoritos") return false;
+    if (!_ovCurrentId) return false;
     const bodyEl = document.getElementById("ps-modal-body");
     const targetEl = (bodyEl && bodyEl.querySelector("#" + CSS.escape(_ovCurrentId))) || document.getElementById(_ovCurrentId);
     return window.psToggleFavoriteById(_ovCurrentId, targetEl);
   };
 
-  window.psSetFavCat = function(cat, btn) {
+  window.psSetFavCat = function(cat) {
     _favActiveCat = cat || "all";
     document.querySelectorAll("#ps-fav-cats .ps-fav-cat-btn").forEach(b => {
       b.classList.toggle("active", b.getAttribute("data-cat") === _favActiveCat);
     });
-    window.psRenderFavoritesPage();
+    window.psRenderFavoritesModal();
   };
 
   window.psClearAllFavorites = function() {
     _writeFavs([]);
     _syncFavBadges();
     _syncModalHeartButton(_ovCurrentId);
-    window.psRenderFavoritesPage();
+    window.psRenderFavoritesModal();
     _showFavToast("Favoritos limpos");
-  };
-
-  window.psRenderFavoritesPage = function() {
-    _syncFavBadges();
-    const listEl = document.getElementById("ps-fav-list");
-    if (!listEl) return;
-    const qInput = document.getElementById("ps-fav-search");
-    const q = (qInput ? qInput.value : "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-    const all = _readFavs();
-    const filtered = all.filter(item => {
-      if (_favActiveCat !== "all") {
-        if (_favActiveCat === "rx") {
-          if (item.cat !== "rx" && item.cat !== "ped" && item.cat !== "gest") return false;
-        } else if (item.cat !== _favActiveCat) {
-          return false;
-        }
-      }
-      if (q) {
-        const hay = (item.title + " " + (item.catLabel || "")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = all.length === 0
-        ? '<div class="ps-fav-empty">Nenhum favorito salvo ainda.<br/>Toque no botão de coração <strong>♡</strong> no topo de qualquer prescrição, guia de exame, calculadora ou página do PrescSOS para salvá-la aqui.</div>'
-        : '<div class="ps-fav-empty">Nenhum favorito encontrado neste filtro.</div>';
-      return;
-    }
-
-    const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    listEl.innerHTML = filtered.map(item => {
-      const catCls = "cat-" + (item.cat || "page");
-      return (
-        '<div class="ps-fav-row" data-fav-row="' + esc(item.id) + '">' +
-          '<button class="ps-fav-open" type="button" onclick="openInSubpageModal(\'' + esc(item.id) + '\', true)">' +
-            '<span class="ps-fav-row-title">' + esc(item.title) + '</span>' +
-            '<span class="ps-fav-row-meta"><span class="ps-fav-tag ' + catCls + '">' + esc(item.catLabel || "Página") + '</span></span>' +
-          '</button>' +
-          '<button class="ps-fav-rm-btn" type="button" aria-label="Remover dos Favoritos" title="Remover dos Favoritos" onclick="psToggleFavoriteById(\'' + esc(item.id) + '\')">♥</button>' +
-        '</div>'
-      );
-    }).join("");
   };
 
   function init() {
@@ -36728,6 +36962,7 @@ document.addEventListener("keydown", function(e) {
     buildHomeFromMenu();
     wireSmartSearchAndTabbar();
     updateCompactHeaderButtons();
+    _injectCardFavButtons();
     _syncFavBadges();
   }
 

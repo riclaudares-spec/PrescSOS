@@ -32942,12 +32942,12 @@ document.addEventListener("keydown", function(e) {
       const rawTitle = (tEl ? tEl.textContent : "").replace(/\s+/g, " ").trim();
       if (!rawTitle) return;
 
-      const cidEl = card.querySelector(".cid-badge");
+      const cidEl = card.querySelector(".rx-card-cid, .cid-badge");
       const cid = cidEl ? cidEl.textContent.replace(/\s+/g, " ").trim() : "";
 
       const isPed = card.classList.contains("rx-card-ped") || /-ped$/.test(id);
       const isAdult = card.classList.contains("rx-card-adult") || /-adult$/.test(id);
-      const isEmerg = !!card.querySelector(".emerg-badge") || /emerg[eê]ncia/i.test(card.querySelector(".rx-hdr")?.textContent || "");
+      const isEmerg = !!card.querySelector(".b-emerg, .emerg-badge") || /emerg[eê]ncia/i.test(card.querySelector(".rx-card-header, .rx-hdr")?.textContent || "");
 
       // Exames diretamente ligados ao card via a.exames-btn
       const cardExIds = [];
@@ -33138,8 +33138,10 @@ document.addEventListener("keydown", function(e) {
       let usedFuzzy = false;
       let condSuggestedWord = null;
 
-      // Match direto por CID (ex: "J18", "I95.1", "R55")
-      if (cond.normCid && compactQ.length >= 3 && cond.normCid.startsWith(compactQ)) {
+      // Match direto por CID (ex: "J18", "I95.1", "I46.9", "R55")
+      const _cidClean = (cond.normCid || "").replace(/[^a-z0-9]/g, "");
+      const _qCidClean = compactQ.replace(/[^a-z0-9]/g, "");
+      if (_cidClean && _qCidClean.length >= 3 && (_cidClean.startsWith(_qCidClean) || _cidClean.includes(_qCidClean))) {
         totalScore += 120;
         matchedWords = effectiveWords.length;
         matchReason = "CID " + cond.cid;

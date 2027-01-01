@@ -1,7 +1,7 @@
-/* PrescSOS Service Worker v192 — Offline-First com Auto-Update
- * Invalida caches anteriores (v135/v136/v151/...) e notifica clientes ativos.
+/* PrescSOS Service Worker v208 — Offline-First com Auto-Update
+ * Invalida caches anteriores (v135/v151/v192/v193/...) e notifica clientes ativos.
  */
-const CACHE_NAME = 'pressos-v193';
+const CACHE_NAME = 'pressos-v208';
 const ASSETS = [
   './',
   './index.html',

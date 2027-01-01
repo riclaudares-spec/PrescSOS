@@ -209,7 +209,7 @@ async function run() {
         };
       }, REQUIRED_NEW_CARD_IDS);
 
-      assertCheck(`A-${vp.name}`, 'Total .rx-card === 675', domA.cardCount === 675, `found=${domA.cardCount}`);
+      assertCheck(`A-${vp.name}`, 'Total .rx-card === 692', domA.cardCount === 692, `found=${domA.cardCount}`);
       assertCheck(`A-${vp.name}`, '0 cards sem id', domA.noId === 0, `noId=${domA.noId}`);
       assertCheck(`A-${vp.name}`, '0 id duplicado em .rx-card', domA.dupCardIds.length === 0, domA.dupCardIds.join(', '));
       assertCheck(`A-${vp.name}`, '0 id duplicado no DOM inteiro', domA.dupDomIds.length === 0, domA.dupDomIds.slice(0, 8).join(', '));
@@ -456,7 +456,7 @@ async function run() {
           ['Adulto', 20],
           ['Pediatria', 14],
           ['Gestantes', 23],
-          ['Saúde da Mulher', 24],
+          ['Saúde da Mulher', 25],
           ['Calculadoras', 8],
         ];
         const p2OrderOk = p2Order.length === 5 && expectedOrder.every(([l, c], i) =>
@@ -514,21 +514,21 @@ async function run() {
       assertCheck(`B-${vp.name}`, '0 .rx-route no DOM', layoutB.rxRoute === 0, `found=${layoutB.rxRoute}`);
       assertCheck(`B-${vp.name}`, '0 .rx-ref no DOM', layoutB.rxRef === 0, `found=${layoutB.rxRef}`);
       assertCheck(`B-${vp.name}`, '0 style= inline dentro de .rx-card', layoutB.inlineStyleCount === 0, `found=${layoutB.inlineStyleCount}`);
-      assertCheck(`B-${vp.name}`, 'Total toggles padrão === 2.010', layoutB.stdToggleCount === 2010, `found=${layoutB.stdToggleCount}`);
-      assertCheck(`B-${vp.name}`, '100% dos 2.010 toggles fechados no load', layoutB.openOnLoad === 0, `open=${layoutB.openOnLoad}`);
-      assertCheck(`B-${vp.name}`, 'Altura de todos os 2.010 toggles entre 46px–50px', layoutB.badHeightCount === 0, layoutB.badHeightSample.join(' | '));
+      assertCheck(`B-${vp.name}`, 'Total toggles padrão === 2.061', layoutB.stdToggleCount === 2061, `found=${layoutB.stdToggleCount}`);
+      assertCheck(`B-${vp.name}`, '100% dos 2.061 toggles fechados no load', layoutB.openOnLoad === 0, `open=${layoutB.openOnLoad}`);
+      assertCheck(`B-${vp.name}`, 'Altura de todos os 2.061 toggles entre 46px–50px', layoutB.badHeightCount === 0, layoutB.badHeightSample.join(' | '));
       assertCheck(`B-${vp.name}`, 'Margem lateral 12px e gap vertical 8px nos toggles', layoutB.badMarginCount === 0 && layoutB.badGapCount === 0, `m=${layoutB.badMarginCount} g=${layoutB.badGapCount}`);
       assertCheck(`B-${vp.name}`, '0 truncamento, 0 reticências e rótulos canônicos nos toggles', layoutB.truncatedCount === 0 && layoutB.ellipsisCount === 0 && layoutB.badLabelsCount === 0, `trunc=${layoutB.truncatedCount} ell=${layoutB.ellipsisCount} lbl=${layoutB.badLabelsCount}`);
       assertCheck(`B-${vp.name}`, `Todas ${layoutB.altBoxCount} .rx-alt-box padronizadas (#FFF7ED + #EA580C + botão)`, layoutB.badAltBoxesCount === 0, layoutB.badAltSample.join(' | '));
       assertCheck(`B-${vp.name}`, `Todos ${layoutB.drugCount} .rx-drug <= 46 chars e em 1 linha`, layoutB.longDrugsCount === 0 && layoutB.wrappedDrugsCount === 0, `long=${layoutB.longDrugsCount} wrap=${layoutB.wrappedDrugsCount} ${layoutB.wrappedDrugsSample.join(' | ')}`);
-      assertCheck(`B-${vp.name}`, 'Todos 2.119 .rx-qty alinhados na lateral direita (0 quebrando abaixo) e 0 overflow em .rx-line', layoutB.wrappedQtyCount === 0 && layoutB.lineOverflowsCount === 0, `wrapQty=${layoutB.wrappedQtyCount} lineOv=${layoutB.lineOverflowsCount} ${layoutB.wrappedQtySample.concat(layoutB.lineOverflowsSample).join(' | ')}`);
+      assertCheck(`B-${vp.name}`, `Todos ${layoutB.drugCount} .rx-qty alinhados na lateral direita (0 quebrando abaixo) e 0 overflow em .rx-line`, layoutB.wrappedQtyCount === 0 && layoutB.lineOverflowsCount === 0, `wrapQty=${layoutB.wrappedQtyCount} lineOv=${layoutB.lineOverflowsCount} ${layoutB.wrappedQtySample.concat(layoutB.lineOverflowsSample).join(' | ')}`);
       assertCheck(`B-${vp.name}`, 'Posologias 12px / line-height 1.38 / justify', layoutB.badPosoCount === 0, `bad=${layoutB.badPosoCount}`);
-      assertCheck(`B-${vp.name}`, 'Ordem canônica de filhos em 100% dos 675 cards', layoutB.orderViolationsCount === 0, layoutB.orderViolationsSample.join(' | '));
-      assertCheck(`B-${vp.name}`, '0 cards com overflow horizontal (675 rx-card + 180 ex + 643 alta + 38 calc + 24 aps + 22 flx)', layoutB.cardOverflowsCount === 0 && layoutB.otherOverflowsCount === 0, layoutB.cardOverflowsSample.concat(layoutB.otherOverflowsSample).join(' | '));
+      assertCheck(`B-${vp.name}`, 'Ordem canônica de filhos em 100% dos 692 cards', layoutB.orderViolationsCount === 0, layoutB.orderViolationsSample.join(' | '));
+      assertCheck(`B-${vp.name}`, '0 cards com overflow horizontal (692 rx-card + 180 ex + 643 alta + 38 calc + 24 aps + 22 flx)', layoutB.cardOverflowsCount === 0 && layoutB.otherOverflowsCount === 0, layoutB.cardOverflowsSample.concat(layoutB.otherOverflowsSample).join(' | '));
       assertCheck(`B-${vp.name}`, '0 handlers inline (onclick/oninput/onchange) apontando p/ função inexistente', layoutB.missingHandlers.length === 0, layoutB.missingHandlers.join(', '));
       assertCheck(`B-${vp.name}`, '3. Ferramentas sem Favoritos duplicado (4 itens uniformes)', layoutB.uniformTools, JSON.stringify({ heights: layoutB.toolHeights, dupFav: layoutB.hasDupFavInTools }));
       assertCheck(`B-${vp.name}`, 'Botão ♥ Favoritos (.fav-top-btn) rosa no topo absoluto acima de 1. Principais e Hero Grid', layoutB.favTopCheck.ok, JSON.stringify(layoutB.favTopCheck));
-      assertCheck(`B-${vp.name}`, '5 toggles na ordem Adulto(20)→Pediatria(14)→Gestantes(23)→Saúde da Mulher(24)→Calculadoras(8) com 0 links quebrados', layoutB.p2OrderOk, JSON.stringify(layoutB.p2Order));
+      assertCheck(`B-${vp.name}`, '5 toggles na ordem Adulto(20)→Pediatria(14)→Gestantes(23)→Saúde da Mulher(25)→Calculadoras(8) com 0 links quebrados', layoutB.p2OrderOk, JSON.stringify(layoutB.p2Order));
 
       // [B-Interactive] Click open/close toggles on 30 cards (15 old + 15 new) in mobile-390
       if (vp.name === 'mobile-390') {
@@ -867,7 +867,7 @@ async function run() {
           return {
             ok: !hGest.open && !mGest.open && !hMul.open && !mMul.open &&
               hGestChips.length === 23 && mGestChips.length === 23 &&
-              hMulChips.length === 24 && mMulChips.length === 24 &&
+              hMulChips.length === 25 && mMulChips.length === 25 &&
               brokenAll === 0 &&
               csG.color === 'rgb(157, 23, 77)' && csM.color === 'rgb(131, 24, 67)',
             hGestCount: hGestChips.length,
@@ -877,7 +877,7 @@ async function run() {
             mulherColor: csM.color,
           };
         });
-        assertCheck(`C-${vp.name}`, 'Toggles Gestantes (23) e Saúde da Mulher (24) no Menu e na Home com 0 âncoras quebradas', gestMulherCheck.ok, JSON.stringify(gestMulherCheck));
+        assertCheck(`C-${vp.name}`, 'Toggles Gestantes (23) e Saúde da Mulher (25) no Menu e na Home com 0 âncoras quebradas', gestMulherCheck.ok, JSON.stringify(gestMulherCheck));
 
         // C10: .fav-top-btn contador 0 -> 1 -> 0 + abrir/fechar #prescsos-fav-modal + favoritar Prescrição, Exame e PrescIA
         await page.evaluate(() => window.psClearAllFavorites && window.psClearAllFavorites());

@@ -9047,8 +9047,52 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
   #ps-mobile-tabbar { z-index: 999992 !important; }
   #prescsos-menu-backdrop { z-index: 999993 !important; }
   #prescsos-menu-drawer   { z-index: 999994 !important; }
-  .ps-ss-backdrop { z-index: 999995 !important; }
-  .ps-ss-overlay  { z-index: 999996 !important; }
+  .ps-ss-backdrop {
+    top: var(--tb-h, 56px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 999995 !important;
+  }
+  .ps-ss-overlay {
+    top: calc(var(--tb-h, 56px) + 6px) !important;
+    z-index: 999996 !important;
+  }
+  body.ps-ss-open #interactive-toolbar {
+    z-index: 999997 !important;
+    pointer-events: auto !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    opacity: 1 !important;
+  }
+  #ps-swipe-back-pill {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translate(-110%, -50%);
+    z-index: 2147483645;
+    width: 44px;
+    height: 44px;
+    border-radius: 0 22px 22px 0;
+    background: rgba(15, 76, 92, 0.88);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(11, 57, 72, 0.32);
+    pointer-events: none;
+    opacity: 0;
+    transition: background 0.14s ease, opacity 0.16s ease;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #ps-swipe-back-pill.ready {
+    background: #14B8A6;
+    color: #042F2E;
+  }
 
   @media (max-width: 768px) {
     #ps-home-screen {
@@ -32728,6 +32772,7 @@ document.addEventListener("keydown", function(e) {
   function closeSmartOverlay() {
     if (_overlayEl) _overlayEl.classList.remove("open");
     if (_backdropEl) _backdropEl.classList.remove("open");
+    document.body.classList.remove("ps-ss-open");
     _activeIdx = -1;
   }
 
@@ -32841,9 +32886,15 @@ document.addEventListener("keydown", function(e) {
          </div>`
       : "";
 
+    const _tbEl = document.getElementById("interactive-toolbar");
+    if (_tbEl) {
+      const _tbH = Math.ceil(_tbEl.getBoundingClientRect().height || _tbEl.offsetHeight || 56);
+      if (_tbH > 0) document.documentElement.style.setProperty("--tb-h", _tbH + "px");
+    }
     _overlayEl.innerHTML = hdrHtml + bodyHtml + ftrHtml;
     _overlayEl.classList.add("open");
     _backdropEl.classList.add("open");
+    document.body.classList.add("ps-ss-open");
 
     const closeBtn = document.getElementById("ps-ss-close-btn");
     if (closeBtn) closeBtn.addEventListener("click", closeSmartOverlay);
@@ -35433,7 +35484,32 @@ document.addEventListener("keydown", function(e) {
     if (closeBtn) closeBtn.textContent = narrow ? "✕" : "✕ Fechar";
   }
 
-  window.openInSubpageModal = function(targetId, pushHistory) {
+  let _psHistDepth = 0;
+  let _psSuppressPopstate = 0;
+  let _psLastBackTs = 0;
+
+  function _psHideStandaloneSubpages() {
+    document.querySelectorAll(".ps-subpage").forEach(p => p.classList.remove("active"));
+    document.body.classList.remove("ps-subpage-open");
+  }
+
+  function _psSyncHistoryStep(delta) {
+    if (!delta || delta <= 0) return;
+    const steps = Math.min(delta, _psHistDepth);
+    if (steps <= 0) return;
+    _psHistDepth -= steps;
+    _psSuppressPopstate++;
+    try {
+      history.go(-steps);
+    } catch (e) {
+      _psSuppressPopstate = Math.max(0, _psSuppressPopstate - 1);
+    }
+    setTimeout(() => {
+      if (_psSuppressPopstate > 0) _psSuppressPopstate--;
+    }, 600);
+  }
+
+  window.openInSubpageModal = function(targetId, pushHistory, navOpts) {
     if (!targetId) return false;
     const modal = document.getElementById("ps-subpage-modal");
     const bodyEl = document.getElementById("ps-modal-body");
@@ -35441,7 +35517,10 @@ document.addEventListener("keydown", function(e) {
     const backBtn = document.getElementById("ps-modal-back-btn");
     if (!modal || !bodyEl) return false;
 
-    if (targetId === _ovCurrentId && modal.style.display !== "none") {
+    const opts = navOpts || {};
+    const wasOpen = modal.style.display !== "none" && !!_ovCurrentId;
+
+    if (targetId === _ovCurrentId && wasOpen) {
       bodyEl.scrollTop = 0;
       return true;
     }
@@ -35481,6 +35560,18 @@ document.addEventListener("keydown", function(e) {
     document.body.style.overflow = "hidden";
     bodyEl.scrollTop = 0;
 
+    if (!opts.skipHistoryPush) {
+      try {
+        const nextUrl = window.location.pathname + window.location.search + "#view=" + encodeURIComponent(targetId);
+        if (!wasOpen || pushHistory !== false) {
+          _psHistDepth++;
+          history.pushState({ psModalNav: true, targetId: targetId, depth: _psHistDepth }, "", nextUrl);
+        } else if (_psHistDepth > 0) {
+          history.replaceState({ psModalNav: true, targetId: targetId, depth: _psHistDepth }, "", nextUrl);
+        }
+      } catch (e) {}
+    }
+
     if (targetId === "card-sequencia-rapida-de-intubacao-sri-iot-adult" && typeof window.psSriUpdate === "function") {
       const kw = bodyEl.querySelector(".sri-kw-input");
       if (kw) window.psSriUpdate(kw);
@@ -35490,18 +35581,24 @@ document.addEventListener("keydown", function(e) {
     return true;
   };
 
-  window.subpageModalBack = function() {
+  window.subpageModalBack = function(navOpts) {
+    const opts = navOpts || {};
     if (_ovHistory.length === 0) {
-      window.closeSubpageModal();
-      if (typeof window.closePrescPage === "function") window.closePrescPage();
+      window.closeSubpageModal({ fromPopstate: !!opts.fromPopstate });
+      _psHideStandaloneSubpages();
       if (typeof window.closeAppMenu === "function") window.closeAppMenu();
       return;
     }
     const prevId = _ovHistory.pop();
-    window.openInSubpageModal(prevId, false);
+    window.openInSubpageModal(prevId, false, { skipHistoryPush: true });
+    if (!opts.fromPopstate && _psHistDepth > 0) {
+      _psSyncHistoryStep(1);
+    }
   };
 
-  window.closeSubpageModal = function() {
+  window.closeSubpageModal = function(navOpts) {
+    const opts = navOpts || {};
+    const hadModal = _ovCurrentId !== null;
     _restoreOverlayNodes();
     _ovHistory = [];
     const modal = document.getElementById("ps-subpage-modal");
@@ -35509,12 +35606,211 @@ document.addEventListener("keydown", function(e) {
     if (bodyEl) bodyEl.innerHTML = "";
     if (modal) modal.style.display = "none";
     document.body.style.overflow = "";
+    if (!opts.fromPopstate && hadModal && _psHistDepth > 0) {
+      _psSyncHistoryStep(_psHistDepth);
+    }
   };
+
+  function psTriggerMobileBack(fromPopstate) {
+    const now = Date.now();
+    if (!fromPopstate && now - _psLastBackTs < 240) return false;
+    _psLastBackTs = now;
+
+    // 1. Fechar modal de imagem da Carteira de Vacinação se aberto
+    const vaxImg = document.getElementById("ps-vax-img-modal");
+    if (vaxImg && vaxImg.classList.contains("open")) {
+      if (typeof window.psVaxCloseImgModal === "function") window.psVaxCloseImgModal();
+      else vaxImg.classList.remove("open");
+      return true;
+    }
+
+    // 2. Fechar modal de Diluição/Preparo se aberto
+    const dilModal = document.getElementById("ps-wcalc-dil-modal");
+    if (dilModal && dilModal.classList.contains("open")) {
+      dilModal.classList.remove("open");
+      return true;
+    }
+
+    // 3. Fechar Menu lateral se aberto
+    const drawer = document.getElementById("prescsos-menu-drawer");
+    if (drawer && drawer.classList.contains("open")) {
+      if (typeof window.closeAppMenu === "function") window.closeAppMenu();
+      return true;
+    }
+
+    // 4. Fechar overlay da Busca Inteligente se aberto
+    const ssOv = document.getElementById("ps-smart-search-overlay");
+    if (ssOv && ssOv.classList.contains("open")) {
+      if (window.psSmartSearch && typeof window.psSmartSearch.close === "function") window.psSmartSearch.close();
+      return true;
+    }
+
+    // 5. Voltar uma página no modal sobreposto (mesma função do botão ← Voltar / ← Início)
+    const modal = document.getElementById("ps-subpage-modal");
+    if (modal && modal.style.display !== "none") {
+      window.subpageModalBack({ fromPopstate: !!fromPopstate });
+      return true;
+    }
+
+    // 6. Fechar subpágina standalone se ativa
+    if (document.body.classList.contains("ps-subpage-open")) {
+      _psHideStandaloneSubpages();
+      return true;
+    }
+
+    return false;
+  }
+  window.psTriggerMobileBack = psTriggerMobileBack;
+
+  // Intercepta o gesto nativo de "voltar" do Android/iOS (e botão Voltar do aparelho)
+  window.addEventListener("popstate", function() {
+    if (_psSuppressPopstate > 0) {
+      _psSuppressPopstate--;
+      return;
+    }
+    if (_psHistDepth > 0) {
+      _psHistDepth--;
+    }
+    psTriggerMobileBack(true);
+  });
+
+  // Gesto tátil de deslizar o dedo da esquerda para a direita na tela para voltar (iOS/Android/PWA)
+  (function initMobileSwipeBackGesture() {
+    let pill = null;
+    function getPill() {
+      if (!pill) {
+        pill = document.getElementById("ps-swipe-back-pill");
+        if (!pill) {
+          pill = document.createElement("div");
+          pill.id = "ps-swipe-back-pill";
+          pill.className = "no-print";
+          pill.setAttribute("aria-hidden", "true");
+          pill.textContent = "←";
+          document.body.appendChild(pill);
+        }
+      }
+      return pill;
+    }
+
+    function hasBackTarget() {
+      const modal = document.getElementById("ps-subpage-modal");
+      if (modal && modal.style.display !== "none") return true;
+      const vaxImg = document.getElementById("ps-vax-img-modal");
+      if (vaxImg && vaxImg.classList.contains("open")) return true;
+      const dilModal = document.getElementById("ps-wcalc-dil-modal");
+      if (dilModal && dilModal.classList.contains("open")) return true;
+      const drawer = document.getElementById("prescsos-menu-drawer");
+      if (drawer && drawer.classList.contains("open")) return true;
+      if (document.body.classList.contains("ps-subpage-open")) return true;
+      return false;
+    }
+
+    function isHorizontallyScrollableTarget(el) {
+      let cur = el;
+      while (cur && cur !== document.body && cur !== document.documentElement) {
+        const tag = (cur.tagName || "").toUpperCase();
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "SVG" || cur.isContentEditable) {
+          return true;
+        }
+        try {
+          const cs = window.getComputedStyle(cur);
+          if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && cur.scrollWidth > cur.clientWidth + 6 && cur.scrollLeft > 0) {
+            return true;
+          }
+        } catch (e) {}
+        cur = cur.parentElement;
+      }
+      return false;
+    }
+
+    let tracking = false;
+    let startX = 0;
+    let startY = 0;
+    let startT = 0;
+    let lastDx = 0;
+    let lastDy = 0;
+    let horizontalLocked = false;
+    const TRIGGER_DX = 68;
+
+    function resetPill() {
+      const p = pill;
+      if (!p) return;
+      p.classList.remove("ready");
+      p.style.opacity = "0";
+      p.style.transform = "translate(-110%, -50%)";
+    }
+
+    document.addEventListener("touchstart", function(e) {
+      tracking = false;
+      horizontalLocked = false;
+      lastDx = 0;
+      lastDy = 0;
+      if (!e.touches || e.touches.length !== 1) return;
+      if (!hasBackTarget()) return;
+      if (isHorizontallyScrollableTarget(e.target)) return;
+      const t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      startT = Date.now();
+      tracking = true;
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function(e) {
+      if (!tracking || !e.touches || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      lastDx = dx;
+      lastDy = dy;
+
+      if (!horizontalLocked) {
+        if (Math.abs(dy) > 22 && Math.abs(dy) > Math.abs(dx)) {
+          tracking = false;
+          resetPill();
+          return;
+        }
+        if (dx > 18 && dx > Math.abs(dy) * 1.4) {
+          horizontalLocked = true;
+        }
+      }
+
+      if (horizontalLocked && dx > 0) {
+        const p = getPill();
+        const prog = Math.min(dx / TRIGGER_DX, 1.25);
+        const shiftX = Math.min(dx * 0.45, 52) - 44;
+        p.style.opacity = String(Math.min(0.96, prog * 0.95));
+        p.style.transform = "translate(" + shiftX.toFixed(1) + "px, -50%)";
+        p.classList.toggle("ready", dx >= TRIGGER_DX);
+      }
+    }, { passive: true });
+
+    function finishTouch() {
+      if (!tracking) {
+        resetPill();
+        return;
+      }
+      const elapsed = Date.now() - startT;
+      const shouldBack = horizontalLocked && lastDx >= TRIGGER_DX && lastDx > Math.abs(lastDy) * 1.5 && elapsed < 1000;
+      tracking = false;
+      horizontalLocked = false;
+      resetPill();
+      if (shouldBack) {
+        psTriggerMobileBack(false);
+      }
+    }
+
+    document.addEventListener("touchend", finishTouch, { passive: true });
+    document.addEventListener("touchcancel", function() {
+      tracking = false;
+      horizontalLocked = false;
+      resetPill();
+    }, { passive: true });
+  })();
 
   window.openMenuModal = function(targetId, evt) {
     if (evt) evt.preventDefault();
     if (typeof window.closeAppMenu === "function") window.closeAppMenu();
-    if (typeof window.closePrescPage === "function") window.closePrescPage();
+    _psHideStandaloneSubpages();
     if (window.psSmartSearch && window.psSmartSearch.close) window.psSmartSearch.close();
     window.openInSubpageModal(targetId, false);
     return false;
@@ -35537,7 +35833,7 @@ document.addEventListener("keydown", function(e) {
       const modal = document.getElementById("ps-subpage-modal");
       const fromInside = !!(evt && evt.target && evt.target.closest && evt.target.closest("#ps-subpage-modal"));
       if (typeof window.closeAppMenu === "function") window.closeAppMenu();
-      if (typeof window.closePrescPage === "function") window.closePrescPage();
+      _psHideStandaloneSubpages();
       if (window.psSmartSearch && window.psSmartSearch.close) window.psSmartSearch.close();
       window.openInSubpageModal(wrapId, fromInside && modal && modal.style.display !== "none");
       if (pageName === "pcr" && subtab && typeof window.switchPcrTab === "function") {

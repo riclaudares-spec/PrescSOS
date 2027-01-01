@@ -622,6 +622,119 @@ async function run() {
           return broken;
         });
         assertCheck(`C-${vp.name}`, '0 links internos # quebrados (excluindo #page=...)', brokenLinks.length === 0, brokenLinks.slice(0, 10).join(', '));
+
+        // C7: Smart search keeps top menu (#interactive-toolbar) sharp, unblurred, above backdrop and directly editable
+        await page.fill('#quick-filter', 'angioedem');
+        await page.waitForTimeout(220);
+        const topbarSearchCheck = await page.evaluate(() => {
+          const tb = document.getElementById('interactive-toolbar');
+          const qf = document.getElementById('quick-filter');
+          const bd = document.getElementById('ps-smart-search-backdrop');
+          const ov = document.getElementById('ps-smart-search-overlay');
+          if (!tb || !qf || !bd || !ov) return { ok: false, reason: 'missing elements' };
+          const tbRect = tb.getBoundingClientRect();
+          const qfRect = qf.getBoundingClientRect();
+          const bdRect = bd.getBoundingClientRect();
+          const tbCs = getComputedStyle(tb);
+          const bdCs = getComputedStyle(bd);
+          const hitEl = document.elementFromPoint(qfRect.left + qfRect.width / 2, qfRect.top + qfRect.height / 2);
+          return {
+            bodyHasClass: document.body.classList.contains('ps-ss-open'),
+            ovOpen: ov.classList.contains('open'),
+            tbZ: parseInt(tbCs.zIndex, 10),
+            bdZ: parseInt(bdCs.zIndex, 10),
+            tbFilter: tbCs.filter,
+            bdTop: Math.round(bdRect.top),
+            tbBottom: Math.round(tbRect.bottom),
+            hitIsInput: hitEl === qf,
+          };
+        });
+        // Click directly on #quick-filter while overlay is open and edit query to verify it stays editable
+        await page.click('#quick-filter');
+        await page.fill('#quick-filter', 'rabdomioliz');
+        await page.waitForTimeout(200);
+        const editedQueryOk = await page.evaluate(() => {
+          const ov = document.getElementById('ps-smart-search-overlay');
+          return !!ov?.classList.contains('open') && (ov.innerHTML || '').includes('card-rabdomiolise-aguda-adult');
+        });
+        await page.fill('#quick-filter', '');
+        await page.evaluate(() => window.psSmartSearch?.close && window.psSmartSearch.close());
+        const c7Ok = topbarSearchCheck.bodyHasClass &&
+          topbarSearchCheck.ovOpen &&
+          topbarSearchCheck.tbZ > topbarSearchCheck.bdZ &&
+          topbarSearchCheck.tbFilter === 'none' &&
+          topbarSearchCheck.bdTop >= topbarSearchCheck.tbBottom - 2 &&
+          topbarSearchCheck.hitIsInput &&
+          editedQueryOk;
+        assertCheck(`C-${vp.name}`, 'Busca inteligente mantém menu superior nítido (sem blur), acima do backdrop e editável', c7Ok, JSON.stringify({ ...topbarSearchCheck, editedQueryOk }));
+
+        // C8A: Mobile system back gesture (History API / popstate via page.goBack)
+        await page.evaluate(() => window.openInSubpageModal('card-angioedema-hereditario-adult', false));
+        await page.waitForTimeout(100);
+        await page.evaluate(() => window.openInSubpageModal('card-rabdomiolise-aguda-adult', true));
+        await page.waitForTimeout(100);
+        const stateAtB = await page.evaluate(() => ({
+          hasB: !!document.querySelector('#ps-modal-body #card-rabdomiolise-aguda-adult'),
+          backTxt: document.getElementById('ps-modal-back-btn')?.textContent?.trim(),
+        }));
+        await page.goBack();
+        await page.waitForTimeout(180);
+        const stateAfterBack1 = await page.evaluate(() => ({
+          modalOpen: getComputedStyle(document.getElementById('ps-subpage-modal')).display !== 'none',
+          hasA: !!document.querySelector('#ps-modal-body #card-angioedema-hereditario-adult'),
+          backTxt: document.getElementById('ps-modal-back-btn')?.textContent?.trim(),
+        }));
+        await page.goBack();
+        await page.waitForTimeout(180);
+        const stateAfterBack2 = await page.evaluate(() => ({
+          modalOpen: getComputedStyle(document.getElementById('ps-subpage-modal')).display !== 'none',
+        }));
+        const c8aOk = stateAtB.hasB && stateAtB.backTxt === '← Voltar' &&
+          stateAfterBack1.modalOpen && stateAfterBack1.hasA && stateAfterBack1.backTxt === '← Início' &&
+          !stateAfterBack2.modalOpen;
+        assertCheck(`C-${vp.name}`, 'Gesto Voltar do sistema (History API / popstate) volta B → A → Início', c8aOk, JSON.stringify({ stateAtB, stateAfterBack1, stateAfterBack2 }));
+
+        // C8B: Direct touch swipe left-to-right on screen (returns B → A → Início; vertical scroll does NOT trigger back)
+        await page.evaluate(() => window.openInSubpageModal('card-angioedema-hereditario-adult', false));
+        await page.waitForTimeout(80);
+        await page.evaluate(() => window.openInSubpageModal('card-rabdomiolise-aguda-adult', true));
+        await page.waitForTimeout(80);
+
+        // Helper to dispatch realistic TouchEvent swipe sequence
+        const dispatchSwipe = async (x0, y0, x1, y1) => {
+          await page.evaluate(({ x0, y0, x1, y1 }) => {
+            const target = document.getElementById('ps-modal-body') || document.body;
+            const makeEv = (type, x, y, includeTouch) => {
+              const ev = new Event(type, { bubbles: true, cancelable: true });
+              const pt = { clientX: x, clientY: y, identifier: 1, target };
+              Object.defineProperty(ev, 'touches', { value: includeTouch ? [pt] : [] });
+              Object.defineProperty(ev, 'changedTouches', { value: [pt] });
+              return ev;
+            };
+            target.dispatchEvent(makeEv('touchstart', x0, y0, true));
+            target.dispatchEvent(makeEv('touchmove', (x0 + x1) / 2, (y0 + y1) / 2, true));
+            target.dispatchEvent(makeEv('touchmove', x1, y1, true));
+            target.dispatchEvent(makeEv('touchend', x1, y1, false));
+          }, { x0, y0, x1, y1 });
+          await page.waitForTimeout(280);
+        };
+
+        // Vertical scroll must NOT trigger back
+        await dispatchSwipe(190, 520, 200, 240);
+        const stillAtBAfterScroll = await page.evaluate(() => !!document.querySelector('#ps-modal-body #card-rabdomiolise-aguda-adult'));
+        // Horizontal swipe right: B → A
+        await dispatchSwipe(24, 340, 150, 348);
+        const backToAOnSwipe = await page.evaluate(() => ({
+          modalOpen: getComputedStyle(document.getElementById('ps-subpage-modal')).display !== 'none',
+          hasA: !!document.querySelector('#ps-modal-body #card-angioedema-hereditario-adult'),
+        }));
+        // Horizontal swipe right again: A → Home
+        await dispatchSwipe(24, 340, 150, 346);
+        const backToHomeOnSwipe = await page.evaluate(() => ({
+          modalOpen: getComputedStyle(document.getElementById('ps-subpage-modal')).display !== 'none',
+        }));
+        const c8bOk = stillAtBAfterScroll && backToAOnSwipe.modalOpen && backToAOnSwipe.hasA && !backToHomeOnSwipe.modalOpen;
+        assertCheck(`C-${vp.name}`, 'Deslizar dedo da esquerda p/ direita na tela volta B → A → Início (sem disparar em rolagem vertical)', c8bOk, JSON.stringify({ stillAtBAfterScroll, backToAOnSwipe, backToHomeOnSwipe }));
       }
 
       // [A] Final zero console.error / pageerror check AFTER all interactions in this viewport

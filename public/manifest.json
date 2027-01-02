@@ -2,16 +2,14 @@
   "id": "./",
   "name": "PrescSOS — Prescrições Clínicas",
   "short_name": "PrescSOS",
-  "description": "Guia clínico offline-first com 675 prescrições clínicas, 646 fichas pós-alta, 180 folhas de exames TUSS, PrescIA, ECG-IA e protocolos ACLS/PALS 2025 — Dr. Ricardo Laudares S. Zordan (CRM 293854/SP).",
+  "description": "Guia clínico de prescrições, orientações de alta e pedidos de exames com código TUSS (offline).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "background_color": "#0F4C5C",
   "theme_color": "#0F4C5C",
   "lang": "pt-BR",
-  "categories": ["medical", "reference", "utilities"],
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -36,29 +34,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "PrescIA",
-      "short_name": "PrescIA",
-      "description": "Assistente clínico inteligente e apoio diagnóstico",
-      "url": "./apoio-diagnostico.html",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "PCR — AHA 2025",
-      "short_name": "PCR",
-      "description": "Protocolo rápido de parada cardiorrespiratória (ACLS/PALS 2025)",
-      "url": "./pcr.html",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Download & Instalação",
-      "short_name": "Download",
-      "description": "Baixar guia PDF v193 e instruções de instalação",
-      "url": "./download.html",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

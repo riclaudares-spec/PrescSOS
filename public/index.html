@@ -6636,7 +6636,7 @@ button, a, summary, input, select {
     bottom: 0 !important;
     z-index: 9500 !important;
     display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     align-items: center !important;
     background: rgba(255, 255, 255, 0.97) !important;
     backdrop-filter: blur(12px) !important;
@@ -6996,7 +6996,7 @@ button, a, summary, input, select {
   .fc-pills,
   .calc-jump-pills,
   .flx-actions {
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 6px !important;
   }
 
@@ -7070,7 +7070,7 @@ button, a, summary, input, select {
     bottom: 0 !important;
     z-index: 9500 !important;
     display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     align-items: center !important;
     background: rgba(255, 255, 255, 0.97) !important;
     backdrop-filter: blur(12px) !important;
@@ -8198,7 +8198,7 @@ button, a, summary, input, select {
   flex: 1 1 auto;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
   align-items: stretch;
 }
@@ -8821,8 +8821,7 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
 }
 
 /* 3. Caixinhas de Alternativa (.rx-alt-box) 100% padronizadas */
-.rx-card > .rx-alt-box,
-.rx-card .rx-body .rx-alt-box {
+.rx-card > .rx-alt-box {
   margin: 8px 12px !important;
   padding: 10px 12px !important;
   width: auto !important;
@@ -8831,10 +8830,6 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
   border: 1.5px dashed #EA580C !important;
   border-left: 3.5px dashed #EA580C !important;
   border-radius: 10px !important;
-}
-.rx-card .rx-body .rx-alt-box {
-  margin: 8px 0 !important;
-  max-width: 100% !important;
 }
 .rx-alt-box .rx-alt-box-hdr {
   display: flex !important;
@@ -9275,19 +9270,15 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
   /* Padronização global: texto do fármaco justificado sem quebras feias + caixas de toggle uniformes */
   .rx-line {
     display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
     justify-content: space-between !important;
-    gap: 6px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
+    gap: 4px 10px !important;
   }
   .rx-line .rx-dots { display: none !important; }
   .rx-line .rx-drug {
-    flex: 1 1 auto !important;
-    width: auto !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
     min-width: 0 !important;
     font-size: 11.5px !important;
     letter-spacing: -0.015em !important;
@@ -9300,18 +9291,15 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
     -webkit-hyphens: none !important;
   }
   .rx-line .rx-qty {
-    flex: 0 1 auto !important;
+    flex: 0 0 auto !important;
     margin-left: auto !important;
-    min-width: 0 !important;
-    max-width: 44% !important;
+    max-width: 100% !important;
     font-size: 9.5px !important;
     line-height: 1.2 !important;
-    padding: 2px 6px !important;
+    padding: 2px 7px !important;
     text-align: right !important;
     white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    align-self: center !important;
+    align-self: flex-start !important;
   }
   .rx-poso,
   .rx-poso-list li,
@@ -9481,477 +9469,8 @@ body.ps-subpage-open .ps-subpage { padding-bottom: calc(88px + env(safe-area-ins
   #ps-mobile-tabbar { z-index: 999992 !important; }
   #prescsos-menu-backdrop { z-index: 999993 !important; }
   #prescsos-menu-drawer   { z-index: 999994 !important; }
-  .ps-ss-backdrop {
-    top: var(--tb-h, 56px) !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    z-index: 999995 !important;
-  }
-  .ps-ss-overlay {
-    top: calc(var(--tb-h, 56px) + 6px) !important;
-    z-index: 999996 !important;
-  }
-  body.ps-ss-open #interactive-toolbar {
-    z-index: 999997 !important;
-    pointer-events: auto !important;
-    filter: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    opacity: 1 !important;
-  }
-  #ps-swipe-back-pill {
-    position: fixed;
-    left: 0;
-    top: 50%;
-    transform: translate(-110%, -50%);
-    z-index: 2147483645;
-    width: 44px;
-    height: 44px;
-    border-radius: 0 22px 22px 0;
-    background: rgba(15, 76, 92, 0.88);
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: 800;
-    box-shadow: 0 4px 16px rgba(11, 57, 72, 0.32);
-    pointer-events: none;
-    opacity: 0;
-    transition: background 0.14s ease, opacity 0.16s ease;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  #ps-swipe-back-pill.ready {
-    background: #14B8A6;
-    color: #042F2E;
-  }
-
-  /* ===== PrescSOS v193 — Botão Favoritos em Rosa no Topo + Gestantes + Saúde da Mulher + Modal Favoritos ===== */
-  .pmenu-top-cta.fav-top-btn {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-    min-height: 46px !important;
-    padding: 10px 14px !important;
-    margin: 0 0 12px 0 !important;
-    border: none !important;
-    border-radius: 12px !important;
-    background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%) !important;
-    color: #FFFFFF !important;
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 14px !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.28) !important;
-    text-decoration: none !important;
-    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
-    box-sizing: border-box !important;
-  }
-  .pmenu-top-cta.fav-top-btn:active {
-    transform: scale(0.985);
-  }
-  .fav-top-left {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 9px !important;
-  }
-  .fav-top-icon {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 26px !important;
-    height: 26px !important;
-    border-radius: 8px !important;
-    background: rgba(255, 255, 255, 0.22) !important;
-    color: #FFFFFF !important;
-    font-size: 14px !important;
-    line-height: 1 !important;
-  }
-  .fav-top-count {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 26px !important;
-    height: 24px !important;
-    padding: 0 8px !important;
-    border-radius: 999px !important;
-    background: rgba(255, 255, 255, 0.24) !important;
-    color: #FFFFFF !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-  }
-
-  .pmenu-toggle.gest-tgl {
-    background: #FDF2F8 !important;
-    border-color: #FBCFE8 !important;
-  }
-  .pmenu-toggle.gest-tgl > summary {
-    background: #FDF2F8 !important;
-    color: #9D174D !important;
-  }
-  .pmenu-toggle.gest-tgl > summary:hover {
-    background: #FCE7F3 !important;
-  }
-  .pmenu-toggle.mulher-tgl {
-    background: #FCE7F3 !important;
-    border-color: #F9A8D4 !important;
-  }
-  .pmenu-toggle.mulher-tgl > summary {
-    background: #FCE7F3 !important;
-    color: #831843 !important;
-  }
-  .pmenu-toggle.mulher-tgl > summary:hover {
-    background: #FBCFE8 !important;
-  }
-  .pmenu-chip.gest-chip {
-    background: #FFFFFF !important;
-    border: 1px solid #FBCFE8 !important;
-    color: #9D174D !important;
-  }
-  .pmenu-chip.gest-chip:hover {
-    background: #FDF2F8 !important;
-    border-color: #F472B6 !important;
-  }
-  .pmenu-chip.mulher-chip {
-    background: #FFFFFF !important;
-    border: 1px solid #F9A8D4 !important;
-    color: #831843 !important;
-  }
-  .pmenu-chip.mulher-chip:hover {
-    background: #FCE7F3 !important;
-    border-color: #EC4899 !important;
-  }
-  .badge.b-gest {
-    background: #FCE7F3 !important;
-    color: #9D174D !important;
-    border: 1px solid #F9A8D4 !important;
-  }
-  .rx-card.rx-card-gest {
-    border-top: 3px solid #EC4899 !important;
-  }
-
-  .rx-fav-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 28px !important;
-    min-height: 28px !important;
-    padding: 3px 6px !important;
-    border-radius: 7px !important;
-    border: 1px solid #FBCFE8 !important;
-    background: #FDF2F8 !important;
-    color: #DB2777 !important;
-    font-size: 13.5px !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    line-height: 1 !important;
-    flex-shrink: 0 !important;
-  }
-  .rx-fav-btn.is-fav {
-    background: #DB2777 !important;
-    border-color: #BE185D !important;
-    color: #FFFFFF !important;
-  }
-
-  #ps-subpage-modal .ps-modal-hdr-right {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    flex-shrink: 0 !important;
-  }
-  #ps-subpage-modal .ps-modal-fav-btn {
-    flex: 0 0 auto !important;
-    width: 34px !important;
-    height: 32px !important;
-    padding: 0 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border-radius: 8px !important;
-    border: 1px solid rgba(255, 255, 255, 0.30) !important;
-    background: rgba(255, 255, 255, 0.14) !important;
-    color: #FFFFFF !important;
-    font-size: 17px !important;
-    line-height: 1 !important;
-    cursor: pointer !important;
-    transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
-  }
-  #ps-subpage-modal .ps-modal-fav-btn:active {
-    transform: scale(0.92) !important;
-  }
-  #ps-subpage-modal .ps-modal-fav-btn.is-fav {
-    background: #FDF2F8 !important;
-    color: #DB2777 !important;
-    border-color: #F9A8D4 !important;
-  }
-  #ps-subpage-modal .ps-modal-fav-btn.is-hidden {
-    display: none !important;
-  }
-
-  .ps-item-fav-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 28px !important;
-    height: 28px !important;
-    padding: 0 !important;
-    margin-left: 4px !important;
-    border-radius: 7px !important;
-    border: 1px solid #FBCFE8 !important;
-    background: #FDF2F8 !important;
-    color: #DB2777 !important;
-    font-size: 14px !important;
-    line-height: 1 !important;
-    cursor: pointer !important;
-    flex-shrink: 0 !important;
-    vertical-align: middle !important;
-  }
-  .ps-item-fav-btn.is-fav {
-    background: #DB2777 !important;
-    border-color: #BE185D !important;
-    color: #FFFFFF !important;
-  }
-
-  #prescsos-fav-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 999998;
-    background: rgba(15, 23, 42, 0.56);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    box-sizing: border-box;
-  }
-  #prescsos-fav-modal.open {
-    display: flex;
-  }
-  .ps-fav-dialog {
-    width: 100%;
-    max-width: 460px;
-    max-height: 82vh;
-    background: #FFFFFF;
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  .ps-fav-hdr {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 14px 16px;
-    background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
-    color: #FFFFFF;
-  }
-  .ps-fav-hdr h3 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .ps-fav-hdr-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .ps-fav-clr-btn {
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    background: rgba(255, 255, 255, 0.16);
-    color: #FFFFFF;
-    border-radius: 8px;
-    padding: 5px 9px;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .ps-fav-close {
-    border: none;
-    background: rgba(255, 255, 255, 0.22);
-    color: #FFFFFF;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .ps-fav-toolbar {
-    padding: 10px 14px 6px 14px;
-    border-bottom: 1px solid #F1F5F9;
-    background: #FFFFFF;
-  }
-  .ps-fav-search {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 8px 10px;
-    border: 1px solid #CBD5E1;
-    border-radius: 9px;
-    font-size: 13.5px;
-    margin-bottom: 8px;
-    outline: none;
-    background: #F8FAFC;
-    color: #0F172A;
-    font-family: inherit;
-  }
-  .ps-fav-search:focus {
-    border-color: #DB2777;
-    background: #FFFFFF;
-  }
-  .ps-fav-cats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-  .ps-fav-cat-btn {
-    border: 1px solid #E2E8F0;
-    background: #F8FAFC;
-    color: #475569;
-    border-radius: 999px;
-    padding: 4px 9px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .ps-fav-cat-btn.active {
-    background: #DB2777;
-    border-color: #DB2777;
-    color: #FFFFFF;
-  }
-  .ps-fav-body {
-    padding: 12px 14px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .ps-fav-empty {
-    text-align: center;
-    padding: 24px 12px;
-    color: #64748B;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-  .ps-fav-empty strong { color: #BE185D; }
-  .ps-fav-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid #FBCFE8;
-    background: #FDF2F8;
-  }
-  .ps-fav-link {
-    flex: 1 1 auto;
-    min-width: 0;
-    color: #831843;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    word-break: break-word;
-  }
-  .ps-fav-tag {
-    display: inline-flex;
-    align-self: flex-start;
-    padding: 1.5px 6px;
-    border-radius: 5px;
-    font-size: 10px;
-    font-weight: 700;
-    background: #FCE7F3;
-    color: #9D174D;
-  }
-  .ps-fav-tag.cat-rx { background: #CCFBF1; color: #0F766E; }
-  .ps-fav-tag.cat-gest { background: #FCE7F3; color: #9D174D; }
-  .ps-fav-tag.cat-mulher { background: #FBCFE8; color: #831843; }
-  .ps-fav-tag.cat-ped { background: #E0F2FE; color: #0C4A6E; }
-  .ps-fav-tag.cat-ex { background: #FEF3C7; color: #92400E; }
-  .ps-fav-tag.cat-alta { background: #DCFCE7; color: #166534; }
-  .ps-fav-tag.cat-calc { background: #EFF6FF; color: #1E40AF; }
-  .ps-fav-tag.cat-page { background: #E2E8F0; color: #334155; }
-  .ps-fav-rm {
-    flex: 0 0 auto;
-    border: 1px solid #F9A8D4;
-    background: #FFFFFF;
-    color: #BE185D;
-    border-radius: 7px;
-    padding: 4px 8px;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  #ps-fav-toast {
-    position: fixed;
-    left: 50%;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-    transform: translate(-50%, 16px);
-    background: #831843;
-    color: #FFFFFF;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
-    z-index: 2147483646;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.18s ease;
-    white-space: nowrap;
-  }
-  #ps-fav-toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
-  /* Padronização anti-overflow 360px+ nos cabeçalhos de Exames, Pós-Alta, Calculadoras e APS */
-  .ex-card, .alta-card, .calc-card, .aps-card {
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    overflow-wrap: break-word !important;
-  }
-  .ex-card-hdr, .alta-card-hdr, .calc-card-hdr, .aps-card-hdr {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px 8px !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  .ex-card-hdr > *, .alta-card-hdr > *, .calc-card-hdr > *, .aps-card-hdr > * {
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-  .ex-card-title, .alta-card-title, .calc-card-title, .aps-card-title {
-    flex: 1 1 170px !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    overflow-wrap: anywhere !important;
-    word-break: break-word !important;
-    white-space: normal !important;
-  }
-  .ex-hdr-links, .alta-hdr-actions, .calc-hdr-links, .aps-hdr-btns {
-    display: inline-flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 5px !important;
-    flex-shrink: 0 !important;
-    max-width: 100% !important;
-  }
+  .ps-ss-backdrop { z-index: 999995 !important; }
+  .ps-ss-overlay  { z-index: 999996 !important; }
 
   @media (max-width: 768px) {
     #ps-home-screen {
@@ -10077,10 +9596,9 @@ body.ps-pcr-active #ps-subpage-modal #ps-modal-body {
   padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
 }
 </style><style id="prescsos-v203-anamnese-css">
-
 /* === [ANTIGRAVITY v203] Anamnese IA por Áudio — Menu Inferior (5 colunas + ícone 🎙) & Modal Minimalista === */
 #ps-mobile-tabbar {
-  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
 }
 #ps-mobile-tabbar button#ps-tab-anamnese {
   padding: 2px !important;
@@ -10459,69 +9977,6 @@ body.ps-anamnese-active {
   font-weight: 700;
   color: #334155;
 }
-
-/* === Convergência v208: Barra Inferior 6 colunas (Início · Buscar · 🎙 · Favoritos · Calc · Menu) === */
-#ps-mobile-tabbar {
-  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-}
-#ps-mobile-tabbar button,
-#ps-mobile-tabbar a {
-  min-width: 0 !important;
-  white-space: nowrap !important;
-  padding: 4px 1px !important;
-}
-@media screen and (max-width: 420px) {
-  #ps-mobile-tabbar button,
-  #ps-mobile-tabbar a {
-    font-size: 9.2px !important;
-    gap: 1px !important;
-  }
-  #ps-mobile-tabbar button#ps-tab-anamnese .ps-mic-pill {
-    width: 36px !important;
-    height: 36px !important;
-    font-size: 17px !important;
-  }
-}
-#ps-mobile-tabbar .tab-fav-btn {
-  color: #BE185D !important;
-}
-#ps-mobile-tabbar .tab-fav-btn:hover,
-#ps-mobile-tabbar .tab-fav-btn:active {
-  background: #FDF2F8 !important;
-  color: #9D174D !important;
-}
-#ps-mobile-tabbar .tab-fav-btn svg {
-  stroke: #DB2777 !important;
-  fill: rgba(236, 72, 153, 0.16) !important;
-}
-#ps-mobile-tabbar .tab-fav-ico-wrap {
-  position: relative !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  line-height: 1 !important;
-}
-#ps-mobile-tabbar .tab-fav-badge {
-  position: absolute !important;
-  top: -4px !important;
-  right: -9px !important;
-  min-width: 14px !important;
-  height: 14px !important;
-  padding: 0 3.5px !important;
-  border-radius: 999px !important;
-  background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%) !important;
-  color: #FFFFFF !important;
-  font-size: 8.5px !important;
-  font-weight: 800 !important;
-  line-height: 14px !important;
-  text-align: center !important;
-  box-shadow: 0 1px 3px rgba(157, 23, 77, 0.35) !important;
-  pointer-events: none !important;
-}
-#ps-mobile-tabbar .tab-fav-badge[data-count="0"] {
-  display: none !important;
-}
-
 </style><style id="prescsos-v204-anamnese-uniform-css">
 /* === [ANTIGRAVITY v204] Altura uniforme das 10 caixas preenchíveis da Anamnese IA + placeholder adaptado === */
 #ps-anamnese-modal .ana-section .ana-ta,
@@ -10793,7 +10248,86 @@ body.ps-labs-active {
   text-align: center;
   line-height: 1.35;
 }
-</style></head>
+</style><style id="prescsos-v210-layout-audit-css">
+/* === PrescSOS v210 — Auditoria de Layout Mobile (Calculadoras / Vacinação / Menu Inferior 5 itens) === */
+#ps-mobile-tabbar {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+#ps-mobile-tabbar button,
+#ps-mobile-tabbar a {
+  min-width: 0 !important;
+}
+@media screen and (max-width: 640px) {
+  .calc-jump-pills {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .calc-jump-pills a,
+  .calc-jump-pill {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+    padding: 7px 6px !important;
+  }
+  .vax-stage {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+  }
+  .vax-stage-age {
+    flex: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    padding: 5px 10px !important;
+    white-space: normal !important;
+    word-break: normal !important;
+  }
+  .vax-stage-chips {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .vax-chip {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    line-height: 1.25 !important;
+  }
+  .vax-chip > span {
+    min-width: 0 !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+}
+</style>
+</head>
 <body>
 <div class="no-print" id="interactive-toolbar">
 <a aria-label="PrescSOS — Início" class="brand-pressos" href="#top">
@@ -11064,12 +10598,12 @@ body.ps-labs-active {
 </div>
 <div class="hma-hdr-right">
 <span class="hma-mode-badge" id="ecg-mode-badge"><span class="hma-mode-dot"></span><span id="ecg-mode-text">Motor Offline</span></span>
-<button class="hma-cfg-btn" id="ecg-cfg-toggle" onclick="ecgToggleCfg()" type="button">Chave Própria</button>
+<button class="hma-cfg-btn" id="ecg-cfg-toggle" onclick="ecgToggleCfg()" type="button">Ativar IA Gratuita (1 min)</button>
 </div>
 </div>
 <div class="hma-cfg-drawer" id="ecg-cfg-drawer">
 <p class="hma-cfg-intro">
-<strong>IA Pronta ativa (Gemini 3.8 Flash):</strong> você já pode usar a <strong>ECG-IA</strong> e a <strong>PrescIA</strong> imediatamente. Se preferir usar sua própria chave gratuita do Google (opcional), siga os 3 passos abaixo — e volte para a IA Pronta quando quiser.
+<strong>Ative a IA gratuita em 3 passos (1 minuto, sem cartão):</strong> libera ao mesmo tempo a <strong>ECG-IA</strong> e a <strong>PrescIA</strong> neste aparelho.
       </p>
 <div class="hma-steps-box">
 <div class="hma-step-row">
@@ -11085,36 +10619,34 @@ body.ps-labs-active {
 </div>
 <div class="hma-step-row">
 <span class="hma-step-num">2</span>
-<div>Toque em <strong>Criar chave de API</strong> (<em>Create API key</em>) e depois em <strong>Copiar</strong>.</div>
+<div>Toque em <strong>Criar código</strong> (<em>Create API key</em>) e depois em <strong>Copiar</strong>.</div>
 </div>
 <div class="hma-step-row">
 <span class="hma-step-num">3</span>
-<div>Cole o código abaixo e toque em <strong>Salvar Chave Própria</strong> (fica salvo só no seu aparelho).</div>
+<div>Cole o código abaixo e toque em <strong>Ativar IA</strong>.</div>
 </div>
 </div>
 <div class="hma-cfg-grid">
 <div class="hma-cfg-field">
-<label for="ecg-api-key">Chave própria do Google (opcional · salva apenas neste aparelho)</label>
+<label for="ecg-api-key">Código gratuito do Google (salvo apenas neste aparelho)</label>
 <div class="hma-key-wrap">
-<input autocomplete="off" class="hma-cfg-input" id="ecg-api-key" placeholder="Cole sua chave do Google (AQ... ou AIza...)" spellcheck="false" type="password"/>
+<input autocomplete="off" class="hma-cfg-input" id="ecg-api-key" placeholder="Cole aqui o código copiado (AIza...)" spellcheck="false" type="password"/>
 <button class="hma-btn-sm hma-btn-test" onclick="ecgToggleKeyVis(this)" type="button">Mostrar</button>
 </div>
 </div>
 <div class="hma-cfg-field">
-<label for="ecg-api-model">Modelo Gemini</label>
+<label for="ecg-api-model">Velocidade / Modelo (Gratuito)</label>
 <select class="hma-cfg-select" id="ecg-api-model">
-<option value="gemini-3.8-flash">Gemini 3.8 Flash (Padrão · Recomendado)</option>
-<option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ultra-rápido)</option>
-<option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (Alternativa rápida)</option>
+<option value="gemini-2.5-flash">Gemini 2.5 Flash (Ultra-rápido · Visão)</option>
+<option value="gemini-2.0-flash">Gemini 2.0 Flash (Alternativa rápida)</option>
+<option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
 </select>
 </div>
 </div>
 <div class="hma-cfg-actions">
-<button class="hma-btn-sm hma-btn-save" onclick="ecgSaveCfg()" type="button">Salvar Chave Própria</button>
-<button class="hma-btn-sm hma-btn-test" onclick="ecgTestKey()" type="button">Testar Conexão</button>
-<button class="hma-btn-sm hma-btn-del" onclick="ecgClearKey()" type="button">Voltar para IA Pronta</button>
+<button class="hma-btn-sm hma-btn-save" onclick="ecgSaveCfg()" type="button">Ativar IA</button>
+<button class="hma-btn-sm hma-btn-del" onclick="ecgClearKey()" type="button">Desativar</button>
 </div>
-<div class="hma-cfg-status" id="ecg-cfg-status"></div>
 <div class="hma-cfg-lgpd">
 <strong>Sigilo Médico / LGPD:</strong> corte ou oculte nome, CPF e prontuário do paciente antes de fotografar ou enviar o traçado do ECG.
       </div>
@@ -29980,49 +29512,7 @@ function copyApsDoc(btn) {
       if (!opened) window.prescsosCopyKeyUrl(linkEl);
     };
   }
-  const DEFAULT_AI_MODEL = "gemini-3.8-flash";
-  const FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
-
-  function _normalizeAiModel(m) {
-    const raw = String(m || "").trim();
-    if (!raw || /^gemini-(1\.5|2\.0|2\.5)-/i.test(raw)) return DEFAULT_AI_MODEL;
-    if (FALLBACK_MODELS.indexOf(raw) === -1) return DEFAULT_AI_MODEL;
-    return raw;
-  }
-
-  function _buildModelGenConfig(model, baseCfg) {
-    const cfg = Object.assign({}, baseCfg);
-    if (/^gemini-3\.8-/i.test(model)) {
-      cfg.thinkingConfig = { thinkingLevel: "low" };
-      cfg.maxOutputTokens = Math.max(cfg.maxOutputTokens || 2048, 2048);
-    } else {
-      delete cfg.thinkingConfig;
-      cfg.maxOutputTokens = Math.max(cfg.maxOutputTokens || 1800, 1800);
-    }
-    return cfg;
-  }
-
-  function _extractNonThoughtText(data) {
-    const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && Array.isArray(data.candidates[0].content.parts))
-      ? data.candidates[0].content.parts : [];
-    const main = parts.filter(p => p && !p.thought && typeof p.text === "string").map(p => p.text).join("").trim();
-    return main || (parts[0] && typeof parts[0].text === "string" ? parts[0].text.trim() : "");
-  }
-
-  function _parseJsonSafe(textOut) {
-    const cleaned = String(textOut || "").replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
-    try { return JSON.parse(cleaned); } catch (_) {
-      const a = cleaned.indexOf("{");
-      const b = cleaned.lastIndexOf("}");
-      if (a !== -1 && b > a) return JSON.parse(cleaned.slice(a, b + 1));
-      throw _;
-    }
-  }
-
-  window._prescsosNormalizeModel = _normalizeAiModel;
-  window._prescsosBuildGenConfig = _buildModelGenConfig;
-  window._prescsosExtractText = _extractNonThoughtText;
-  window._prescsosParseJson = _parseJsonSafe;
+  const FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"];
   let _popMode = "auto";
   let _catalog = null;
 
@@ -30544,52 +30034,40 @@ function copyApsDoc(btn) {
       "Descrição clínica / HMA do caso:\n" + rawText + "\n\n" +
       "Catálogo de prescrições disponíveis no PrescSOS (formato id|título|CID):\n" + compactList;
 
-    const normPref = _normalizeAiModel(preferredModel);
-    const modelsToTry = [normPref].concat(FALLBACK_MODELS.filter(m => m !== normPref));
+    const modelsToTry = [preferredModel].concat(FALLBACK_MODELS.filter(m => m !== preferredModel));
     let lastErr = "Falha na conexão com a API Gemini";
 
     const proxyUrl = (window.PRESCSOS_AI_PROXY_URL || "").trim();
-    const attempts = [];
-    if (apiKey) {
-      for (const m of modelsToTry) attempts.push({ model: m, viaProxy: false });
-      if (proxyUrl) attempts.push({ model: normPref, viaProxy: true });
-    } else if (proxyUrl) {
-      attempts.push({ model: normPref, viaProxy: true });
-      if (normPref !== "gemini-3.5-flash-lite") attempts.push({ model: "gemini-3.5-flash-lite", viaProxy: true });
-    }
-    for (const att of attempts) {
-      const model = att.model;
-      const useProxy = att.viaProxy;
+    const useProxy = !apiKey && !!proxyUrl;
+    for (const model of modelsToTry) {
       const payloadObj = {
         system_instruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        generationConfig: _buildModelGenConfig(model, {
+        generationConfig: {
           responseMimeType: "application/json",
           temperature: 0.1,
-          maxOutputTokens: 2048
-        })
+          maxOutputTokens: 1800
+        }
       };
+      if (model.indexOf("2.5") !== -1) {
+        payloadObj.generationConfig.thinkingConfig = { thinkingBudget: 1024 };
+      }
       const url = useProxy
         ? proxyUrl
-        : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
-      const reqHeaders = useProxy
-        ? { "Content-Type": "application/json" }
-        : { "Content-Type": "application/json", "x-goog-api-key": apiKey };
+        : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 28000);
       try {
         const resp = await fetch(url, {
           method: "POST",
-          headers: reqHeaders,
+          headers: { "Content-Type": "application/json" },
           signal: controller.signal,
           body: JSON.stringify(useProxy ? { model: model, payload: payloadObj } : payloadObj)
         });
         clearTimeout(timer);
 
         if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
-          lastErr = "Chave da API inválida ou sem permissão (HTTP " + resp.status + ")";
-          if (!useProxy && proxyUrl) continue;
-          throw new Error(lastErr);
+          throw new Error("Chave da API inválida ou sem permissão (HTTP " + resp.status + ")");
         }
         if (resp.status === 404 || resp.status === 429 || resp.status >= 500) {
           lastErr = resp.status === 429 ? "Limite gratuito temporário atingido (HTTP 429)" : ("Modelo indisponível (HTTP " + resp.status + ")");
@@ -30600,15 +30078,24 @@ function copyApsDoc(btn) {
           continue;
         }
 
-        const usedModel = (useProxy && resp.headers && resp.headers.get("X-PrescSOS-Model")) || model;
         const data = await resp.json();
-        const textOut = _extractNonThoughtText(data);
+        const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        // Em modelos Gemini 2.5 com thinking ativo, a resposta JSON fica na última part não-thought
+        let textOut = "";
+        for (let pi = parts.length - 1; pi >= 0; pi--) {
+          if (parts[pi] && !parts[pi].thought && typeof parts[pi].text === "string" && parts[pi].text.trim()) {
+            textOut = parts[pi].text;
+            break;
+          }
+        }
+        if (!textOut && parts[0] && parts[0].text) textOut = parts[0].text;
         if (!textOut) {
           lastErr = "Resposta vazia da API";
           continue;
         }
 
-        const parsed = _parseJsonSafe(textOut);
+        const cleanJson = textOut.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsed = JSON.parse(cleanJson);
         const rawHyps = Array.isArray(parsed.hypotheses) ? parsed.hypotheses : [];
         const cardMap = new Map(catalog.map(c => [c.id, c]));
         const validHyps = [];
@@ -30654,8 +30141,7 @@ function copyApsDoc(btn) {
 
         return {
           source: "gemini",
-          model: usedModel,
-          viaProxy: useProxy,
+          model,
           pop,
           clinicalSummary: String(parsed.clinical_summary || "").slice(0, 200),
           redFlags: Array.isArray(parsed.red_flags) ? parsed.red_flags.filter(Boolean).slice(0, 5) : [],
@@ -30807,32 +30293,25 @@ function copyApsDoc(btn) {
     }
   };
 
-  window.hmaUpdateBadge = function(skipPeerSync) {
+  window.hmaUpdateBadge = function() {
     const key = (localStorage.getItem(LS_KEY) || "").trim();
     const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
     const badge = document.getElementById("hma-mode-badge");
     const text = document.getElementById("hma-mode-text");
-    const cfgBtn = document.getElementById("hma-cfg-toggle");
     const toggleWrap = document.getElementById("hma-offline-toggle");
     const forceOff = document.getElementById("hma-force-offline");
     const isForceOff = forceOff ? forceOff.checked : false;
 
     const hasAi = Boolean(key) || hasProxy;
     if (toggleWrap) toggleWrap.classList.toggle("visible", hasAi);
-    if (cfgBtn) {
-      cfgBtn.textContent = key ? "Chave Própria ✓" : (hasProxy ? "Chave Própria" : "Ativar IA Gratuita");
-    }
-    if (badge && text) {
-      if (hasAi && !isForceOff) {
-        badge.classList.add("is-ai");
-        text.textContent = key ? "Chave Própria (IA)" : "IA Ativa (Pronta)";
-      } else {
-        badge.classList.remove("is-ai");
-        text.textContent = hasAi ? "Offline (Manual)" : "Motor Offline";
-      }
-    }
-    if (!skipPeerSync && typeof window.ecgUpdateBadge === "function") {
-      window.ecgUpdateBadge(true);
+    if (!badge || !text) return;
+
+    if (hasAi && !isForceOff) {
+      badge.classList.add("is-ai");
+      text.textContent = hasProxy && !key ? "IA Ativa (Pronta)" : "Gemini IA (Gratuito)";
+    } else {
+      badge.classList.remove("is-ai");
+      text.textContent = hasAi ? "Offline (Manual)" : "Motor Offline";
     }
   };
 
@@ -30840,54 +30319,24 @@ function copyApsDoc(btn) {
     const inp = document.getElementById("hma-api-key");
     const sel = document.getElementById("hma-model-select");
     const st = document.getElementById("hma-cfg-status");
-    const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
-    const key = inp ? inp.value.trim().replace(/^["']|["']$/g, "") : "";
-    const model = _normalizeAiModel(sel ? sel.value : DEFAULT_AI_MODEL);
-    localStorage.setItem(LS_MODEL, model);
-
+    const key = inp ? inp.value.trim() : "";
+    const model = sel ? sel.value : "gemini-2.5-flash";
     if (!key) {
-      if (hasProxy) {
-        localStorage.removeItem(LS_KEY);
-        const ecgInp = document.getElementById("ecg-api-key");
-        const ecgSel = document.getElementById("ecg-api-model");
-        if (ecgInp) ecgInp.value = "";
-        if (ecgSel) ecgSel.value = model;
-        if (st) { st.className = "hma-cfg-status ok"; st.textContent = "IA Pronta do PrescSOS ativa (" + model + ")."; }
-        window.hmaUpdateBadge();
-        return;
-      }
       if (st) { st.className = "hma-cfg-status err"; st.textContent = "Cole uma chave válida do Google AI Studio antes de salvar."; }
       return;
     }
     localStorage.setItem(LS_KEY, key);
-    if (inp) inp.value = key;
-    const ecgInp = document.getElementById("ecg-api-key");
-    const ecgSel = document.getElementById("ecg-api-model");
-    if (ecgInp) ecgInp.value = key;
-    if (ecgSel) ecgSel.value = model;
-    if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave própria salva neste aparelho (" + model + "). Você pode voltar para a IA Pronta quando quiser."; }
+    localStorage.setItem(LS_MODEL, model);
+    if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave salva localmente no dispositivo. Modo híbrido com Gemini IA ativado."; }
     window.hmaUpdateBadge();
   };
 
   window.hmaClearKey = function() {
     localStorage.removeItem(LS_KEY);
-    localStorage.setItem(LS_MODEL, DEFAULT_AI_MODEL);
-    const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
     const inp = document.getElementById("hma-api-key");
-    const sel = document.getElementById("hma-model-select");
-    const ecgInp = document.getElementById("ecg-api-key");
-    const ecgSel = document.getElementById("ecg-api-model");
     const st = document.getElementById("hma-cfg-status");
     if (inp) inp.value = "";
-    if (sel) sel.value = DEFAULT_AI_MODEL;
-    if (ecgInp) ecgInp.value = "";
-    if (ecgSel) ecgSel.value = DEFAULT_AI_MODEL;
-    if (st) {
-      st.className = hasProxy ? "hma-cfg-status ok" : "hma-cfg-status";
-      st.textContent = hasProxy
-        ? "Chave própria removida. IA Pronta do PrescSOS (Gemini 3.8 Flash) restaurada!"
-        : "Chave removida. O app operará apenas no motor offline.";
-    }
+    if (st) { st.className = "hma-cfg-status"; st.textContent = "Chave removida. O app operará apenas no motor offline."; }
     window.hmaUpdateBadge();
   };
 
@@ -30895,63 +30344,29 @@ function copyApsDoc(btn) {
     const inp = document.getElementById("hma-api-key");
     const sel = document.getElementById("hma-model-select");
     const st = document.getElementById("hma-cfg-status");
-    const proxyUrl = (window.PRESCSOS_AI_PROXY_URL || "").trim();
-    const key = ((inp && inp.value.trim()) || (localStorage.getItem(LS_KEY) || "").trim()).replace(/^["']|["']$/g, "");
-    const model = _normalizeAiModel(sel ? sel.value : DEFAULT_AI_MODEL);
-
+    const key = (inp && inp.value.trim()) || (localStorage.getItem(LS_KEY) || "").trim();
+    const model = sel ? sel.value : "gemini-2.5-flash";
     if (!key) {
-      if (!proxyUrl) {
-        if (st) { st.className = "hma-cfg-status err"; st.textContent = "Informe sua chave da API Gemini para testar."; }
-        return;
-      }
-      if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando IA Pronta (" + model + ")..."; }
-      try {
-        const resp = await fetch(proxyUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ model: model, payload: { contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: _buildModelGenConfig(model, { maxOutputTokens: 32 }) } })
-        });
-        if (resp.ok) {
-          const used = (resp.headers && resp.headers.get("X-PrescSOS-Model")) || model;
-          if (st) { st.className = "hma-cfg-status ok"; st.textContent = "IA Pronta ativa e respondendo normalmente (" + used + ")!"; }
-        } else {
-          if (st) { st.className = "hma-cfg-status err"; st.textContent = "IA Pronta temporariamente indisponível (HTTP " + resp.status + ")."; }
-        }
-      } catch (e) {
-        if (st) { st.className = "hma-cfg-status err"; st.textContent = "Sem acesso à internet. O motor offline segue disponível."; }
-      }
+      if (st) { st.className = "hma-cfg-status err"; st.textContent = "Informe sua chave da API Gemini para testar."; }
       return;
     }
-
-    if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando chave própria com " + model + "..."; }
-    const testModels = [model].concat(FALLBACK_MODELS.filter(m => m !== model));
-    let lastStatus = 0;
+    if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando conexão com " + model + "..."; }
     try {
-      for (const tm of testModels) {
-        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(tm) + ":generateContent";
-        const resp = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({ contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: _buildModelGenConfig(tm, { maxOutputTokens: 32 }) })
-        });
-        if (resp.ok) {
-          localStorage.setItem(LS_KEY, key);
-          localStorage.setItem(LS_MODEL, model);
-          const ecgInp = document.getElementById("ecg-api-key");
-          const ecgSel = document.getElementById("ecg-api-model");
-          if (ecgInp) ecgInp.value = key;
-          if (ecgSel) ecgSel.value = model;
-          if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave própria confirmada (" + tm + ") e salva neste aparelho!"; }
-          window.hmaUpdateBadge();
-          return;
-        }
-        lastStatus = resp.status;
-        if (resp.status === 401 || resp.status === 403) break;
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: { maxOutputTokens: 8 } })
+      });
+      if (resp.ok) {
+        localStorage.setItem(LS_KEY, key);
+        localStorage.setItem(LS_MODEL, model);
+        if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Conexão confirmada com " + model + " (Plano Gratuito). Chave salva."; }
+        window.hmaUpdateBadge();
+      } else {
+        const msg = resp.status === 429 ? "Limite temporário (429) — chave válida, aguarde alguns segundos." : ("Falha HTTP " + resp.status + " — verifique a chave ou troque o modelo.");
+        if (st) { st.className = "hma-cfg-status err"; st.textContent = msg; }
       }
-      const msg = lastStatus === 429
-        ? "Limite temporário (429) — chave válida, aguarde alguns segundos."
-        : ("Falha HTTP " + lastStatus + " — verifique a chave ou toque em Voltar para IA Pronta.");
-      if (st) { st.className = "hma-cfg-status err"; st.textContent = msg; }
     } catch (e) {
       if (st) { st.className = "hma-cfg-status err"; st.textContent = "Sem acesso à internet ou bloqueio de rede. O motor offline segue disponível."; }
     }
@@ -30972,13 +30387,13 @@ function copyApsDoc(btn) {
 
     const apiKey = (localStorage.getItem(LS_KEY) || "").trim();
     const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
-    const model = _normalizeAiModel(localStorage.getItem(LS_MODEL) || DEFAULT_AI_MODEL);
+    const model = localStorage.getItem(LS_MODEL) || "gemini-2.5-flash";
     const forceOff = document.getElementById("hma-force-offline");
-    const useAi = (Boolean(apiKey) || hasProxy) && !(forceOff && forceOff.checked) && (navigator.onLine !== false);
+    const useAi = (Boolean(apiKey) || hasProxy) && !(forceOff && forceOff.checked);
 
     if (!useAi) {
       const offlineRes = _runOfflineEngine(raw);
-      const reason = ((apiKey || hasProxy) && navigator.onLine === false) ? "Dispositivo sem internet" : "";
+      const reason = (apiKey && navigator.onLine === false) ? "Dispositivo sem internet" : "";
       _renderResults(offlineRes, reason);
       return;
     }
@@ -31002,15 +30417,11 @@ function copyApsDoc(btn) {
 
   window.addEventListener("DOMContentLoaded", function() {
     const savedKey = localStorage.getItem(LS_KEY) || "";
-    const rawSavedModel = localStorage.getItem(LS_MODEL) || "";
-    const savedModel = _normalizeAiModel(rawSavedModel);
-    if (rawSavedModel && rawSavedModel !== savedModel) {
-      localStorage.setItem(LS_MODEL, savedModel);
-    }
+    const savedModel = localStorage.getItem(LS_MODEL) || "gemini-2.5-flash";
     const inp = document.getElementById("hma-api-key");
     const sel = document.getElementById("hma-model-select");
     if (inp && savedKey) inp.value = savedKey;
-    if (sel) sel.value = savedModel;
+    if (sel && savedModel) sel.value = savedModel;
     window.hmaUpdateBadge();
   });
 })();
@@ -31107,139 +30518,12 @@ document.addEventListener("keydown", function(e) {
   if (e.key === "Escape") closeAppMenu();
 });
 </script>
-<style id="prescsos-pwa-update-style">
-#prescsos-update-banner {
-  position: fixed;
-  left: 50%;
-  bottom: max(76px, calc(68px + env(safe-area-inset-bottom)));
-  transform: translateX(-50%);
-  z-index: 9999;
-  display: none;
-  align-items: center;
-  gap: 12px;
-  max-width: min(520px, calc(100vw - 24px));
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: #0B3948;
-  color: #FFFFFF;
-  border: 1px solid #14B8A6;
-  box-shadow: 0 14px 36px rgba(11, 57, 72, 0.35);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13.5px;
-  line-height: 1.35;
-}
-#prescsos-update-banner.show { display: flex; }
-#prescsos-update-banner .ps-upd-text { flex: 1 1 auto; }
-#prescsos-update-banner .ps-upd-title { font-weight: 800; color: #5EEAD4; display: block; margin-bottom: 2px; }
-#prescsos-update-banner .ps-upd-btn {
-  flex: 0 0 auto;
-  background: #14B8A6;
-  color: #042F2E;
-  border: none;
-  border-radius: 9px;
-  padding: 8px 13px;
-  font-weight: 800;
-  font-size: 13px;
-  cursor: pointer;
-}
-#prescsos-update-banner .ps-upd-btn:hover { background: #2DD4BF; }
-#prescsos-update-banner .ps-upd-close {
-  flex: 0 0 auto;
-  background: transparent;
-  color: #CBD5E1;
-  border: none;
-  font-size: 18px;
-  line-height: 1;
-  padding: 4px 6px;
-  cursor: pointer;
-}
-@media print { #prescsos-update-banner { display: none !important; } }
-</style>
-<div class="no-print" id="prescsos-update-banner" role="status" aria-live="polite">
-  <div class="ps-upd-text">
-    <span class="ps-upd-title">Nova versão disponível</span>
-    <span id="prescsos-update-msg">Atualização do PrescSOS pronta para uso offline.</span>
-  </div>
-  <button type="button" class="ps-upd-btn" id="prescsos-update-now">Atualizar agora</button>
-  <button type="button" class="ps-upd-close" id="prescsos-update-dismiss" aria-label="Fechar aviso">&times;</button>
-</div>
-<script id="prescsos-pwa-manager">
-(function() {
-  if (!('serviceWorker' in navigator)) return;
-  const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-  if (!isSecure) return;
-
-  const banner = document.getElementById('prescsos-update-banner');
-  const msgEl = document.getElementById('prescsos-update-msg');
-  const updateBtn = document.getElementById('prescsos-update-now');
-  const dismissBtn = document.getElementById('prescsos-update-dismiss');
-  let waitingWorker = null;
-  let hadController = !!navigator.serviceWorker.controller;
-
-  function showUpdateBanner(worker, versionLabel) {
-    waitingWorker = worker || null;
-    if (msgEl && versionLabel) {
-      msgEl.textContent = 'PrescSOS atualizado (' + versionLabel + ') pronto para uso offline.';
-    }
-    if (banner) banner.classList.add('show');
-  }
-
-  if (updateBtn) {
-    updateBtn.addEventListener('click', function() {
-      updateBtn.disabled = true;
-      updateBtn.textContent = 'Atualizando...';
-      if (waitingWorker) {
-        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
-      }
-      window.location.reload();
-    });
-  }
-  if (dismissBtn) {
-    dismissBtn.addEventListener('click', function() {
-      if (banner) banner.classList.remove('show');
-    });
-  }
-
-  navigator.serviceWorker.addEventListener('message', function(event) {
-    const data = event.data || {};
-    if (data.type === 'PRESCSOS_SW_ACTIVATED' && hadController) {
-      showUpdateBanner(null, data.version || '');
-    }
-  });
-
-  navigator.serviceWorker.addEventListener('controllerchange', function() {
-    if (hadController) {
-      showUpdateBanner(null, '');
-    } else {
-      hadController = true;
-    }
-  });
-
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function(reg) {
-      if (reg.waiting && navigator.serviceWorker.controller) {
-        showUpdateBanner(reg.waiting, '');
-      }
-      reg.addEventListener('updatefound', function() {
-        const newWorker = reg.installing;
-        if (!newWorker) return;
-        newWorker.addEventListener('statechange', function() {
-          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-            showUpdateBanner(newWorker, '');
-          }
-        });
-      });
-      document.addEventListener('visibilitychange', function() {
-        if (document.visibilityState === 'visible') {
-          reg.update().catch(function() {});
-        }
-      });
-      setInterval(function() {
-        reg.update().catch(function() {});
-      }, 30 * 60 * 1000);
-    }).catch(function() {});
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
   });
-})();
+}
 </script>
 <script id="ectopica-flow-js">
 (function(){
@@ -31378,7 +30662,6 @@ document.addEventListener("keydown", function(e) {
 </svg>
 <span>Buscar</span>
 </button><button aria-label="Anamnese por Áudio (IA)" id="ps-tab-anamnese" onclick="if(window.psAnamnese)psAnamnese.open()" title="Anamnese por Áudio (IA)" type="button"><span aria-hidden="true" class="ps-mic-pill">🎙</span></button>
-<button aria-label="Favoritos" class="tab-fav-btn" id="ps-tab-fav-btn" onclick="if(typeof openFavoritesModal==='function'){openFavoritesModal(event);}" type="button"><span class="tab-fav-ico-wrap"><svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span class="tab-fav-badge" data-count="0" data-fav-count="1">0</span></span><span>Favoritos</span></button>
 <a aria-label="Calculadoras" href="#capXXI">
 <svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
 <rect height="20" rx="2" width="16" x="4" y="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="8" x2="10" y1="11" y2="11"></line><line x1="14" x2="16" y1="11" y2="11"></line><line x1="8" x2="10" y1="16" y2="16"></line><line x1="14" x2="16" y1="16" y2="16"></line>
@@ -33777,8 +33060,7 @@ document.addEventListener("keydown", function(e) {
   const LS_KEY = "precsos_gemini_api_key";
   const LS_MODEL = "precsos_gemini_model";
   const KEY_URL = "https://aistudio.google.com/apikey";
-  const ECG_DEFAULT_MODEL = "gemini-3.8-flash";
-  const ECG_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+  const ECG_FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"];
   let _ecgBase64 = "";
   let _ecgMime = "image/jpeg";
 
@@ -33838,36 +33120,20 @@ document.addEventListener("keydown", function(e) {
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  function _ecgNormModel(m) {
-    if (typeof window._prescsosNormalizeModel === "function") return window._prescsosNormalizeModel(m);
-    const raw = String(m || "").trim();
-    if (!raw || /^gemini-(1\.5|2\.0|2\.5)-/i.test(raw)) return ECG_DEFAULT_MODEL;
-    return ECG_FALLBACK_MODELS.indexOf(raw) !== -1 ? raw : ECG_DEFAULT_MODEL;
-  }
-
-  function updateEcgStatus(skipPeerSync) {
+  function updateEcgStatus() {
     const badge = document.getElementById("ecg-mode-badge");
     const txt = document.getElementById("ecg-mode-text");
-    const cfgBtn = document.getElementById("ecg-cfg-toggle");
+    if (!badge || !txt) return;
     const key = (localStorage.getItem(LS_KEY) || "").trim();
     const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
-    if (cfgBtn) {
-      cfgBtn.textContent = key ? "Chave Própria ✓" : (hasProxy ? "Chave Própria" : "Ativar IA Gratuita");
-    }
-    if (badge && txt) {
-      if (key || hasProxy) {
-        badge.classList.add("is-ai");
-        txt.textContent = key ? "Chave Própria (IA)" : "IA Ativa (Pronta)";
-      } else {
-        badge.classList.remove("is-ai");
-        txt.textContent = "Motor Offline";
-      }
-    }
-    if (!skipPeerSync && typeof window.hmaUpdateBadge === "function") {
-      window.hmaUpdateBadge(true);
+    if (key || hasProxy) {
+      badge.classList.add("is-ai");
+      txt.textContent = hasProxy && !key ? "IA Ativa (Pronta)" : "IA Ativa (SBC·AHA·ESC)";
+    } else {
+      badge.classList.remove("is-ai");
+      txt.textContent = "Motor Offline";
     }
   }
-  window.ecgUpdateBadge = updateEcgStatus;
 
   window.ecgSwitchTab = function(tab) {
     const pPhoto = document.getElementById("ecg-panel-photo");
@@ -33891,7 +33157,7 @@ document.addEventListener("keydown", function(e) {
       const inp = document.getElementById("ecg-api-key");
       if (inp) inp.value = localStorage.getItem(LS_KEY) || "";
       const sel = document.getElementById("ecg-api-model");
-      const savedM = _ecgNormModel(localStorage.getItem(LS_MODEL) || ECG_DEFAULT_MODEL);
+      const savedM = localStorage.getItem(LS_MODEL) || "gemini-2.5-flash";
       if (sel && Array.from(sel.options).some(o => o.value === savedM)) sel.value = savedM;
     }
   };
@@ -33907,121 +33173,23 @@ document.addEventListener("keydown", function(e) {
   window.ecgSaveCfg = function() {
     const inp = document.getElementById("ecg-api-key");
     const sel = document.getElementById("ecg-api-model");
-    const st = document.getElementById("ecg-cfg-status");
-    const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
-    const key = (inp && inp.value || "").trim().replace(/^["']|["']$/g, "");
-    const model = _ecgNormModel(sel ? sel.value : ECG_DEFAULT_MODEL);
-    localStorage.setItem(LS_MODEL, model);
-
-    const hmaInp = document.getElementById("hma-api-key");
-    const hmaSel = document.getElementById("hma-model-select");
-    if (hmaSel) hmaSel.value = model;
-
+    const key = (inp && inp.value || "").trim();
     if (key) {
       localStorage.setItem(LS_KEY, key);
-      if (inp) inp.value = key;
-      if (hmaInp) hmaInp.value = key;
-      if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave própria salva neste aparelho (" + model + "). Você pode voltar para a IA Pronta quando quiser."; }
-    } else if (hasProxy) {
-      localStorage.removeItem(LS_KEY);
-      if (hmaInp) hmaInp.value = "";
-      if (st) { st.className = "hma-cfg-status ok"; st.textContent = "IA Pronta do PrescSOS ativa (" + model + ")."; }
+      if (sel && sel.value) localStorage.setItem(LS_MODEL, sel.value);
     } else {
       localStorage.removeItem(LS_KEY);
-      if (st) { st.className = "hma-cfg-status err"; st.textContent = "Cole uma chave válida do Google AI Studio antes de salvar."; }
     }
     updateEcgStatus();
+    const p = document.getElementById("ecg-cfg-drawer");
+    if (p) p.classList.remove("open");
   };
 
   window.ecgClearKey = function() {
     localStorage.removeItem(LS_KEY);
-    localStorage.setItem(LS_MODEL, ECG_DEFAULT_MODEL);
-    const hasProxy = !!(window.PRESCSOS_AI_PROXY_URL || "").trim();
     const inp = document.getElementById("ecg-api-key");
-    const sel = document.getElementById("ecg-api-model");
-    const hmaInp = document.getElementById("hma-api-key");
-    const hmaSel = document.getElementById("hma-model-select");
-    const st = document.getElementById("ecg-cfg-status");
     if (inp) inp.value = "";
-    if (sel) sel.value = ECG_DEFAULT_MODEL;
-    if (hmaInp) hmaInp.value = "";
-    if (hmaSel) hmaSel.value = ECG_DEFAULT_MODEL;
-    if (st) {
-      st.className = hasProxy ? "hma-cfg-status ok" : "hma-cfg-status";
-      st.textContent = hasProxy
-        ? "Chave própria removida. IA Pronta do PrescSOS (Gemini 3.8 Flash) restaurada!"
-        : "Chave removida. Use a aba Checklist Offline.";
-    }
     updateEcgStatus();
-  };
-
-  window.ecgTestKey = async function() {
-    const inp = document.getElementById("ecg-api-key");
-    const sel = document.getElementById("ecg-api-model");
-    const st = document.getElementById("ecg-cfg-status");
-    const proxyUrl = (window.PRESCSOS_AI_PROXY_URL || "").trim();
-    const key = ((inp && inp.value.trim()) || (localStorage.getItem(LS_KEY) || "").trim()).replace(/^["']|["']$/g, "");
-    const model = _ecgNormModel(sel ? sel.value : ECG_DEFAULT_MODEL);
-    const mkCfg = (m) => (typeof window._prescsosBuildGenConfig === "function")
-      ? window._prescsosBuildGenConfig(m, { maxOutputTokens: 32 })
-      : { maxOutputTokens: 32 };
-
-    if (!key) {
-      if (!proxyUrl) {
-        if (st) { st.className = "hma-cfg-status err"; st.textContent = "Informe sua chave da API Gemini para testar."; }
-        return;
-      }
-      if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando IA Pronta (" + model + ")..."; }
-      try {
-        const resp = await fetch(proxyUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ model: model, payload: { contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: mkCfg(model) } })
-        });
-        if (resp.ok) {
-          const used = (resp.headers && resp.headers.get("X-PrescSOS-Model")) || model;
-          if (st) { st.className = "hma-cfg-status ok"; st.textContent = "IA Pronta ativa e respondendo normalmente (" + used + ")!"; }
-        } else {
-          if (st) { st.className = "hma-cfg-status err"; st.textContent = "IA Pronta temporariamente indisponível (HTTP " + resp.status + ")."; }
-        }
-      } catch (e) {
-        if (st) { st.className = "hma-cfg-status err"; st.textContent = "Sem acesso à internet. Use a aba Checklist Offline."; }
-      }
-      return;
-    }
-
-    if (st) { st.className = "hma-cfg-status"; st.textContent = "Testando chave própria com " + model + "..."; }
-    const testModels = [model].concat(ECG_FALLBACK_MODELS.filter(m => m !== model));
-    let lastStatus = 0;
-    try {
-      for (const tm of testModels) {
-        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(tm) + ":generateContent";
-        const resp = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({ contents: [{ parts: [{ text: "Responda apenas OK" }] }], generationConfig: mkCfg(tm) })
-        });
-        if (resp.ok) {
-          localStorage.setItem(LS_KEY, key);
-          localStorage.setItem(LS_MODEL, model);
-          const hmaInp = document.getElementById("hma-api-key");
-          const hmaSel = document.getElementById("hma-model-select");
-          if (hmaInp) hmaInp.value = key;
-          if (hmaSel) hmaSel.value = model;
-          if (st) { st.className = "hma-cfg-status ok"; st.textContent = "Chave própria confirmada (" + tm + ") e salva neste aparelho!"; }
-          updateEcgStatus();
-          return;
-        }
-        lastStatus = resp.status;
-        if (resp.status === 401 || resp.status === 403) break;
-      }
-      const msg = lastStatus === 429
-        ? "Limite temporário (429) — chave válida, aguarde alguns segundos."
-        : ("Falha HTTP " + lastStatus + " — verifique a chave ou toque em Voltar para IA Pronta.");
-      if (st) { st.className = "hma-cfg-status err"; st.textContent = msg; }
-    } catch (e) {
-      if (st) { st.className = "hma-cfg-status err"; st.textContent = "Sem acesso à internet. Use a aba Checklist Offline."; }
-    }
   };
 
   window.ecgHandleFile = function(input) {
@@ -34152,27 +33320,17 @@ document.addEventListener("keydown", function(e) {
       '{"qualidade_imagem":"curto","alerta_critico":"string ou vazio","laudo_sistematico":{"ritmo":"","fc":"","eixo":"","pr_qrs_qt":"","st_t":""},"hipoteses":[{"titulo":"","urgencia":"Emergência Alta|Urgência Média|Avaliação Eletiva","achados_ecg":"","criterio_diretriz":"","fonte":"SBC / AHA / ESC / PubMed","protocolo_chave":"sca|taqui|bradi|pericardite|hipercalemia|hipocalemia|qtc|tep|sincope|tamponamento|choque_card|pcr|nenhum"}]}';
 
     const userText = ctxTxt ? "ECG + Clínica: " + ctxTxt : "Analise o ECG e liste 1 a 5 hipóteses priorizadas.";
-    const savedModel = _ecgNormModel(localStorage.getItem(LS_MODEL) || ECG_DEFAULT_MODEL);
+    const savedModel = localStorage.getItem(LS_MODEL) || "gemini-2.5-flash";
     const modelsToTry = [savedModel].concat(ECG_FALLBACK_MODELS.filter(m => m !== savedModel));
 
-    const ecgAttempts = [];
-    if (apiKey) {
-      for (const m of modelsToTry) ecgAttempts.push({ model: m, viaProxy: false });
-      if (proxyUrl) ecgAttempts.push({ model: savedModel, viaProxy: true });
-    } else if (proxyUrl) {
-      ecgAttempts.push({ model: savedModel, viaProxy: true });
-      if (savedModel !== "gemini-3.5-flash-lite") ecgAttempts.push({ model: "gemini-3.5-flash-lite", viaProxy: true });
-    }
     let lastErr = "";
-    for (let i = 0; i < ecgAttempts.length; i++) {
-      const m = ecgAttempts[i].model;
-      const callViaProxy = ecgAttempts[i].viaProxy;
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 28000);
+    for (let i = 0; i < modelsToTry.length; i++) {
+      const m = modelsToTry[i];
       try {
-        const genCfg = (typeof window._prescsosBuildGenConfig === "function")
-          ? window._prescsosBuildGenConfig(m, { temperature: 0.1, maxOutputTokens: 2048, responseMimeType: "application/json" })
-          : { temperature: 0.1, maxOutputTokens: 2048, responseMimeType: "application/json" };
+        const genCfg = { temperature: 0.1, maxOutputTokens: 750, responseMimeType: "application/json" };
+        if (m.indexOf("2.5") !== -1) {
+          genCfg.thinkingConfig = { thinkingBudget: 0 };
+        }
         const payloadObj = {
           system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents: [{
@@ -34184,36 +33342,27 @@ document.addEventListener("keydown", function(e) {
           }],
           generationConfig: genCfg
         };
-        const url = callViaProxy
+        const url = useProxy
           ? proxyUrl
-          : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent";
-        const reqHeaders = callViaProxy
-          ? { "Content-Type": "application/json" }
-          : { "Content-Type": "application/json", "x-goog-api-key": apiKey };
+          : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent?key=" + encodeURIComponent(apiKey);
         const resp = await fetch(url, {
           method: "POST",
-          headers: reqHeaders,
-          signal: controller.signal,
-          body: JSON.stringify(callViaProxy ? { model: m, payload: payloadObj } : payloadObj)
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(useProxy ? { model: m, payload: payloadObj } : payloadObj)
         });
-        clearTimeout(timer);
         if (!resp.ok) {
           lastErr = "HTTP " + resp.status;
           continue;
         }
         const json = await resp.json();
-        const rawText = (typeof window._prescsosExtractText === "function")
-          ? window._prescsosExtractText(json)
-          : (json?.candidates?.[0]?.content?.parts?.[0]?.text || "");
-        const parsed = (typeof window._prescsosParseJson === "function")
-          ? window._prescsosParseJson(rawText)
-          : JSON.parse(rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim());
+        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(cleaned);
         renderEcgOutput(parsed, ["SBC (Diretriz de ECG)", "AHA/ACC", "ESC", "PubMed"], Math.round(performance.now() - t0));
         if (btn) { btn.disabled = false; btn.textContent = "Gerar Hipóteses (1–5)"; }
         return;
       } catch (e) {
-        clearTimeout(timer);
-        lastErr = (e && e.name === "AbortError") ? "Tempo limite excedido" : (e.message || String(e));
+        lastErr = e.message || String(e);
       }
     }
     if (btn) { btn.disabled = false; btn.textContent = "Gerar Hipóteses (1–5)"; }
@@ -34736,12 +33885,12 @@ document.addEventListener("keydown", function(e) {
       const rawTitle = (tEl ? tEl.textContent : "").replace(/\s+/g, " ").trim();
       if (!rawTitle) return;
 
-      const cidEl = card.querySelector(".rx-card-cid, .cid-badge");
+      const cidEl = card.querySelector(".cid-badge");
       const cid = cidEl ? cidEl.textContent.replace(/\s+/g, " ").trim() : "";
 
       const isPed = card.classList.contains("rx-card-ped") || /-ped$/.test(id);
       const isAdult = card.classList.contains("rx-card-adult") || /-adult$/.test(id);
-      const isEmerg = !!card.querySelector(".b-emerg, .emerg-badge") || /emerg[eê]ncia/i.test(card.querySelector(".rx-card-header, .rx-hdr")?.textContent || "");
+      const isEmerg = !!card.querySelector(".emerg-badge") || /emerg[eê]ncia/i.test(card.querySelector(".rx-hdr")?.textContent || "");
 
       // Exames diretamente ligados ao card via a.exames-btn
       const cardExIds = [];
@@ -34932,10 +34081,8 @@ document.addEventListener("keydown", function(e) {
       let usedFuzzy = false;
       let condSuggestedWord = null;
 
-      // Match direto por CID (ex: "J18", "I95.1", "I46.9", "R55")
-      const _cidClean = (cond.normCid || "").replace(/[^a-z0-9]/g, "");
-      const _qCidClean = compactQ.replace(/[^a-z0-9]/g, "");
-      if (_cidClean && _qCidClean.length >= 3 && (_cidClean.startsWith(_qCidClean) || _cidClean.includes(_qCidClean))) {
+      // Match direto por CID (ex: "J18", "I95.1", "R55")
+      if (cond.normCid && compactQ.length >= 3 && cond.normCid.startsWith(compactQ)) {
         totalScore += 120;
         matchedWords = effectiveWords.length;
         matchReason = "CID " + cond.cid;
@@ -35114,7 +34261,6 @@ document.addEventListener("keydown", function(e) {
   function closeSmartOverlay() {
     if (_overlayEl) _overlayEl.classList.remove("open");
     if (_backdropEl) _backdropEl.classList.remove("open");
-    document.body.classList.remove("ps-ss-open");
     _activeIdx = -1;
   }
 
@@ -35228,15 +34374,9 @@ document.addEventListener("keydown", function(e) {
          </div>`
       : "";
 
-    const _tbEl = document.getElementById("interactive-toolbar");
-    if (_tbEl) {
-      const _tbH = Math.ceil(_tbEl.getBoundingClientRect().height || _tbEl.offsetHeight || 56);
-      if (_tbH > 0) document.documentElement.style.setProperty("--tb-h", _tbH + "px");
-    }
     _overlayEl.innerHTML = hdrHtml + bodyHtml + ftrHtml;
     _overlayEl.classList.add("open");
     _backdropEl.classList.add("open");
-    document.body.classList.add("ps-ss-open");
 
     const closeBtn = document.getElementById("ps-ss-close-btn");
     if (closeBtn) closeBtn.addEventListener("click", closeSmartOverlay);
@@ -36029,12 +35169,12 @@ document.addEventListener("keydown", function(e) {
 </div>
 <div class="hma-hdr-right">
 <span class="hma-mode-badge" id="hma-mode-badge"><span class="hma-mode-dot"></span><span id="hma-mode-text">IA Ativa (Pronta)</span></span>
-<button class="hma-cfg-btn" id="hma-cfg-toggle" onclick="hmaToggleConfig()" type="button">Chave Própria</button>
+<button class="hma-cfg-btn" id="hma-cfg-toggle" onclick="hmaToggleConfig()" type="button">Chave Pessoal (Opcional)</button>
 </div>
 </div>
 <div class="hma-cfg-drawer" id="hma-cfg-drawer">
 <p class="hma-cfg-intro">
-<strong>IA Pronta ativa (Gemini 3.8 Flash):</strong> você já pode usar a <strong>PrescIA</strong> e a <strong>ECG-IA</strong> imediatamente. Se preferir usar sua própria chave gratuita do Google (opcional), siga os 3 passos abaixo — e volte para a IA Pronta quando quiser.
+<strong>Opcional — Ative sua chave gratuita em 1 minuto (sem cartão):</strong> libera cota exclusiva para <strong>PrescIA</strong>, <strong>ECG-IA</strong>, <strong>Anamnese IA</strong> e <strong>Leitor de Exames IA</strong> neste aparelho.
     </p>
 <div class="hma-steps-box">
 <div class="hma-step-row">
@@ -36050,34 +35190,34 @@ document.addEventListener("keydown", function(e) {
 </div>
 <div class="hma-step-row">
 <span class="hma-step-num">2</span>
-<div>Toque em <strong>Criar chave de API</strong> (<em>Create API key</em>) e depois em <strong>Copiar</strong>.</div>
+<div>Toque em <strong>Criar código</strong> (<em>Create API key</em>) e depois em <strong>Copiar</strong>.</div>
 </div>
 <div class="hma-step-row">
 <span class="hma-step-num">3</span>
-<div>Cole o código abaixo e toque em <strong>Salvar Chave Própria</strong> (fica salvo só no seu aparelho).</div>
+<div>Cole o código abaixo e toque em <strong>Ativar IA</strong> (fica salvo só no seu aparelho).</div>
 </div>
 </div>
 <div class="hma-cfg-grid">
 <div class="hma-cfg-field">
-<label for="hma-api-key">Chave própria do Google (opcional · salva apenas neste aparelho)</label>
+<label for="hma-api-key">Código gratuito do Google (salvo apenas neste aparelho)</label>
 <div class="hma-key-wrap">
-<input autocomplete="off" class="hma-cfg-input" id="hma-api-key" placeholder="Cole sua chave do Google (AQ... ou AIza...)" spellcheck="false" type="password"/>
+<input autocomplete="off" class="hma-cfg-input" id="hma-api-key" placeholder="Cole aqui o código copiado (AIza... ou AQ...)" spellcheck="false" type="password"/>
 <button class="hma-btn-sm hma-btn-test" onclick="hmaToggleKeyVis(this)" type="button">Mostrar</button>
 </div>
 </div>
 <div class="hma-cfg-field">
-<label for="hma-model-select">Modelo Gemini</label>
+<label for="hma-model-select">Velocidade / Modelo (Gratuito)</label>
 <select class="hma-cfg-select" id="hma-model-select">
-<option value="gemini-3.8-flash">Gemini 3.8 Flash (Padrão · Recomendado)</option>
-<option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ultra-rápido)</option>
-<option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (Alternativa rápida)</option>
+<option value="gemini-2.5-flash">Gemini 2.5 Flash (Recomendado)</option>
+<option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite (Rápido)</option>
+<option value="gemini-2.0-flash">Gemini 2.0 Flash (Alternativo)</option>
 </select>
 </div>
 </div>
 <div class="hma-cfg-actions">
-<button class="hma-btn-sm hma-btn-save" onclick="hmaSaveConfig()" type="button">Salvar Chave Própria</button>
-<button class="hma-btn-sm hma-btn-test" onclick="hmaTestKey()" type="button">Testar Conexão</button>
-<button class="hma-btn-sm hma-btn-del" onclick="hmaClearKey()" type="button">Voltar para IA Pronta</button>
+<button class="hma-btn-sm hma-btn-save" onclick="hmaSaveConfig()" type="button">Ativar IA</button>
+<button class="hma-btn-sm hma-btn-test" onclick="hmaTestKey()" type="button">Testar</button>
+<button class="hma-btn-sm hma-btn-del" onclick="hmaClearKey()" type="button">Desativar</button>
 </div>
 <div class="hma-cfg-status" id="hma-cfg-status"></div>
 <div class="hma-cfg-lgpd">
@@ -37406,7 +36546,7 @@ document.addEventListener("keydown", function(e) {
 <button class="ps-modal-btn" id="ps-modal-back-btn" onclick="subpageModalBack()" style="display:none;" type="button">← Anterior</button>
 <span class="ps-modal-title" id="ps-modal-title">Detalhes</span>
 </div>
-<div class="ps-modal-hdr-right"><button aria-label="Adicionar aos Favoritos" aria-pressed="false" class="ps-modal-fav-btn" id="ps-modal-fav-btn" onclick="psToggleCurrentFavorite()" title="Favoritar esta página" type="button">♡</button><button aria-label="Fechar" class="ps-modal-close" onclick="closeSubpageModal()" type="button">✕ Fechar</button></div>
+<button aria-label="Fechar" class="ps-modal-close" onclick="closeSubpageModal()" type="button">✕ Fechar</button>
 </div>
 <div class="ps-modal-body" id="ps-modal-body"></div>
 </div>
@@ -37835,7 +36975,136 @@ document.addEventListener("keydown", function(e) {
   window.addEventListener("DOMContentLoaded", _syncFromHash);
 })();
 </script>
+<script id="prescsos-v193-fav-mulher-js">
+(function() {
+  if (window.__psFavV193Init) return;
+  window.__psFavV193Init = true;
+  const STORAGE_KEY = "prescsos_favorites_v1";
 
+  function loadFavs() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveFavs(arr) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  function updateFavUI() {
+    const favs = loadFavs();
+    const favSet = new Set(favs);
+    document.querySelectorAll(".fav-top-count").forEach(el => {
+      el.textContent = String(favs.length);
+    });
+    document.querySelectorAll(".rx-fav-btn").forEach(btn => {
+      const cid = btn.getAttribute("data-fav-id");
+      const active = favSet.has(cid);
+      btn.classList.toggle("is-fav", active);
+      btn.textContent = active ? "♥" : "♡";
+      btn.title = active ? "Remover dos Favoritos" : "Adicionar aos Favoritos";
+    });
+  }
+
+  window.toggleFavoriteCard = function(cardId, evt) {
+    if (evt) { evt.preventDefault(); evt.stopPropagation(); }
+    if (!cardId) return;
+    const favs = loadFavs();
+    const idx = favs.indexOf(cardId);
+    if (idx >= 0) favs.splice(idx, 1);
+    else favs.unshift(cardId);
+    saveFavs(favs);
+    updateFavUI();
+    renderFavModalList();
+  };
+
+  function ensureFavModal() {
+    let modal = document.getElementById("prescsos-fav-modal");
+    if (modal) return modal;
+    modal = document.createElement("div");
+    modal.id = "prescsos-fav-modal";
+    modal.innerHTML =
+      '<div class="ps-fav-dialog" role="dialog" aria-modal="true" aria-label="Favoritos">' +
+        '<div class="ps-fav-hdr"><h3>♥ Prescrições Favoritas</h3><button type="button" class="ps-fav-close" onclick="closeFavoritesModal()">✕</button></div>' +
+        '<div class="ps-fav-body" id="ps-fav-list-body"></div>' +
+      '</div>';
+    modal.addEventListener("click", function(e) {
+      if (e.target === modal) window.closeFavoritesModal();
+    });
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  function renderFavModalList() {
+    const body = document.getElementById("ps-fav-list-body");
+    if (!body) return;
+    const favs = loadFavs();
+    if (!favs.length) {
+      body.innerHTML = '<div class="ps-fav-empty">Nenhuma prescrição favoritada ainda.<br>Toque no ícone <strong>♡</strong> no topo de qualquer card para salvar aqui.</div>';
+      return;
+    }
+    body.innerHTML = "";
+    favs.forEach(cid => {
+      const card = document.getElementById(cid);
+      const tEl = card ? card.querySelector(".rx-card-title") : null;
+      const title = tEl ? tEl.textContent.trim() : cid;
+      const row = document.createElement("div");
+      row.className = "ps-fav-row";
+      const a = document.createElement("a");
+      a.className = "ps-fav-link";
+      a.href = "#" + cid;
+      a.textContent = title;
+      a.addEventListener("click", function() {
+        window.closeFavoritesModal();
+        if (typeof window.closeAppMenu === "function") window.closeAppMenu();
+      });
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "ps-fav-rm";
+      rm.textContent = "Remover";
+      rm.addEventListener("click", function() { window.toggleFavoriteCard(cid); });
+      row.appendChild(a);
+      row.appendChild(rm);
+      body.appendChild(row);
+    });
+  }
+
+  window.openFavoritesModal = function(evt) {
+    if (evt) evt.preventDefault();
+    const modal = ensureFavModal();
+    renderFavModalList();
+    modal.classList.add("open");
+  };
+
+  window.closeFavoritesModal = function() {
+    const modal = document.getElementById("prescsos-fav-modal");
+    if (modal) modal.classList.remove("open");
+  };
+
+  function injectCardFavButtons() {
+    document.querySelectorAll(".rx-card[id]").forEach(card => {
+      const cid = card.id;
+      const actions = card.querySelector(".rx-card-header > div:last-child");
+      if (!actions || actions.querySelector(".rx-fav-btn")) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rx-fav-btn no-print";
+      btn.setAttribute("data-fav-id", cid);
+      btn.textContent = "♡";
+      btn.addEventListener("click", function(e) { window.toggleFavoriteCard(cid, e); });
+      actions.appendChild(btn);
+    });
+    updateFavUI();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectCardFavButtons);
+  } else {
+    injectCardFavButtons();
+  }
+})();
+</script>
 <script id="prescsos-home-overlay-js">
 (function(){
   if (window.__psHomeOverlayInit) return;
@@ -38287,15 +37556,6 @@ document.addEventListener("keydown", function(e) {
     const { plain, html } = _formatRxBlockForCopy(body, fallbackVia);
     _doCopy(plain, btn, html);
   };
-  window.copyAltBox = function(btn) {
-    const opt = btn.closest(".rx-alt-option");
-    const box = opt ? (opt.querySelector(".rx-alt-body") || opt) : btn.closest(".rx-alt-box");
-    if (!box) return;
-    const card = btn.closest(".rx-card");
-    const fallbackVia = card?.querySelector(".rx-body .via-heading")?.innerText.replace(/\s+/g, " ").trim().toUpperCase() || "";
-    const { plain, html } = _formatRxBlockForCopy(box, fallbackVia);
-    _doCopy(plain, btn, html);
-  };
   window.copyDischarge = function(btn) {
     const box = btn.closest(".rx-discharge");
     if (!box) return;
@@ -38335,35 +37595,21 @@ document.addEventListener("keydown", function(e) {
 
   function psFitDrugLines(root) {
     if (!root) return;
-    root.querySelectorAll(".rx-line").forEach(line => {
-      const drug = line.querySelector(".rx-drug");
-      const qty = line.querySelector(".rx-qty");
-      if (qty) {
-        qty.style.removeProperty("font-size");
-        const qcw = qty.clientWidth;
-        const qsw = qty.scrollWidth;
-        if (qcw > 24 && qsw > qcw + 1) {
-          const qBase = parseFloat(getComputedStyle(qty).fontSize) || 9.5;
-          const qScaled = Math.max(7.6, Math.floor((qBase * (qcw / qsw) * 0.98) * 20) / 20);
-          qty.style.setProperty("font-size", qScaled + "px", "important");
-        }
-      }
-      if (drug) {
-        drug.style.removeProperty("font-size");
-        const cw = drug.clientWidth;
-        const sw = drug.scrollWidth;
-        if (cw > 40 && sw > cw + 1) {
-          const base = parseFloat(getComputedStyle(drug).fontSize) || 11.5;
-          const scaled = Math.max(8.2, Math.floor((base * (cw / sw) * 0.985) * 20) / 20);
-          drug.style.setProperty("font-size", scaled + "px", "important");
-        }
+    root.querySelectorAll(".rx-drug").forEach(el => {
+      el.style.fontSize = "";
+      const cw = el.clientWidth;
+      const sw = el.scrollWidth;
+      if (cw > 40 && sw > cw + 1) {
+        const base = parseFloat(getComputedStyle(el).fontSize) || 11.5;
+        const scaled = Math.max(8.2, Math.floor((base * (cw / sw) * 0.985) * 20) / 20);
+        el.style.fontSize = scaled + "px";
       }
     });
   }
   window.psFitDrugLines = psFitDrugLines;
   window.addEventListener("resize", () => {
     const m = document.getElementById("ps-subpage-modal");
-    if (m && getComputedStyle(m).display !== "none") psFitDrugLines(m);
+    if (m && m.classList.contains("open")) psFitDrugLines(m);
   });
   // Auto-fit whenever subpage modal opens or updates
   const _psFitObs = new MutationObserver(() => {
@@ -38506,32 +37752,7 @@ document.addEventListener("keydown", function(e) {
     if (closeBtn) closeBtn.textContent = narrow ? "✕" : "✕ Fechar";
   }
 
-  let _psHistDepth = 0;
-  let _psSuppressPopstate = 0;
-  let _psLastBackTs = 0;
-
-  function _psHideStandaloneSubpages() {
-    document.querySelectorAll(".ps-subpage").forEach(p => p.classList.remove("active"));
-    document.body.classList.remove("ps-subpage-open");
-  }
-
-  function _psSyncHistoryStep(delta) {
-    if (!delta || delta <= 0) return;
-    const steps = Math.min(delta, _psHistDepth);
-    if (steps <= 0) return;
-    _psHistDepth -= steps;
-    _psSuppressPopstate++;
-    try {
-      history.go(-steps);
-    } catch (e) {
-      _psSuppressPopstate = Math.max(0, _psSuppressPopstate - 1);
-    }
-    setTimeout(() => {
-      if (_psSuppressPopstate > 0) _psSuppressPopstate--;
-    }, 600);
-  }
-
-  window.openInSubpageModal = function(targetId, pushHistory, navOpts) {
+  window.openInSubpageModal = function(targetId, pushHistory) {
     if (!targetId) return false;
     const modal = document.getElementById("ps-subpage-modal");
     const bodyEl = document.getElementById("ps-modal-body");
@@ -38539,10 +37760,7 @@ document.addEventListener("keydown", function(e) {
     const backBtn = document.getElementById("ps-modal-back-btn");
     if (!modal || !bodyEl) return false;
 
-    const opts = navOpts || {};
-    const wasOpen = modal.style.display !== "none" && !!_ovCurrentId;
-
-    if (targetId === _ovCurrentId && wasOpen) {
+    if (targetId === _ovCurrentId && modal.style.display !== "none") {
       bodyEl.scrollTop = 0;
       return true;
     }
@@ -38582,48 +37800,27 @@ document.addEventListener("keydown", function(e) {
     document.body.style.overflow = "hidden";
     bodyEl.scrollTop = 0;
 
-    if (!opts.skipHistoryPush) {
-      try {
-        const nextUrl = window.location.pathname + window.location.search + "#view=" + encodeURIComponent(targetId);
-        if (!wasOpen || pushHistory !== false) {
-          _psHistDepth++;
-          history.pushState({ psModalNav: true, targetId: targetId, depth: _psHistDepth }, "", nextUrl);
-        } else if (_psHistDepth > 0) {
-          history.replaceState({ psModalNav: true, targetId: targetId, depth: _psHistDepth }, "", nextUrl);
-        }
-      } catch (e) {}
-    }
-
     if (targetId === "card-sequencia-rapida-de-intubacao-sri-iot-adult" && typeof window.psSriUpdate === "function") {
       const kw = bodyEl.querySelector(".sri-kw-input");
       if (kw) window.psSriUpdate(kw);
     }
 
     _recordRecent(targetId, lbl);
-    if (typeof window.psSyncFavoriteUI === "function") {
-      window.psSyncFavoriteUI(targetId, bodyEl);
-    }
     return true;
   };
 
-  window.subpageModalBack = function(navOpts) {
-    const opts = navOpts || {};
+  window.subpageModalBack = function() {
     if (_ovHistory.length === 0) {
-      window.closeSubpageModal({ fromPopstate: !!opts.fromPopstate });
-      _psHideStandaloneSubpages();
+      window.closeSubpageModal();
+      if (typeof window.closePrescPage === "function") window.closePrescPage();
       if (typeof window.closeAppMenu === "function") window.closeAppMenu();
       return;
     }
     const prevId = _ovHistory.pop();
-    window.openInSubpageModal(prevId, false, { skipHistoryPush: true });
-    if (!opts.fromPopstate && _psHistDepth > 0) {
-      _psSyncHistoryStep(1);
-    }
+    window.openInSubpageModal(prevId, false);
   };
 
-  window.closeSubpageModal = function(navOpts) {
-    const opts = navOpts || {};
-    const hadModal = _ovCurrentId !== null;
+  window.closeSubpageModal = function() {
     _restoreOverlayNodes();
     _ovHistory = [];
     const modal = document.getElementById("ps-subpage-modal");
@@ -38631,231 +37828,12 @@ document.addEventListener("keydown", function(e) {
     if (bodyEl) bodyEl.innerHTML = "";
     if (modal) modal.style.display = "none";
     document.body.style.overflow = "";
-    if (!opts.fromPopstate && hadModal && _psHistDepth > 0) {
-      _psSyncHistoryStep(_psHistDepth);
-    }
   };
-
-  function psTriggerMobileBack(fromPopstate) {
-    const now = Date.now();
-    if (!fromPopstate && now - _psLastBackTs < 240) return false;
-    _psLastBackTs = now;
-
-    // 0. Fechar modal de Favoritos se aberto
-    const anaModal = document.getElementById("ps-anamnese-modal");
-    if (anaModal && anaModal.classList.contains("is-open") && window.psAnamnese && typeof window.psAnamnese.close === "function") {
-      window.psAnamnese.close();
-      return;
-    }
-    const labsModal = document.getElementById("ps-labs-ia-modal");
-    if (labsModal && labsModal.classList.contains("is-open") && window.psLabsIa && typeof window.psLabsIa.close === "function") {
-      window.psLabsIa.close();
-      return;
-    }
-    const favModal = document.getElementById("prescsos-fav-modal");
-    if (favModal && favModal.classList.contains("open")) {
-      if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal(); if (window.psAnamnese && typeof window.psAnamnese.close === "function") { try { window.psAnamnese.close(); } catch(e){} } if (window.psLabsIa && typeof window.psLabsIa.close === "function") { try { window.psLabsIa.close(); } catch(e){} }
-      else favModal.classList.remove("open");
-      return true;
-    }
-
-    // 1. Fechar modal de imagem da Carteira de Vacinação se aberto
-    const vaxImg = document.getElementById("ps-vax-img-modal");
-    if (vaxImg && vaxImg.classList.contains("open")) {
-      if (typeof window.psVaxCloseImgModal === "function") window.psVaxCloseImgModal();
-      else vaxImg.classList.remove("open");
-      return true;
-    }
-
-    // 2. Fechar modal de Diluição/Preparo se aberto
-    const dilModal = document.getElementById("ps-wcalc-dil-modal");
-    if (dilModal && dilModal.classList.contains("open")) {
-      dilModal.classList.remove("open");
-      return true;
-    }
-
-    // 3. Fechar Menu lateral se aberto
-    const drawer = document.getElementById("prescsos-menu-drawer");
-    if (drawer && drawer.classList.contains("open")) {
-      if (typeof window.closeAppMenu === "function") window.closeAppMenu();
-      return true;
-    }
-
-    // 4. Fechar overlay da Busca Inteligente se aberto
-    const ssOv = document.getElementById("ps-smart-search-overlay");
-    if (ssOv && ssOv.classList.contains("open")) {
-      if (window.psSmartSearch && typeof window.psSmartSearch.close === "function") window.psSmartSearch.close();
-      return true;
-    }
-
-    // 5. Voltar uma página no modal sobreposto (mesma função do botão ← Voltar / ← Início)
-    const modal = document.getElementById("ps-subpage-modal");
-    if (modal && modal.style.display !== "none") {
-      window.subpageModalBack({ fromPopstate: !!fromPopstate });
-      return true;
-    }
-
-    // 6. Fechar subpágina standalone se ativa
-    if (document.body.classList.contains("ps-subpage-open")) {
-      _psHideStandaloneSubpages();
-      return true;
-    }
-
-    return false;
-  }
-  window.psTriggerMobileBack = psTriggerMobileBack;
-
-  // Intercepta o gesto nativo de "voltar" do Android/iOS (e botão Voltar do aparelho)
-  window.addEventListener("popstate", function() {
-    if (_psSuppressPopstate > 0) {
-      _psSuppressPopstate--;
-      return;
-    }
-    if (_psHistDepth > 0) {
-      _psHistDepth--;
-    }
-    psTriggerMobileBack(true);
-  });
-
-  // Gesto tátil de deslizar o dedo da esquerda para a direita na tela para voltar (iOS/Android/PWA)
-  (function initMobileSwipeBackGesture() {
-    let pill = null;
-    function getPill() {
-      if (!pill) {
-        pill = document.getElementById("ps-swipe-back-pill");
-        if (!pill) {
-          pill = document.createElement("div");
-          pill.id = "ps-swipe-back-pill";
-          pill.className = "no-print";
-          pill.setAttribute("aria-hidden", "true");
-          pill.textContent = "←";
-          document.body.appendChild(pill);
-        }
-      }
-      return pill;
-    }
-
-    function hasBackTarget() {
-      const modal = document.getElementById("ps-subpage-modal");
-      if (modal && modal.style.display !== "none") return true;
-      const favM = document.getElementById("prescsos-fav-modal");
-      if (favM && favM.classList.contains("open")) return true;
-      const vaxImg = document.getElementById("ps-vax-img-modal");
-      if (vaxImg && vaxImg.classList.contains("open")) return true;
-      const dilModal = document.getElementById("ps-wcalc-dil-modal");
-      if (dilModal && dilModal.classList.contains("open")) return true;
-      const drawer = document.getElementById("prescsos-menu-drawer");
-      if (drawer && drawer.classList.contains("open")) return true;
-      if (document.body.classList.contains("ps-subpage-open")) return true;
-      return false;
-    }
-
-    function isHorizontallyScrollableTarget(el) {
-      let cur = el;
-      while (cur && cur !== document.body && cur !== document.documentElement) {
-        const tag = (cur.tagName || "").toUpperCase();
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "SVG" || cur.isContentEditable) {
-          return true;
-        }
-        try {
-          const cs = window.getComputedStyle(cur);
-          if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && cur.scrollWidth > cur.clientWidth + 6 && cur.scrollLeft > 0) {
-            return true;
-          }
-        } catch (e) {}
-        cur = cur.parentElement;
-      }
-      return false;
-    }
-
-    let tracking = false;
-    let startX = 0;
-    let startY = 0;
-    let startT = 0;
-    let lastDx = 0;
-    let lastDy = 0;
-    let horizontalLocked = false;
-    const TRIGGER_DX = 68;
-
-    function resetPill() {
-      const p = pill;
-      if (!p) return;
-      p.classList.remove("ready");
-      p.style.opacity = "0";
-      p.style.transform = "translate(-110%, -50%)";
-    }
-
-    document.addEventListener("touchstart", function(e) {
-      tracking = false;
-      horizontalLocked = false;
-      lastDx = 0;
-      lastDy = 0;
-      if (!e.touches || e.touches.length !== 1) return;
-      if (!hasBackTarget()) return;
-      if (isHorizontallyScrollableTarget(e.target)) return;
-      const t = e.touches[0];
-      startX = t.clientX;
-      startY = t.clientY;
-      startT = Date.now();
-      tracking = true;
-    }, { passive: true });
-
-    document.addEventListener("touchmove", function(e) {
-      if (!tracking || !e.touches || e.touches.length !== 1) return;
-      const t = e.touches[0];
-      const dx = t.clientX - startX;
-      const dy = t.clientY - startY;
-      lastDx = dx;
-      lastDy = dy;
-
-      if (!horizontalLocked) {
-        if (Math.abs(dy) > 22 && Math.abs(dy) > Math.abs(dx)) {
-          tracking = false;
-          resetPill();
-          return;
-        }
-        if (dx > 18 && dx > Math.abs(dy) * 1.4) {
-          horizontalLocked = true;
-        }
-      }
-
-      if (horizontalLocked && dx > 0) {
-        const p = getPill();
-        const prog = Math.min(dx / TRIGGER_DX, 1.25);
-        const shiftX = Math.min(dx * 0.45, 52) - 44;
-        p.style.opacity = String(Math.min(0.96, prog * 0.95));
-        p.style.transform = "translate(" + shiftX.toFixed(1) + "px, -50%)";
-        p.classList.toggle("ready", dx >= TRIGGER_DX);
-      }
-    }, { passive: true });
-
-    function finishTouch() {
-      if (!tracking) {
-        resetPill();
-        return;
-      }
-      const elapsed = Date.now() - startT;
-      const shouldBack = horizontalLocked && lastDx >= TRIGGER_DX && lastDx > Math.abs(lastDy) * 1.5 && elapsed < 1000;
-      tracking = false;
-      horizontalLocked = false;
-      resetPill();
-      if (shouldBack) {
-        psTriggerMobileBack(false);
-      }
-    }
-
-    document.addEventListener("touchend", finishTouch, { passive: true });
-    document.addEventListener("touchcancel", function() {
-      tracking = false;
-      horizontalLocked = false;
-      resetPill();
-    }, { passive: true });
-  })();
 
   window.openMenuModal = function(targetId, evt) {
     if (evt) evt.preventDefault();
     if (typeof window.closeAppMenu === "function") window.closeAppMenu();
-    _psHideStandaloneSubpages();
+    if (typeof window.closePrescPage === "function") window.closePrescPage();
     if (window.psSmartSearch && window.psSmartSearch.close) window.psSmartSearch.close();
     window.openInSubpageModal(targetId, false);
     return false;
@@ -38878,7 +37856,7 @@ document.addEventListener("keydown", function(e) {
       const modal = document.getElementById("ps-subpage-modal");
       const fromInside = !!(evt && evt.target && evt.target.closest && evt.target.closest("#ps-subpage-modal"));
       if (typeof window.closeAppMenu === "function") window.closeAppMenu();
-      _psHideStandaloneSubpages();
+      if (typeof window.closePrescPage === "function") window.closePrescPage();
       if (window.psSmartSearch && window.psSmartSearch.close) window.psSmartSearch.close();
       window.openInSubpageModal(wrapId, fromInside && modal && modal.style.display !== "none");
       if (pageName === "pcr" && subtab && typeof window.switchPcrTab === "function") {
@@ -39005,29 +37983,10 @@ document.addEventListener("keydown", function(e) {
       tabbar.querySelectorAll("a, button").forEach(el => {
         const txt = (el.textContent || "").trim().toLowerCase();
         el.removeAttribute("onclick");
-        if (el.id === "ps-tab-anamnese") {
-          el.addEventListener("click", function() {
-            if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal(); if (window.psAnamnese && typeof window.psAnamnese.close === "function") { try { window.psAnamnese.close(); } catch(e){} } if (window.psLabsIa && typeof window.psLabsIa.close === "function") { try { window.psLabsIa.close(); } catch(e){} }
-            if (window.psLabsIa && typeof window.psLabsIa.close === "function") { try { window.psLabsIa.close(); } catch(e){} }
-          }, true);
-        } else if (txt.includes("favorit")) {
+        if (txt.includes("calc")) {
           el.addEventListener("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
-            if (window.psSmartSearch && window.psSmartSearch.close) window.psSmartSearch.close();
-            if (typeof window.closeAppMenu === "function") window.closeAppMenu();
-            const favModal = document.getElementById("prescsos-fav-modal");
-            if (favModal && favModal.classList.contains("open") && typeof window.closeFavoritesModal === "function") {
-              window.closeFavoritesModal();
-            } else if (typeof window.openFavoritesModal === "function") {
-              window.openFavoritesModal(e);
-            }
-          }, true);
-        } else if (txt.includes("calc")) {
-          el.addEventListener("click", function(e) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal(); if (window.psAnamnese && typeof window.psAnamnese.close === "function") { try { window.psAnamnese.close(); } catch(e){} } if (window.psLabsIa && typeof window.psLabsIa.close === "function") { try { window.psLabsIa.close(); } catch(e){} }
             if (document.body.classList.contains("ps-subpage-open") && typeof window.closePrescPage === "function") {
               window.closePrescPage();
             }
@@ -39039,7 +37998,6 @@ document.addEventListener("keydown", function(e) {
           el.addEventListener("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
-            if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal(); if (window.psAnamnese && typeof window.psAnamnese.close === "function") { try { window.psAnamnese.close(); } catch(e){} } if (window.psLabsIa && typeof window.psLabsIa.close === "function") { try { window.psLabsIa.close(); } catch(e){} }
             window.closeSubpageModal();
             if (document.body.classList.contains("ps-subpage-open") && typeof window.closePrescPage === "function") {
               window.closePrescPage();
@@ -39055,7 +38013,6 @@ document.addEventListener("keydown", function(e) {
           el.addEventListener("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
-            if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal(); if (window.psAnamnese && typeof window.psAnamnese.close === "function") { try { window.psAnamnese.close(); } catch(e){} } if (window.psLabsIa && typeof window.psLabsIa.close === "function") { try { window.psLabsIa.close(); } catch(e){} }
             window.closeSubpageModal();
             if (document.body.classList.contains("ps-subpage-open") && typeof window.closePrescPage === "function") {
               window.closePrescPage();
@@ -39068,7 +38025,6 @@ document.addEventListener("keydown", function(e) {
           el.addEventListener("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
-            if (typeof window.closeFavoritesModal === "function") window.closeFavoritesModal(); if (window.psAnamnese && typeof window.psAnamnese.close === "function") { try { window.psAnamnese.close(); } catch(e){} } if (window.psLabsIa && typeof window.psLabsIa.close === "function") { try { window.psLabsIa.close(); } catch(e){} }
             if (window.psSmartSearch && window.psSmartSearch.close) window.psSmartSearch.close();
             if (typeof window.toggleAppMenu === "function") {
               window.toggleAppMenu(e);
@@ -39093,372 +38049,11 @@ document.addEventListener("keydown", function(e) {
     window.addEventListener("resize", updateCompactHeaderButtons);
   }
 
-
-  // --- 6. Sistema Unificado de Favoritos v193 (.fav-top-btn + #prescsos-fav-modal + .rx-fav-btn + #ps-modal-fav-btn) ---
-  const FAV_STORAGE_KEY = "prescsos_favorites_v1";
-  let _favActiveCat = "all";
-  let _favToastTimer = null;
-
-  function _readFavs() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
-      if (!Array.isArray(raw)) return [];
-      const out = [];
-      const seen = new Set();
-      raw.forEach(item => {
-        if (typeof item === "string" && item.trim() && !seen.has(item.trim())) {
-          seen.add(item.trim());
-          out.push(_inferFavMeta(item.trim()));
-        } else if (item && typeof item.id === "string" && item.id.trim() && !seen.has(item.id.trim())) {
-          seen.add(item.id.trim());
-          out.push(item);
-        }
-      });
-      return out;
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function _writeFavs(list) {
-    try {
-      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
-    } catch (e) {}
-  }
-
-  function _isFavorited(id) {
-    if (!id) return false;
-    return _readFavs().some(x => x.id === id);
-  }
-
-  function _inferFavMeta(id, el) {
-    const node = el || document.getElementById(id);
-    let title = "";
-    if (EXACT_SHORT_TITLES[id]) {
-      title = EXACT_SHORT_TITLES[id].replace(/^[^\p{L}\p{N}]+/u, "").trim();
-    }
-    if (!title && node) {
-      const tEl = node.querySelector(".rx-card-title, .ex-card-title, .ex-title, .alta-card-title, .alta-title, .calc-card-title, .calc-title, .aps-card-title, .flx-title, h1, h2, h3");
-      if (tEl) title = (tEl.getAttribute("title") || tEl.textContent || "").replace(/\s+/g, " ").trim();
-    }
-    if (!title) {
-      const modalTitle = document.getElementById("ps-modal-title");
-      title = (modalTitle ? modalTitle.textContent : id).replace(/^[^\p{L}\p{N}]+/u, "").trim() || id;
-    }
-
-    let cat = "page";
-    let catLabel = "Página";
-    if (id.startsWith("card-")) {
-      if (node && (node.classList.contains("rx-card-gest") || node.querySelector(".b-gest"))) {
-        cat = "gest";
-        catLabel = "Gestantes";
-      } else if (document.querySelector('.mulher-tgl a[href="#' + CSS.escape(id) + '"]')) {
-        cat = "mulher";
-        catLabel = "Saúde da Mulher";
-      } else if (id.endsWith("-ped") || (node && node.classList.contains("rx-card-ped"))) {
-        cat = "ped";
-        catLabel = "Pediatria";
-      } else {
-        cat = "rx";
-        catLabel = "Prescrição";
-      }
-    } else if (id.startsWith("ex-") || id === "capXX") {
-      cat = "ex";
-      catLabel = "Exames";
-    } else if (id.startsWith("alta-") || id === "folhas-alta") {
-      cat = "alta";
-      catLabel = "Pós-Alta";
-    } else if (id.startsWith("calc-") || id === "capXXI" || id === "sec-calculadoras") {
-      cat = "calc";
-      catLabel = "Calculadora";
-    } else if (id.startsWith("aps-") || id === "capXXII" || id === "sec-docs-aps") {
-      cat = "page";
-      catLabel = "APS";
-    }
-    return { id, title, cat, catLabel };
-  }
-
-  function _showFavToast(msg) {
-    let t = document.getElementById("ps-fav-toast");
-    if (!t) {
-      t = document.createElement("div");
-      t.id = "ps-fav-toast";
-      t.className = "no-print";
-      t.setAttribute("role", "status");
-      t.setAttribute("aria-live", "polite");
-      document.body.appendChild(t);
-    }
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(_favToastTimer);
-    _favToastTimer = setTimeout(() => t.classList.remove("show"), 1800);
-  }
-
-  function _syncFavBadges() {
-    const favs = _readFavs();
-    const favSet = new Set(favs.map(x => x.id));
-    const count = favs.length;
-    document.querySelectorAll(".fav-top-count, [data-fav-count]").forEach(el => {
-      el.textContent = String(count);
-      el.setAttribute("data-count", String(count));
-    });
-    document.querySelectorAll(".rx-fav-btn[data-fav-id], .ps-item-fav-btn[data-fav-id]").forEach(btn => {
-      const cid = btn.getAttribute("data-fav-id");
-      const active = favSet.has(cid);
-      btn.classList.toggle("is-fav", active);
-      btn.textContent = active ? "♥" : "♡";
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.title = active ? "Remover dos Favoritos" : "Adicionar aos Favoritos";
-    });
-    const clrBtn = document.getElementById("ps-fav-clear-btn");
-    if (clrBtn) clrBtn.style.display = count > 0 ? "inline-flex" : "none";
-  }
-
-  function _syncModalHeartButton(targetId) {
-    const btn = document.getElementById("ps-modal-fav-btn");
-    if (!btn) return;
-    if (!targetId) {
-      btn.classList.add("is-hidden");
-      return;
-    }
-    btn.classList.remove("is-hidden");
-    const active = _isFavorited(targetId);
-    btn.classList.toggle("is-fav", active);
-    btn.textContent = active ? "♥" : "♡";
-    btn.setAttribute("aria-pressed", active ? "true" : "false");
-    btn.setAttribute("aria-label", active ? "Remover dos Favoritos" : "Adicionar aos Favoritos");
-    btn.title = active ? "Remover dos Favoritos" : "Salvar em Favoritos";
-  }
-
-  function _injectCardFavButtons() {
-    document.querySelectorAll(".rx-card[id]").forEach(card => {
-      const cid = card.id;
-      const actions = card.querySelector(".rx-card-header > div:last-child");
-      if (!actions || actions.querySelector(".rx-fav-btn")) return;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "rx-fav-btn no-print";
-      btn.setAttribute("data-fav-id", cid);
-      btn.setAttribute("aria-label", "Adicionar aos Favoritos");
-      btn.setAttribute("aria-pressed", "false");
-      btn.textContent = "♡";
-      btn.addEventListener("click", function(e) { window.toggleFavoriteCard(cid, e); });
-      actions.appendChild(btn);
-    });
-    _syncFavBadges();
-  }
-
-  function _hydrateInlineFavButtons(root) {
-    if (!root) return;
-    const selectors = [".ex-card[id]", ".alta-card[id]", ".calc-card[id]", ".aps-card[id]"];
-    root.querySelectorAll(selectors.join(",")).forEach(card => {
-      const cid = card.id;
-      if (!cid) return;
-      const hdr = card.querySelector(".ex-card-hdr, .alta-card-hdr, .calc-card-hdr, .aps-card-hdr, .ex-card-header, .alta-card-header, .calc-card-header, .aps-card-header");
-      if (!hdr) return;
-      let btn = hdr.querySelector(".ps-item-fav-btn[data-fav-id]");
-      if (!btn) {
-        btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ps-item-fav-btn no-print";
-        btn.setAttribute("data-fav-id", cid);
-        btn.addEventListener("click", function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          window.psToggleFavoriteById(cid, card);
-        });
-        const actionWrap = hdr.querySelector(".ex-hdr-links, .alta-hdr-actions, .calc-hdr-links, .aps-hdr-btns") || hdr.querySelector("div:last-child") || hdr;
-        actionWrap.appendChild(btn);
-      }
-      const active = _isFavorited(cid);
-      btn.classList.toggle("is-fav", active);
-      btn.textContent = active ? "♥" : "♡";
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.title = active ? "Remover dos Favoritos" : "Salvar em Favoritos";
-    });
-  }
-
-  function _ensureFavModal() {
-    let modal = document.getElementById("prescsos-fav-modal");
-    if (modal) return modal;
-    modal = document.createElement("div");
-    modal.id = "prescsos-fav-modal";
-    modal.className = "no-print";
-    modal.innerHTML =
-      '<div class="ps-fav-dialog" role="dialog" aria-modal="true" aria-label="Favoritos">' +
-        '<div class="ps-fav-hdr">' +
-          '<h3><span>♥</span><span>Favoritos</span></h3>' +
-          '<div class="ps-fav-hdr-actions">' +
-            '<button type="button" class="ps-fav-clr-btn" id="ps-fav-clear-btn" onclick="psClearAllFavorites()" style="display:none;">Limpar</button>' +
-            '<button type="button" class="ps-fav-close" aria-label="Fechar Favoritos" onclick="closeFavoritesModal()">✕</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="ps-fav-toolbar">' +
-          '<input type="search" class="ps-fav-search" id="ps-fav-search" placeholder="Filtrar favoritos..." oninput="psRenderFavoritesModal()" aria-label="Filtrar favoritos"/>' +
-          '<div class="ps-fav-cats" id="ps-fav-cats">' +
-            '<button type="button" class="ps-fav-cat-btn active" data-cat="all" onclick="psSetFavCat(\'all\')">Todos</button>' +
-            '<button type="button" class="ps-fav-cat-btn" data-cat="rx" onclick="psSetFavCat(\'rx\')">Prescrições</button>' +
-            '<button type="button" class="ps-fav-cat-btn" data-cat="gest" onclick="psSetFavCat(\'gest\')">Gestantes</button>' +
-            '<button type="button" class="ps-fav-cat-btn" data-cat="mulher" onclick="psSetFavCat(\'mulher\')">Mulher</button>' +
-            '<button type="button" class="ps-fav-cat-btn" data-cat="ex" onclick="psSetFavCat(\'ex\')">Exames</button>' +
-            '<button type="button" class="ps-fav-cat-btn" data-cat="alta" onclick="psSetFavCat(\'alta\')">Pós-Alta</button>' +
-            '<button type="button" class="ps-fav-cat-btn" data-cat="calc" onclick="psSetFavCat(\'calc\')">Calc</button>' +
-            '<button type="button" class="ps-fav-cat-btn" data-cat="page" onclick="psSetFavCat(\'page\')">Páginas</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="ps-fav-body" id="ps-fav-list-body"></div>' +
-      '</div>';
-    modal.addEventListener("click", function(e) {
-      if (e.target === modal) window.closeFavoritesModal();
-    });
-    document.body.appendChild(modal);
-    return modal;
-  }
-
-  window.psRenderFavoritesModal = function() {
-    _syncFavBadges();
-    const body = document.getElementById("ps-fav-list-body");
-    if (!body) return;
-    const qInput = document.getElementById("ps-fav-search");
-    const q = (qInput ? qInput.value : "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-    const all = _readFavs();
-    const filtered = all.filter(item => {
-      if (_favActiveCat !== "all") {
-        if (_favActiveCat === "rx") {
-          if (item.cat !== "rx" && item.cat !== "ped" && item.cat !== "gest" && item.cat !== "mulher") return false;
-        } else if (item.cat !== _favActiveCat) {
-          return false;
-        }
-      }
-      if (q) {
-        const hay = (item.title + " " + (item.catLabel || "")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    if (!filtered.length) {
-      body.innerHTML = all.length === 0
-        ? '<div class="ps-fav-empty">Nenhum favorito salvo ainda.<br/>Toque no coração <strong>♡</strong> no topo de qualquer prescrição, guia de exame, calculadora ou página para salvar aqui.</div>'
-        : '<div class="ps-fav-empty">Nenhum favorito encontrado neste filtro.</div>';
-      return;
-    }
-
-    body.innerHTML = "";
-    filtered.forEach(item => {
-      const row = document.createElement("div");
-      row.className = "ps-fav-row";
-      row.setAttribute("data-fav-row", item.id);
-
-      const a = document.createElement("a");
-      a.className = "ps-fav-link";
-      a.href = "#" + item.id;
-      const tSpan = document.createElement("span");
-      tSpan.textContent = item.title;
-      const tag = document.createElement("span");
-      tag.className = "ps-fav-tag cat-" + (item.cat || "page");
-      tag.textContent = item.catLabel || "Página";
-      a.appendChild(tSpan);
-      a.appendChild(tag);
-      a.addEventListener("click", function(e) {
-        e.preventDefault();
-        window.closeFavoritesModal();
-        if (typeof window.closeAppMenu === "function") window.closeAppMenu();
-        window.openInSubpageModal(item.id, false);
-      });
-
-      const rm = document.createElement("button");
-      rm.type = "button";
-      rm.className = "ps-fav-rm";
-      rm.textContent = "Remover";
-      rm.addEventListener("click", function() { window.psToggleFavoriteById(item.id); });
-
-      row.appendChild(a);
-      row.appendChild(rm);
-      body.appendChild(row);
-    });
-  };
-  window.psRenderFavoritesPage = window.psRenderFavoritesModal;
-
-  window.openFavoritesModal = function(evt) {
-    if (evt) { evt.preventDefault(); evt.stopPropagation(); }
-    const modal = _ensureFavModal();
-    window.psRenderFavoritesModal();
-    modal.classList.add("open");
-  };
-
-  window.closeFavoritesModal = function() {
-    const modal = document.getElementById("prescsos-fav-modal");
-    if (modal) modal.classList.remove("open");
-  };
-
-  window.psSyncFavoriteUI = function(targetId, container) {
-    _syncFavBadges();
-    _syncModalHeartButton(targetId !== undefined ? targetId : _ovCurrentId);
-    if (container) _hydrateInlineFavButtons(container);
-  };
-
-  window.psToggleFavoriteById = function(targetId, el) {
-    if (!targetId) return false;
-    const list = _readFavs();
-    const idx = list.findIndex(x => x.id === targetId);
-    let added = false;
-    if (idx >= 0) {
-      list.splice(idx, 1);
-      added = false;
-    } else {
-      const meta = _inferFavMeta(targetId, el);
-      meta.savedAt = Date.now();
-      list.unshift(meta);
-      added = true;
-    }
-    _writeFavs(list);
-    _syncFavBadges();
-    _syncModalHeartButton(_ovCurrentId);
-    const bodyEl = document.getElementById("ps-modal-body");
-    if (bodyEl) _hydrateInlineFavButtons(bodyEl);
-    const favModal = document.getElementById("prescsos-fav-modal");
-    if (favModal && favModal.classList.contains("open")) window.psRenderFavoritesModal();
-    _showFavToast(added ? "Salvo em Favoritos ♥" : "Removido dos Favoritos");
-    return added;
-  };
-
-  window.toggleFavoriteCard = function(cardId, evt) {
-    if (evt) { evt.preventDefault(); evt.stopPropagation(); }
-    if (!cardId) return false;
-    return window.psToggleFavoriteById(cardId, document.getElementById(cardId));
-  };
-
-  window.psToggleCurrentFavorite = function() {
-    if (!_ovCurrentId) return false;
-    const bodyEl = document.getElementById("ps-modal-body");
-    const targetEl = (bodyEl && bodyEl.querySelector("#" + CSS.escape(_ovCurrentId))) || document.getElementById(_ovCurrentId);
-    return window.psToggleFavoriteById(_ovCurrentId, targetEl);
-  };
-
-  window.psSetFavCat = function(cat) {
-    _favActiveCat = cat || "all";
-    document.querySelectorAll("#ps-fav-cats .ps-fav-cat-btn").forEach(b => {
-      b.classList.toggle("active", b.getAttribute("data-cat") === _favActiveCat);
-    });
-    window.psRenderFavoritesModal();
-  };
-
-  window.psClearAllFavorites = function() {
-    _writeFavs([]);
-    _syncFavBadges();
-    _syncModalHeartButton(_ovCurrentId);
-    window.psRenderFavoritesModal();
-    _showFavToast("Favoritos limpos");
-  };
-
   function init() {
     compactMenuAndToggles();
     buildHomeFromMenu();
     wireSmartSearchAndTabbar();
     updateCompactHeaderButtons();
-    _injectCardFavButtons();
-    _syncFavBadges();
   }
 
   if (document.readyState === "loading") {
@@ -39733,14 +38328,13 @@ document.addEventListener("keydown", function(e) {
 </div>
 </div>
 </div><script id="prescsos-v208-ai-motor-js">
-/* === [ANTIGRAVITY v208] Motor IA Unificado do PrescSOS — Padronizado em Gemini 3.8 Flash (PrescIA, ECG-IA, Anamnese IA e Leitor de Exames IA) === */
+/* === [ANTIGRAVITY v208] Motor IA Unificado do PrescSOS (mesma estratégia da PrescIA para Anamnese IA e Leitor de Exames IA) === */
 (function(){
   if (window.prescsosAiMotor && window.prescsosAiMotor.__v === 208) return;
 
   const LS_KEY = "precsos_gemini_api_key";
   const LS_MODEL = "precsos_gemini_model";
-  const DEFAULT_MODEL = "gemini-3.8-flash";
-  const FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+  const FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
 
   const MBE_CLAUSE = [
     "FONTES ÚNICAS E OBRIGATÓRIAS (MEDICINA BASEADA EM EVIDÊNCIAS):",
@@ -39748,22 +38342,13 @@ document.addEventListener("keydown", function(e) {
     "É estritamente proibido basear interpretações, nomenclaturas semiológicas, valores de referência ou classificações em blogs, sites leigos ou fontes sem validação científica."
   ].join("\n");
 
-  function normalizeModel(m) {
-    const s = String(m || "").trim();
-    if (!s || /^gemini-(1\.5|2\.0|2\.5)-/i.test(s)) return DEFAULT_MODEL;
-    return s;
-  }
-
   function getConfig() {
     let apiKey = "";
-    let preferredModel = DEFAULT_MODEL;
+    let preferredModel = FALLBACK_MODELS[0];
     try {
-      apiKey = (localStorage.getItem(LS_KEY) || "").trim().replace(/^["']|["']$/g, "");
+      apiKey = (localStorage.getItem(LS_KEY) || "").trim();
       const savedModel = (localStorage.getItem(LS_MODEL) || "").trim();
-      preferredModel = normalizeModel(savedModel);
-      if (savedModel && savedModel !== preferredModel) {
-        localStorage.setItem(LS_MODEL, preferredModel);
-      }
+      if (savedModel) preferredModel = savedModel;
     } catch (e) {}
     const proxyUrl = String(window.PRESCSOS_AI_PROXY_URL || "").trim();
     return {
@@ -39777,6 +38362,7 @@ document.addEventListener("keydown", function(e) {
   function extractNonThoughtText(jsonResp) {
     const parts = (jsonResp && jsonResp.candidates && jsonResp.candidates[0] &&
       jsonResp.candidates[0].content && jsonResp.candidates[0].content.parts) || [];
+    // Mesma regra da PrescIA: em modelos Gemini 2.5 com thinking ativo, extrai a última part não-thought
     for (let i = parts.length - 1; i >= 0; i--) {
       if (parts[i] && !parts[i].thought && typeof parts[i].text === "string" && parts[i].text.trim()) {
         return parts[i].text;
@@ -39808,7 +38394,7 @@ document.addEventListener("keydown", function(e) {
     }
 
     const modelsToTry = [cfg.preferredModel].concat(FALLBACK_MODELS.filter(m => m !== cfg.preferredModel));
-    let lastErr = "Falha na conexão com o motor de IA (Gemini 3.8 Flash).";
+    let lastErr = "Falha na conexão com o motor de IA (Gemini).";
 
     for (const model of modelsToTry) {
       const payloadObj = {
@@ -39820,88 +38406,67 @@ document.addEventListener("keydown", function(e) {
           maxOutputTokens
         }
       };
-      if (/^gemini-3\.8-/i.test(model)) {
-        payloadObj.generationConfig.thinkingConfig = { thinkingLevel: "low" };
-      } else if (model.indexOf("2.5") !== -1 && thinkingBudget > 0) {
+      if (model.indexOf("2.5") !== -1 && thinkingBudget > 0) {
         payloadObj.generationConfig.thinkingConfig = { thinkingBudget };
       }
 
-      const endpoints = cfg.useProxy
-        ? [{ url: cfg.proxyUrl, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, payload: payloadObj }) }]
-        : [
-            {
-              url: "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
-              headers: { "Content-Type": "application/json", "x-goog-api-key": cfg.apiKey },
-              body: JSON.stringify(payloadObj)
-            },
-            {
-              url: "https://aiplatform.googleapis.com/v1/publishers/google/models/" + encodeURIComponent(model) + ":generateContent",
-              headers: { "Content-Type": "application/json", "x-goog-api-key": cfg.apiKey },
-              body: JSON.stringify(payloadObj)
-            }
-          ];
+      const url = cfg.useProxy
+        ? cfg.proxyUrl
+        : "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(cfg.apiKey);
 
-      let modelDone = false;
-      for (let ei = 0; ei < endpoints.length; ei++) {
-        const ep = endpoints[ei];
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-        try {
-          const resp = await fetch(ep.url, {
-            method: "POST",
-            headers: ep.headers,
-            signal: controller.signal,
-            body: ep.body
-          });
-          clearTimeout(timer);
+      try {
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify(cfg.useProxy ? { model, payload: payloadObj } : payloadObj)
+        });
+        clearTimeout(timer);
 
-          if (resp.status === 413) {
-            throw new Error("Arquivo/áudio muito grande para envio único. Divida em blocos menores.");
-          }
-          if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
-            if (!cfg.useProxy && ei === 0 && endpoints.length > 1) {
-              continue;
-            }
-            let detail = "";
-            try {
-              const j = await resp.json();
-              if (j && j.error) detail = typeof j.error === "string" ? j.error : (j.error.message || "");
-            } catch (e) {}
-            throw new Error(detail || ("Chave da API inválida ou requisição recusada (HTTP " + resp.status + ")"));
-          }
-          if (resp.status === 404 || resp.status === 429 || resp.status >= 500) {
-            lastErr = resp.status === 429
-              ? "Limite gratuito temporário atingido (HTTP 429). Tentando modelo alternativo..."
-              : ("Modelo temporariamente indisponível (HTTP " + resp.status + ")");
-            break;
-          }
-          if (!resp.ok) {
-            lastErr = "Erro HTTP " + resp.status;
-            break;
-          }
-
-          const jsonResp = await resp.json();
-          const textOut = extractNonThoughtText(jsonResp);
-          if (!textOut.trim()) {
-            lastErr = "Resposta vazia do motor de IA.";
-            break;
-          }
-          modelDone = true;
-          return parseJsonSafely(textOut);
-        } catch (err) {
-          clearTimeout(timer);
-          if (err && err.name === "AbortError") {
-            lastErr = "Tempo limite excedido ao processar no motor de IA. Tente novamente.";
-            break;
-          }
-          if (err && /inválida|recusada|muito grande|formato inesperado/i.test(err.message || "")) {
-            throw err;
-          }
-          lastErr = (err && err.message) ? err.message : lastErr;
+        if (resp.status === 413) {
+          throw new Error("Arquivo/áudio muito grande para envio único. Divida em blocos menores.");
         }
+        if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
+          let detail = "";
+          try {
+            const j = await resp.json();
+            if (j && j.error) detail = typeof j.error === "string" ? j.error : (j.error.message || "");
+          } catch (e) {}
+          throw new Error(detail || ("Chave da API inválida ou requisição recusada (HTTP " + resp.status + ")"));
+        }
+        if (resp.status === 404 || resp.status === 429 || resp.status >= 500) {
+          lastErr = resp.status === 429
+            ? "Limite gratuito temporário atingido (HTTP 429). Tentando modelo alternativo..."
+            : ("Modelo temporariamente indisponível (HTTP " + resp.status + ")");
+          continue;
+        }
+        if (!resp.ok) {
+          lastErr = "Erro HTTP " + resp.status;
+          continue;
+        }
+
+        const jsonResp = await resp.json();
+        const textOut = extractNonThoughtText(jsonResp);
+        if (!textOut.trim()) {
+          lastErr = "Resposta vazia do motor de IA.";
+          continue;
+        }
+        return parseJsonSafely(textOut);
+      } catch (err) {
+        clearTimeout(timer);
+        if (err && err.name === "AbortError") {
+          lastErr = "Tempo limite excedido ao processar no motor de IA. Tente novamente.";
+          continue;
+        }
+        // Erros definitivos (400/401/403/413/JSON inválido) propagam diretamente
+        if (err && /inválida|recusada|muito grande|formato inesperado/i.test(err.message || "")) {
+          throw err;
+        }
+        lastErr = (err && err.message) ? err.message : lastErr;
       }
-      if (modelDone) break;
     }
 
     throw new Error(lastErr);
@@ -39911,20 +38476,18 @@ document.addEventListener("keydown", function(e) {
     __v: 208,
     LS_KEY,
     LS_MODEL,
-    DEFAULT_MODEL,
     FALLBACK_MODELS,
     MBE_CLAUSE,
-    normalizeModel,
     getConfig,
     callJson
   };
 })();
 </script><script id="prescsos-v203-anamnese-js">
-/* === [ANTIGRAVITY v203] Módulo JS: Anamnese IA por Áudio (Gemini 3.8 Flash Multimodal via Cloudflare Worker) === */
+/* === [ANTIGRAVITY v203] Módulo JS: Anamnese IA por Áudio (Gemini 2.5 Flash Multimodal via Cloudflare Worker) === */
 (function(){
   if (window.psAnamnese && window.psAnamnese.__v === 208) return;
 
-  const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+  const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
   const SYSTEM_PROMPT = [
     "Você é um escriba médico clínico brasileiro especialista em semiologia (motor PrescIA).",
     "FONTES ÚNICAS E OBRIGATÓRIAS: utilize EXCLUSIVAMENTE diretrizes médicas nacionais e internacionais atualizadas (SBC, SBPT, SBI, SBP, SBD, SBN, SBH, FEBRASGO, AMIB, ABRAMEDE, AHA/ACC, ESC, SSC, IDSA, ATS/ERS, KDIGO, GINA, GOLD), PCDTs e protocolos oficiais do Ministério da Saúde (MS / CONITEC) e artigos revisados por pares publicados no PubMed com alto índice de validação frente à comunidade científica para padronização semiológica e terminologia clínica. É proibido usar fontes leigas ou não validadas.",
@@ -40596,7 +39159,7 @@ document.addEventListener("keydown", function(e) {
 (function(){
   if (window.psLabsIa && window.psLabsIa.__v === 208) return;
 
-  const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+  const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
   const MAX_FILES = 8;
   const MAX_TOTAL_BYTES = 14 * 1024 * 1024; // ~14 MB binário -> <19 MB base64 no Worker
 
